@@ -96,36 +96,49 @@ UI = {
     "zh": {"steps": "步骤", "tips": "小技巧", "faq": "常见问题", "dl": "免费下载 Windows 版", "home": "素材工坊",
            "cta": "素材工坊免费，没有广告", "cta2": "适用于 Windows 10 和 11。YouTube 转 MP4、MP3，转格式、压缩、剪片、GIF、HEIC 转 JPG。",
            "more": "更多教程", "other": "English", "by": "由 COOL COOL BIRD PRODUCTION 出品"},
+    "ms": {"steps": "Langkah", "tips": "Petua", "faq": "Soalan lazim", "dl": "Muat turun percuma untuk Windows", "home": "Footage Workshop",
+           "cta": "Footage Workshop percuma, tanpa iklan", "cta2": "Windows 10 dan 11. YouTube ke MP4 dan MP3, tukar format, mampat, potong, GIF, HEIC ke JPG.",
+           "more": "Panduan lain", "other": "Bahasa Melayu", "by": "Dihasilkan oleh COOL COOL BIRD PRODUCTION"},
 }
+LANGS = ("en", "zh", "ms")
+LANG_NAME = {"en": "English", "zh": "中文", "ms": "Bahasa Melayu"}
+HTML_LANG = {"en": "en", "zh": "zh-CN", "ms": "ms"}
 
 
 def guide_url(slug, lang):
-    return f"guides/{slug}{'-zh' if lang == 'zh' else ''}.html"
+    return f"guides/{slug}{'' if lang == 'en' else '-' + lang}.html"
+
+
+def glangs(g):
+    return [l for l in LANGS if l in g]
 
 
 def render_guide(g, lang, all_guides):
     from html import escape as e
     d, u = g[lang], UI[lang]
-    other = "en" if lang == "zh" else "zh"
     url = SITE + guide_url(g["slug"], lang)
     home = "../zh.html" if lang == "zh" else "../"
     steps = "".join(f"<li>{e(s)}</li>" for s in d["steps"])
     tips = "".join(f"<li>{e(s)}</li>" for s in d["tips"])
     faq = "".join(f"<dt>{e(q)}</dt><dd>{e(a)}</dd>" for q, a in d["faq"])
-    more = "".join(f'<li><a href="{x["slug"]}{"-zh" if lang == "zh" else ""}.html">{e(x[lang]["h1"])}</a></li>' for x in all_guides if x is not g)
+    def link_lang(x):
+        return lang if lang in x else "en"
+    more = "".join(f'<li><a href="{guide_url(x["slug"], link_lang(x))[7:]}">{e(x[link_lang(x)]["h1"])}</a></li>' for x in all_guides if x is not g)
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE + guide_url(g["slug"], l)}">\n' for l in glangs(g))
+    alts += f'<link rel="alternate" hreflang="x-default" href="{SITE + guide_url(g["slug"], "en")}">'
+    langlinks = "".join(f'<a class="lang" href="{guide_url(g["slug"], l)[7:]}">{LANG_NAME[l]}</a>' for l in glangs(g) if l != lang)
     import json
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]}, ensure_ascii=False)
     return f"""<!DOCTYPE html>
-<html lang="{'zh-CN' if lang == 'zh' else 'en'}">
+<html lang="{HTML_LANG[lang]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(d['title'])} | {e(u['home'])}</title>
 <meta name="description" content="{e(d['desc'])}">
 <link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="{lang}" href="{url}">
-<link rel="alternate" hreflang="{other}" href="{SITE + guide_url(g['slug'], other)}">
+{alts}
 <meta property="og:title" content="{e(d['title'])}">
 <meta property="og:description" content="{e(d['desc'])}">
 <meta property="og:image" content="{SITE}assets/og.png">
@@ -136,7 +149,7 @@ def render_guide(g, lang, all_guides):
 </head>
 <body>
 <nav><div class="wrap"><a class="home" href="{home}"><img src="../assets/icon.png" alt="">{e(u['home'])}</a>
-<a class="lang" href="{g['slug']}{'' if lang == 'zh' else '-zh'}.html">{u['other']}</a>
+{langlinks}
 <a class="btn sm" href="{DL}">{e(u['dl'])}</a></div></nav>
 <main class="wrap">
 <header><h1>{e(d['h1'])}</h1><p class="intro">{e(d['intro'])}</p><a class="btn" href="{DL}">{e(u['dl'])}</a></header>
@@ -159,6 +172,7 @@ def main():
     src = io.open(src_path, encoding="utf-8").read()
     # footer column linking the guides (bilingual spans; zh.html gets -zh links below)
     links = "".join(f'<p><a href="{guide_url(g["slug"], "en")}"><span data-zh="{html.escape(g["zh"]["h1"])}" data-en="{html.escape(g["en"]["h1"])}">{html.escape(g["en"]["h1"])}</span></a></p>' for g in GUIDES)
+    links += "".join(f'<p><a href="{guide_url(g["slug"], "ms")}" lang="ms">{html.escape(g["ms"]["h1"])}</a></p>' for g in GUIDES if "ms" in g)
     src = set_block(src, "guides", f'<div><h4><span data-zh="教程" data-en="Guides">Guides</span></h4>{links}</div>', "</div></footer>")
     pairs = [(plain(m[2]), plain(m[4])) for m in FAQ_ITEM.finditer(src)]
     src = set_block(src, "faq-ld", f'<script type="application/ld+json">{faq_ld(pairs)}</script>', "<style>")
@@ -169,20 +183,20 @@ def main():
     zh = to_zh(src)
     zh_pairs = [(plain(m[1]), plain(m[3])) for m in FAQ_ITEM.finditer(src)]
     zh = set_block(zh, "faq-ld", f'<script type="application/ld+json">{faq_ld(zh_pairs)}</script>', "<style>")
-    zh = re.sub(r'href="guides/([\w-]+?)\.html"', r'href="guides/\1-zh.html"', zh)
+    zh = re.sub(r'href="guides/([\w-]+?)(?<!-ms)\.html"', r'href="guides/\1-zh.html"', zh)
     io.open(os.path.join(DOCS, "zh.html"), "w", encoding="utf-8", newline="\n").write(zh)
 
     os.makedirs(os.path.join(DOCS, "guides"), exist_ok=True)
     for g in GUIDES:
-        for lang in ("en", "zh"):
+        for lang in glangs(g):
             io.open(os.path.join(DOCS, guide_url(g["slug"], lang)), "w", encoding="utf-8", newline="\n").write(render_guide(g, lang, GUIDES))
 
     today = datetime.date.today().isoformat()
-    pairs_urls = [("", "zh.html", "1.0")] + [(guide_url(g["slug"], "en"), guide_url(g["slug"], "zh"), "0.8") for g in GUIDES]
+    groups = [({"en": "", "zh": "zh.html"}, "1.0")] + [({l: guide_url(g["slug"], l) for l in glangs(g)}, "0.8") for g in GUIDES]
     rows = []
-    for en, zhu, pr in pairs_urls:
-        alt = f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/><xhtml:link rel="alternate" hreflang="zh" href="{SITE}{zhu}"/>'
-        for u_ in (en, zhu):
+    for urls, pr in groups:
+        alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{p}"/>' for l, p in urls.items())
+        for u_ in urls.values():
             rows.append(f"  <url><loc>{SITE}{u_}</loc><lastmod>{today}</lastmod><priority>{pr}</priority>{alt}</url>")
     io.open(os.path.join(DOCS, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

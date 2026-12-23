@@ -135,3 +135,10 @@ GUIDES = [
             "faq": [("有水印吗？", "没有。"),
                     ("录屏可以做 GIF 吗？", "可以，任何视频文件都行。")]}},
 ]
+
+from guides_extra import EXTRA, MS  # noqa: E402
+
+GUIDES = GUIDES[:2] + EXTRA[:2] + GUIDES[2:] + EXTRA[2:]
+for _g in GUIDES:
+    if _g["slug"] in MS:
+        _g["ms"] = MS[_g["slug"]]
