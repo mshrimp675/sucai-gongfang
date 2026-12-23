@@ -282,6 +282,23 @@ h1,.door b,.pickcard b,.dlg h2,.prohead h2{color:var(--silver)}
 .mascot{display:block;height:74px;margin:-4px auto 6px;animation:hop 1.6s ease-in-out infinite}
 .hero-prog .emb-done{height:92px;display:block;margin:0 auto 6px}
 @media (max-width:760px){.screen .emb{opacity:.25}.screen>h1,.screen>p{max-width:none}.made{grid-template-columns:1fr}}
+
+/* feature showcase on home */
+.screen p.lede{font-size:16px;color:var(--dim);margin-top:8px}
+.toolhead{margin-top:30px}
+.toolgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tool{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;border:0;cursor:pointer;
+  background:#fff;border-radius:16px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line);color:inherit;font:inherit;transition:box-shadow .15s,transform .15s}
+.tool:hover{box-shadow:inset 0 0 0 1.5px var(--tung);transform:translateY(-1px)}
+.tool:focus-visible{outline:2px solid var(--tung);outline-offset:2px}
+.tool .ico{grid-row:1/3;width:38px;height:38px;border-radius:11px}
+.tool .ico svg{width:20px;height:20px}
+.tool b{font-size:14.5px;font-weight:650;color:var(--silver)}
+.tool>span:last-child{font-size:12.5px;color:var(--dim)}
+.whyrow{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim);font-size:13px}
+.whyrow li{display:flex;align-items:center;gap:6px}
+.whyrow li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B44A0' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+@media (max-width:760px){.toolgrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -332,8 +349,8 @@ h1,.door b,.pickcard b,.dlg h2,.prohead h2{color:var(--silver)}
   <section class="step on" id="s-home">
     <div class="screen">
       <img class="emb hop" src="brand/emblem.png" alt=""><span class="tc l"><span data-zh="素材工坊" data-en="Footage Workshop">Footage Workshop</span></span><span class="tc">00:00:00:00</span>
-      <h1><span data-zh="你想做什么？" data-en="What would you like to do?">What would you like to do?</span></h1>
-      <p><span data-zh="选一个，接下来会一步一步带你做。" data-en="Pick one and we&#39;ll take it step by step.">Pick one and we&#39;ll take it step by step.</span></p>
+      <h1><span data-zh="YouTube 转 MP4、MP3" data-en="YouTube to MP4 and MP3">YouTube to MP4 and MP3</span></h1>
+      <p class="lede"><span data-zh="免费，没有广告，没有弹窗。还能转格式、压缩、剪片、做 GIF。" data-en="Free, with no ads or pop-ups. It also converts, shrinks, trims and makes GIFs.">Free, with no ads or pop-ups. It also converts, shrinks, trims and makes GIFs.</span></p>
     </div>
     <div class="clip" id="clipBar" hidden>
       <span class="ico sm"><svg><use href="#i-link"/></svg></span>
@@ -354,6 +371,21 @@ h1,.door b,.pickcard b,.dlg h2,.prohead h2{color:var(--silver)}
         <svg class="i chev"><use href="#i-chev"/></svg>
       </button>
     </div>
+    <div class="sh toolhead"><span data-zh="它能帮你做这些" data-en="Here's what it does">Here's what it does</span></div>
+    <div class="toolgrid" id="toolGrid">
+      <button class="tool" data-tool="dl:mp4"><span class="ico" style="--c:#2457C5"><svg><use href="#i-video"/></svg></span><b><span data-zh="YouTube 转 MP4" data-en="YouTube to MP4">YouTube to MP4</span></b><span><span data-zh="下载视频" data-en="Save the video">Save the video</span></span></button>
+      <button class="tool" data-tool="dl:mp3"><span class="ico" style="--c:#E0607E"><svg><use href="#i-note"/></svg></span><b><span data-zh="YouTube 转 MP3" data-en="YouTube to MP3">YouTube to MP3</span></b><span><span data-zh="只要音乐" data-en="Save the music">Save the music</span></span></button>
+      <button class="tool" data-tool="f:mp4"><span class="ico" style="--c:#3D7BE0"><svg><use href="#i-video"/></svg></span><b><span data-zh="转成 MP4" data-en="Convert to MP4">Convert to MP4</span></b><span><span data-zh="MOV、MKV、AVI 都行" data-en="From MOV, MKV, AVI…">From MOV, MKV, AVI…</span></span></button>
+      <button class="tool" data-tool="f:mp3"><span class="ico" style="--c:#C46BD8"><svg><use href="#i-note"/></svg></span><b><span data-zh="视频转 MP3" data-en="Video to MP3">Video to MP3</span></b><span><span data-zh="拿出视频里的声音" data-en="Pull out the audio">Pull out the audio</span></span></button>
+      <button class="tool" data-tool="f:compress"><span class="ico" style="--c:#2E9C93"><svg><use href="#i-shrink"/></svg></span><b><span data-zh="压缩视频" data-en="Shrink a video">Shrink a video</span></b><span><span data-zh="WhatsApp、Email 发得出去" data-en="Small enough for WhatsApp">Small enough for WhatsApp</span></span></button>
+      <button class="tool" data-tool="f:trim"><span class="ico" style="--c:#E8913A"><svg><use href="#i-scissors"/></svg></span><b><span data-zh="剪一段" data-en="Trim a clip">Trim a clip</span></b><span><span data-zh="只留你要的部分" data-en="Keep just the part you need">Keep just the part you need</span></span></button>
+      <button class="tool" data-tool="f:gif"><span class="ico" style="--c:#8A6BE8"><svg><use href="#i-loop"/></svg></span><b><span data-zh="做成 GIF" data-en="Make a GIF">Make a GIF</span></b><span><span data-zh="几秒钟的动图" data-en="A short looping clip">A short looping clip</span></span></button>
+      <button class="tool" data-tool="f:mov"><span class="ico" style="--c:#1B44A0"><svg><use href="#i-clap"/></svg></span><b><span data-zh="剪辑用 ProRes" data-en="ProRes for editing">ProRes for editing</span></b><span><span data-zh="DaVinci、Premiere 更顺" data-en="Smoother in DaVinci">Smoother in DaVinci</span></span></button>
+      <button class="tool" data-tool="f:jpg"><span class="ico" style="--c:#3FA36B"><svg><use href="#i-photo"/></svg></span><b><span data-zh="HEIC 转 JPG" data-en="HEIC to JPG">HEIC to JPG</span></b><span><span data-zh="iPhone 照片也能转" data-en="iPhone photos, PNG, WebP">iPhone photos, PNG, WebP</span></span></button>
+    </div>
+    <ul class="whyrow">
+      <li><span data-zh="全部免费" data-en="Completely free">Completely free</span></li><li><span data-zh="没有广告和弹窗" data-en="No ads or pop-ups">No ads or pop-ups</span></li><li><span data-zh="文件不上传，在你电脑处理" data-en="Files never leave your PC">Files never leave your PC</span></li><li><span data-zh="支持 YouTube、TikTok、IG、Bilibili 等" data-en="YouTube, TikTok, IG, Bilibili and more">YouTube, TikTok, IG, Bilibili and more</span></li>
+    </ul>
     <button class="reco" id="recHome" hidden></button>
     <div class="made">
       <img src="brand/emblem.png" alt="">
@@ -585,7 +617,17 @@ async function checkClipboard(){
 }
 $('#doorDl').onclick=()=>{ go('dl'); $('#url').focus(); };
 $('#clipGo').onclick=()=>{ go('dl'); $('#url').value=$('#clipBar').dataset.u; onUrl(); };
-$('#doorFile').onclick=async()=>{ go('file'); if(!files.length) await pickFiles(); };
+$('#doorFile').onclick=async()=>{ presetAct=null; go('file'); if(!files.length) await pickFiles(); };
+let presetAct=null;
+$('#toolGrid').addEventListener('click', async e=>{
+  const b=e.target.closest('[data-tool]'); if(!b) return;
+  const [where,v]=b.dataset.tool.split(':');
+  if(where==='dl'){
+    pick($('#dlKind'),v); $$('.vid-only').forEach(x=>x.hidden=v!=='mp4'); $$('.aud-only').forEach(x=>x.hidden=v==='mp4');
+    go('dl'); $('#url').focus(); return;
+  }
+  presetAct=v; files=[]; renderFiles(); go('file'); await pickFiles();
+});
 
 /* ---------- download ---------- */
 let pvTimer, pvFor='', heights=null;
@@ -679,7 +721,7 @@ function renderFiles(){
   if($('#addMore')) $('#addMore').onclick=pickFiles;
   if(files.length){
     const list=ACTIONS()[fileKind];
-    if(!list.some(a=>a.v===action)) action=null;
+    if(!list.some(a=>a.v===action)) action = list.some(a=>a.v===presetAct) ? presetAct : null;
     $('#actions').innerHTML=list.map(a=>`<button class="tile" data-v="${a.v}" aria-pressed="${a.v===action}">${ic(a.i,a.c)}<div><b>${a.b}</b><span>${a.s}</span></div><span class="tick">${si('check')}</span></button>`).join('');
   }
   renderOpts();

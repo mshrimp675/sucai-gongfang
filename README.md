@@ -1,4 +1,16 @@
-# Footage Workshop 素材工坊
+# Footage Workshop 素材工坊: free YouTube to MP4 & MP3, no ads
+
+**[⬇ Download for Windows](https://github.com/mshrimp675/sucai-gongfang/releases/latest/download/SucaiGongfang-Setup.exe)** · [Website](https://mshrimp675.github.io/sucai-gongfang/) · [中文网站](https://mshrimp675.github.io/sucai-gongfang/zh.html) · by [COOL COOL BIRD PRODUCTION](https://www.instagram.com/coolcoolbird_production/)
+
+| What it does 功能 | |
+|---|---|
+| YouTube to MP4 (up to 4K) | YouTube 转 MP4（最高 4K） |
+| YouTube to MP3 (320k) | YouTube 转 MP3（320k） |
+| TikTok, Instagram, Bilibili, Facebook, X and more | TikTok、IG、Bilibili 等网站下载 |
+| Convert to MP4 / video to MP3, WAV, M4A, FLAC | 转 MP4、视频转 MP3 / WAV / M4A / FLAC |
+| Compress video for WhatsApp (16 MB) or email (25 MB) | 压缩视频给 WhatsApp、Email |
+| Trim a clip, make a GIF, ProRes MOV for DaVinci | 剪一段、做 GIF、转 ProRes MOV |
+| HEIC to JPG, PNG, WebP | HEIC 转 JPG、PNG、WebP |
 
 A free Windows toolbox for people who edit video: download video and music from the web, then convert, compress, trim, make GIFs and convert images. Every feature is free for everyone. No pop-ups, no jumpy ads. English and 中文.
 

@@ -3,13 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Footage Workshop: a free video downloader and converter with no ads</title>
-<meta name="description" content="Footage Workshop (素材工坊) is a free Windows app for editors: download video and music from YouTube, Bilibili and more, then convert, compress, trim and make GIFs. No pop-ups, no ads.">
-<meta property="og:title" content="Footage Workshop 素材工坊">
+<title>YouTube to MP4 &amp; MP3 Converter, Free and No Ads | Footage Workshop 素材工坊</title>
+<meta name="description" content="Free Windows app to download YouTube videos as MP4 or MP3 with no ads or pop-ups. Also converts video, compresses for WhatsApp, trims clips, makes GIFs and turns HEIC into JPG. 免费 YouTube 转 MP4、MP3，没有广告。">
+<meta name="keywords" content="youtube to mp3, youtube to mp4, youtube downloader, free youtube converter no ads, video converter, compress video for whatsapp, mp4 to mp3, heic to jpg, gif maker, prores converter, tiktok downloader, bilibili downloader, youtube转mp3, youtube转mp4, youtube下载器, 视频转换器, 免费无广告, 素材工坊">
+<link rel="canonical" href="https://mshrimp675.github.io/sucai-gongfang/">
+<link rel="alternate" hreflang="en" href="https://mshrimp675.github.io/sucai-gongfang/">
+<link rel="alternate" hreflang="zh" href="https://mshrimp675.github.io/sucai-gongfang/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://mshrimp675.github.io/sucai-gongfang/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Footage Workshop: free YouTube to MP4 &amp; MP3, no ads">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mshrimp675.github.io/sucai-gongfang/">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="Download, convert, compress and trim footage in one window. Free for everyone. No pop-ups.">
-<meta property="og:image" content="assets/shot-home.webp">
+<meta property="og:image" content="https://mshrimp675.github.io/sucai-gongfang/assets/og.png">
 <meta name="author" content="COOL COOL BIRD PRODUCTION">
 <link rel="icon" href="assets/favicon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Footage Workshop (素材工坊)","alternateName":["素材工坊","Footage Workshop"],
+"applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","url":"https://mshrimp675.github.io/sucai-gongfang/",
+"downloadUrl":"https://github.com/mshrimp675/sucai-gongfang/releases/latest/download/SucaiGongfang-Setup.exe",
+"image":"https://mshrimp675.github.io/sucai-gongfang/assets/shot-home.webp","description":"Free YouTube to MP4 and MP3 downloader and video converter for Windows, with no ads. Compress, trim, make GIFs, convert HEIC to JPG.",
+"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+"featureList":["YouTube to MP4","YouTube to MP3","Video to MP3","Convert to MP4","Compress video for WhatsApp","Trim video","Make GIF","ProRes MOV for editing","HEIC to JPG"],
+"author":{"@type":"Organization","name":"COOL COOL BIRD PRODUCTION","url":"https://www.instagram.com/coolcoolbird_production/","sameAs":["https://www.instagram.com/coolcoolbird_production/"]}}
+</script>
 <style>
 @font-face{font-family:"Fredoka";src:url("assets/fonts/Fredoka.ttf") format("truetype");font-weight:300 700}
 :root{
@@ -134,24 +152,40 @@ footer a{color:var(--dim)}
 .tipjar{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 22px}
 .tipjar span{padding:6px 14px;border-radius:999px;background:rgba(36,87,197,.1);color:var(--tung);font-weight:600;font-size:14px}
 
+
+/* plain-language hero + tool grid */
+.hero .appname{font-family:var(--disp);font-size:20px;font-weight:600;color:var(--tung);margin:0 0 10px}
+.hero .appname small{display:block;font-size:11.5px;letter-spacing:.18em;color:var(--dim);font-weight:500;margin-top:2px}
+.hero h1{font-size:clamp(38px,6vw,68px)!important;line-height:1.08!important}
+.toolgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:14px}
+.toolgrid li{background:#fff;border-radius:18px;padding:18px;box-shadow:inset 0 0 0 1px var(--line)}
+.toolgrid .ti{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,#fff)}
+.toolgrid .ti svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.toolgrid h3{font-family:var(--disp);font-size:18px;margin:12px 0 4px;font-weight:600}
+.toolgrid p{margin:0;color:var(--dim);font-size:14px;line-height:1.5}
+.howto{margin-top:34px;background:linear-gradient(120deg,#fff,rgba(169,220,215,.35));border-radius:22px;padding:26px 28px;box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-columns:1fr auto;gap:8px 30px;align-items:center}
+.howto h3{grid-column:1/-1;font-family:var(--disp);font-size:22px;margin:0 0 6px}
+.howto ol{margin:0;padding-left:22px;color:var(--silver)}
+.howto li{padding:3px 0}
+@media (max-width:720px){.howto{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#"><img src="assets/icon.png" alt=""><span><b><span data-zh="素材工坊" data-en="Footage Workshop">Footage Workshop</span></b><small>BY COOL COOL BIRD</small></span></a>
-  <div class="links"><a href="#features"><span data-zh="功能" data-en="Features">Features</span></a><a href="#free"><span data-zh="免费与打赏" data-en="Free &amp; tips">Free &amp; tips</span></a><a href="#faq"><span data-zh="常见问题" data-en="FAQ">FAQ</span></a><a href="#ccb"><span data-zh="关于我们" data-en="About us">About us</span></a></div>
-  <a class="btn tung sm js-download" href="#download"><span data-zh="免费下载" data-en="Free download">Free download</span></a>
+  <div class="links"><a href="#tools"><span data-zh="功能" data-en="Features">Features</span></a><a href="#free"><span data-zh="免费与打赏" data-en="Free &amp; tips">Free &amp; tips</span></a><a href="#faq"><span data-zh="常见问题" data-en="FAQ">FAQ</span></a><a href="#ccb"><span data-zh="关于我们" data-en="About us">About us</span></a></div>
+  <a class="btn tung sm js-download" href="https://github.com/mshrimp675/sucai-gongfang/releases/latest/download/SucaiGongfang-Setup.exe"><span data-zh="免费下载" data-en="Free download">Free download</span></a>
   <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="zh" aria-pressed="false">中文</button></div>
 </div></nav>
 
 <header class="hero" id="download">
   <div class="wrap">
     <img class="emb" src="assets/ccb-emblem.png" alt="COOL COOL BIRD">
-    <h1><span data-zh="素材工坊" data-en="Footage Workshop">Footage Workshop</span></h1>
-    <p class="by">BY COOL COOL BIRD PRODUCTION</p>
-    <p class="tag"><span data-zh="下载、转换、压缩、剪辑素材，一个窗口搞定。" data-en="Download, convert, compress and trim footage in one window.">Download, convert, compress and trim footage in one window.</span><br><span data-zh="对所有人免费。没有弹窗，没有乱跳的广告，不用一直按「关闭」。" data-en="Free for everyone. No pop-ups, no jumpy ads, no hunting for the close button.">Free for everyone. No pop-ups, no jumpy ads, no hunting for the close button.</span></p>
+    <p class="appname"><span data-zh="素材工坊" data-en="Footage Workshop">Footage Workshop</span> <small>BY COOL COOL BIRD PRODUCTION</small></p>
+    <h1><span data-zh="YouTube 转 MP4、MP3<br>免费，没有广告" data-en="YouTube to MP4 &amp; MP3<br>Free, with no ads">YouTube to MP4 &amp; MP3<br>Free, with no ads</span></h1>
+    <p class="tag"><span data-zh="一个 Windows 小工具：下载视频和音乐，再转格式、压缩、剪片、做 GIF。" data-en="A small Windows app that downloads video and music, then converts, shrinks, trims and makes GIFs.">A small Windows app that downloads video and music, then converts, shrinks, trims and makes GIFs.</span><br><span data-zh="对所有人免费。没有弹窗，没有乱跳的广告，不用一直按「关闭」。" data-en="Free for everyone. No pop-ups, no jumpy ads, no hunting for the close button.">Free for everyone. No pop-ups, no jumpy ads, no hunting for the close button.</span></p>
     <div class="cta-row">
-      <a class="btn tung js-download" href="#"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span data-zh="免费下载 Windows 版" data-en="Download free for Windows">Download free for Windows</span></a>
+      <a class="btn tung js-download" href="https://github.com/mshrimp675/sucai-gongfang/releases/latest/download/SucaiGongfang-Setup.exe"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span data-zh="免费下载 Windows 版" data-en="Download free for Windows">Download free for Windows</span></a>
       <a class="btn ghost js-buy" href="#"><span data-zh="打赏支持" data-en="Leave a tip">Leave a tip</span></a>
     </div>
     <p class="meta"><span data-zh="适用于 Windows 10 和 11，安装包约 105 MB。全部功能免费，没有试用期。" data-en="For Windows 10 and 11, about 105 MB. Every feature is free, with no trial.">For Windows 10 and 11, about 105 MB. Every feature is free, with no trial.</span><span class="js-version"></span></p>
@@ -163,6 +197,32 @@ footer a{color:var(--dim)}
     </div>
   </div>
 </header>
+
+<section id="tools"><div class="wrap">
+  <h2><span data-zh="十个工具，一个 App 全包" data-en="Ten tools in one free app">Ten tools in one free app</span></h2>
+  <p class="lede"><span data-zh="不用再开满是广告的转换网站。下面这些全部免费，文件都在你的电脑上处理。" data-en="No more ad-filled converter sites. All of this is free, and your files stay on your computer.">No more ad-filled converter sites. All of this is free, and your files stay on your computer.</span></p>
+  <ul class="toolgrid">
+    <li><span class="ti" style="--c:#2457C5"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13.5" height="12" rx="3"/><path d="m16 10.5 5.5-3v9l-5.5-3"/></svg></span><h3><span data-zh="YouTube 转 MP4" data-en="YouTube to MP4">YouTube to MP4</span></h3><p><span data-zh="最高 4K，自动转成剪辑软件打得开的 H.264" data-en="Up to 4K, saved as H.264 that every editor opens">Up to 4K, saved as H.264 that every editor opens</span></p></li>
+    <li><span class="ti" style="--c:#E0607E"><svg viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span><h3><span data-zh="YouTube 转 MP3" data-en="YouTube to MP3">YouTube to MP3</span></h3><p><span data-zh="320k 音质，附封面和歌名" data-en="320k audio with cover art and title">320k audio with cover art and title</span></p></li>
+    <li><span class="ti" style="--c:#3D7BE0"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><h3><span data-zh="TikTok、IG、Bilibili 下载" data-en="TikTok, IG &amp; Bilibili">TikTok, IG &amp; Bilibili</span></h3><p><span data-zh="还有 Facebook、X 等上千个网站" data-en="Plus Facebook, X and a thousand more sites">Plus Facebook, X and a thousand more sites</span></p></li>
+    <li><span class="ti" style="--c:#5B8DEF"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13.5" height="12" rx="3"/><path d="m16 10.5 5.5-3v9l-5.5-3"/></svg></span><h3><span data-zh="转成 MP4" data-en="Convert to MP4">Convert to MP4</span></h3><p><span data-zh="MOV、MKV、AVI、WebM 都能转" data-en="From MOV, MKV, AVI or WebM">From MOV, MKV, AVI or WebM</span></p></li>
+    <li><span class="ti" style="--c:#C46BD8"><svg viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span><h3><span data-zh="视频转 MP3" data-en="Video to MP3">Video to MP3</span></h3><p><span data-zh="也能转 WAV、M4A、FLAC" data-en="Or WAV, M4A and FLAC">Or WAV, M4A and FLAC</span></p></li>
+    <li><span class="ti" style="--c:#2E9C93"><svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l6.5-6.5M3.5 20.5 10 14"/></svg></span><h3><span data-zh="压缩视频" data-en="Compress video">Compress video</span></h3><p><span data-zh="一键压到 WhatsApp 16MB、Email 25MB" data-en="One tap for WhatsApp 16 MB or email 25 MB">One tap for WhatsApp 16 MB or email 25 MB</span></p></li>
+    <li><span class="ti" style="--c:#E8913A"><svg viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2.8"/><circle cx="6" cy="17.5" r="2.8"/><path d="M8.3 8.2 20 18M8.3 15.8 20 6"/></svg></span><h3><span data-zh="剪一段" data-en="Trim a clip">Trim a clip</span></h3><p><span data-zh="快速不损画质，或精确到每一帧" data-en="Instant and lossless, or frame-accurate">Instant and lossless, or frame-accurate</span></p></li>
+    <li><span class="ti" style="--c:#8A6BE8"><svg viewBox="0 0 24 24"><path d="m17 2.5 3.5 3.5-3.5 3.5"/><path d="M3.5 11.5V10a4 4 0 0 1 4-4h13"/><path d="m7 21.5-3.5-3.5L7 14.5"/><path d="M20.5 12.5V14a4 4 0 0 1-4 4h-13"/></svg></span><h3><span data-zh="做 GIF" data-en="Make a GIF">Make a GIF</span></h3><p><span data-zh="从视频里截几秒做动图" data-en="Turn a few seconds of video into a GIF">Turn a few seconds of video into a GIF</span></p></li>
+    <li><span class="ti" style="--c:#1B44A0"><svg viewBox="0 0 24 24"><path d="M3.5 10h17v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="m3.5 10-.6-3.2a1.5 1.5 0 0 1 1.2-1.7L17.6 2.6a1.5 1.5 0 0 1 1.7 1.2L20 7"/><path d="m8 4.7 2.2 4.3M13 3.8l2.2 4.3"/></svg></span><h3><span data-zh="转 ProRes MOV" data-en="ProRes MOV">ProRes MOV</span></h3><p><span data-zh="DaVinci、Premiere 剪起来更顺" data-en="Smoother editing in DaVinci and Premiere">Smoother editing in DaVinci and Premiere</span></p></li>
+    <li><span class="ti" style="--c:#3FA36B"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 15.5-5-5-9.5 9"/></svg></span><h3><span data-zh="HEIC 转 JPG" data-en="HEIC to JPG">HEIC to JPG</span></h3><p><span data-zh="iPhone 照片、PNG、WebP 互转" data-en="iPhone photos, PNG and WebP">iPhone photos, PNG and WebP</span></p></li>
+  </ul>
+  <div class="howto">
+    <h3><span data-zh="怎么把 YouTube 转成 MP3 或 MP4？" data-en="How to turn a YouTube video into MP3 or MP4">How to turn a YouTube video into MP3 or MP4</span></h3>
+    <ol>
+      <li><span data-zh="在 YouTube 复制视频链接" data-en="Copy the video link on YouTube">Copy the video link on YouTube</span></li>
+      <li><span data-zh="打开素材工坊，它会自动问你要不要下载" data-en="Open Footage Workshop; it offers to download the link">Open Footage Workshop; it offers to download the link</span></li>
+      <li><span data-zh="选 MP4 或 MP3，按下载" data-en="Choose MP4 or MP3 and press Download">Choose MP4 or MP3 and press Download</span></li>
+    </ol>
+    <a class="btn tung js-download" href="https://github.com/mshrimp675/sucai-gongfang/releases/latest/download/SucaiGongfang-Setup.exe"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span data-zh="免费下载 Windows 版" data-en="Download free for Windows">Download free for Windows</span></a>
+  </div>
+</div></section>
 
 <section id="features"><div class="wrap">
   <h2><span data-zh="为剪辑人做的素材工具" data-en="Made for people who edit video">Made for people who edit video</span></h2>
@@ -208,7 +268,7 @@ footer a{color:var(--dim)}
       <div class="price">RM 0<small><span data-zh="永久免费" data-en="free forever">free forever</span></small></div>
       <p class="note"><span data-zh="全部功能都能用。首页和完成页会有一张小小的推荐卡片，不会挡住任何操作。" data-en="Everything included. A small card on the home and finished screens never gets in your way.">Everything included. A small card on the home and finished screens never gets in your way.</span></p>
       <ul class="ticks"><li data-zh="下载视频和音乐，包括 4K 和播放列表" data-en="Video and music downloads, including 4K and playlists">Video and music downloads, including 4K and playlists</li><li data-zh="MP4、MP3、ProRes MOV、WAV、FLAC" data-en="MP4, MP3, ProRes MOV, WAV, FLAC">MP4, MP3, ProRes MOV, WAV, FLAC</li><li data-zh="压缩、剪一段、做 GIF" data-en="Compress, trim, make GIFs">Compress, trim, make GIFs</li><li data-zh="图片转换和批量缩小" data-en="Image conversion and batch resizing">Image conversion and batch resizing</li><li data-zh="一次处理很多个文件" data-en="Many files at once">Many files at once</li></ul>
-      <a class="btn ghost js-download" href="#"><span data-zh="免费下载" data-en="Free download">Free download</span></a>
+      <a class="btn ghost js-download" href="https://github.com/mshrimp675/sucai-gongfang/releases/latest/download/SucaiGongfang-Setup.exe"><span data-zh="免费下载" data-en="Free download">Free download</span></a>
     </div>
     <div class="plan pro">
       <h3><span data-zh="打赏支持" data-en="Leave a tip">Leave a tip</span></h3>
@@ -272,14 +332,14 @@ function setLang(l){
   document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
   document.querySelectorAll('[data-en]').forEach(el => el.innerHTML = el.dataset[l]);
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
-  document.title = l === 'zh' ? '素材工坊：免费、没有广告的视频下载与素材工具' : 'Footage Workshop: a free video downloader and converter with no ads';
+  document.title = l === 'zh' ? 'YouTube 转 MP4、MP3 免费无广告下载器｜素材工坊 Footage Workshop' : 'YouTube to MP4 & MP3 Converter, Free and No Ads | Footage Workshop 素材工坊';
   const v = document.querySelector('.js-version'); v.textContent = VER ? (l === 'zh' ? `　最新版本 ${VER}` : `  Latest version ${VER}`) : '';
   try { localStorage.setItem('lang', l); } catch(e) {}
 }
 const q = new URLSearchParams(location.search).get('lang');
 let saved = null; try { saved = localStorage.getItem('lang'); } catch(e) {}
-setLang(q || saved || 'en');
-document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+setLang(window.PAGE_LANG || q || saved || 'en');
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { const want = b.dataset.l; if (window.PAGE_LANG === 'zh' && want === 'en') { try { localStorage.setItem('lang','en'); } catch(e) {} location.href = './'; return; } setLang(want); });
 fetch(`https://api.github.com/repos/${SITE.repo}/releases/latest`).then(r=>r.json()).then(r=>{ if(r.tag_name){ VER=r.tag_name.replace(/^v/,''); setLang(document.documentElement.lang==='en'?'en':'zh'); } }).catch(()=>{});
 
 /* ---- film-leader countdown, once ---- */
