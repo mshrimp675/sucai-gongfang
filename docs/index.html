@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>素材工坊：没有广告的视频下载与素材工具</title>
+<meta name="description" content="素材工坊是给剪辑人用的 Windows 工具：下载 YouTube、Bilibili 等网站的视频和音乐，转格式、压缩、剪一段、做 GIF。没有广告，没有弹窗。">
+<meta property="og:title" content="素材工坊">
+<meta property="og:description" content="下载、转换、压缩、剪辑素材，一个窗口搞定。没有广告，没有弹窗。">
+<meta property="og:image" content="assets/shot-home.webp">
+<link rel="icon" href="assets/favicon.png">
+<style>
+:root{
+  --night:#0B0D12; --screen:#12151C; --raise:#1A1E27; --line:rgba(232,220,200,.09); --line-2:rgba(232,220,200,.16);
+  --silver:#ECE6DB; --dim:#8E8A83; --faint:#5C5A57; --tung:#F3B562; --teal:#5FC8C0; --rec:#FF5A47;
+  --disp:"Bahnschrift","DIN Alternate","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --f:"Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--f);color:var(--silver);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(1200px 640px at 50% -220px,rgba(243,181,98,.14),transparent 70%),var(--night)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--tung);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(11,13,18,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:30px;height:30px}
+.brand b{font-family:var(--disp);font-size:17px;letter-spacing:.14em;font-weight:600}
+nav .links a{color:var(--dim);text-decoration:none;font-size:14.5px;margin-left:24px}
+nav .links a:hover{color:var(--silver)}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:999px;font-weight:700;padding:11px 22px;font-size:15px;border:0;cursor:pointer}
+.btn.tung{background:var(--tung);color:#1B1206;box-shadow:0 12px 34px -12px rgba(243,181,98,.65)}
+.btn.tung:hover{background:#F7C47F}
+.btn.ghost{color:var(--silver);box-shadow:inset 0 0 0 1px var(--line-2)}
+.btn.ghost:hover{background:var(--raise)}
+.btn.sm{padding:8px 16px;font-size:14px}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero */
+.hero{padding:70px 0 40px;text-align:center}
+.hero h1{font-family:var(--disp);font-size:clamp(44px,7vw,84px);font-weight:700;letter-spacing:.06em;margin:0;line-height:1.05}
+.hero .tag{font-size:clamp(17px,2.2vw,21px);color:var(--silver);margin:18px auto 0;max-width:30em}
+.hero .tag span{color:var(--dim)}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.meta{color:var(--faint);font-size:13.5px;margin-top:14px}
+.theatre{margin:56px auto 0;max-width:1000px;position:relative}
+.theatre .frame{position:relative;aspect-ratio:1280/853;border-radius:10px;overflow:hidden;background:#06070A;
+  box-shadow:0 0 0 1px var(--line-2),0 50px 120px -40px rgba(243,181,98,.35),0 30px 60px -30px rgba(0,0,0,.9)}
+.theatre .frame img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.theatre.rolled .frame img{opacity:1}
+.leader{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at center,#2a2620 0,#0c0b09 75%);transition:opacity .6s ease}
+.theatre.rolled .leader{opacity:0;pointer-events:none}
+.leader .ring{--p:0;width:min(46%,340px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;
+  background:conic-gradient(rgba(243,181,98,.55) calc(var(--p)*1%),rgba(232,220,200,.06) 0)}
+.leader .ring::before{content:"";position:absolute;inset:6%;border-radius:50%;border:2px solid rgba(232,220,200,.35);
+  background:linear-gradient(rgba(232,220,200,.25),rgba(232,220,200,.25)) center/2px 100% no-repeat,linear-gradient(rgba(232,220,200,.25),rgba(232,220,200,.25)) center/100% 2px no-repeat,#15130f}
+.leader .ring span{position:relative;font-family:var(--disp);font-size:clamp(60px,12vw,150px);font-weight:700;color:var(--silver)}
+.leader::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 2px,transparent 2px 4px);pointer-events:none}
+
+/* sections */
+section{padding:90px 0 20px}
+.eyebrowless h2,section h2{font-family:var(--disp);font-size:clamp(30px,4vw,44px);font-weight:700;margin:0 0 10px;letter-spacing:.02em}
+.lede{color:var(--dim);font-size:17px;margin:0 0 40px;max-width:36em}
+.scene{display:grid;grid-template-columns:1.25fr 1fr;gap:46px;align-items:center;margin-bottom:70px}
+.scene.flip{grid-template-columns:1fr 1.25fr}
+.scene.flip .shot{order:2}
+.shot{border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line-2),0 30px 70px -30px rgba(0,0,0,.9)}
+.slate{display:inline-flex;align-items:center;gap:10px;font-family:var(--disp);font-size:13px;letter-spacing:.1em;color:var(--tung);margin-bottom:12px}
+.slate::before{content:"";width:26px;height:18px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--tung) 0 5px,transparent 5px 10px);box-shadow:inset 0 0 0 1.5px var(--tung)}
+.scene h3{font-family:var(--disp);font-size:28px;margin:0 0 12px;font-weight:700}
+.scene p{color:var(--dim);margin:0 0 16px}
+.ticks{list-style:none;padding:0;margin:0}
+.ticks li{display:flex;gap:10px;padding:5px 0}
+.ticks li::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:4px;border-radius:50%;background:rgba(95,200,192,.14);
+  box-shadow:inset 0 0 0 1.5px var(--teal);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235FC8C0' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E");background-size:12px;background-position:center;background-repeat:no-repeat}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:880px}
+.plan{border-radius:18px;padding:28px;background:var(--screen);box-shadow:inset 0 0 0 1px var(--line)}
+.plan.pro{background:linear-gradient(180deg,rgba(243,181,98,.10),rgba(243,181,98,.02) 60%),var(--screen);box-shadow:inset 0 0 0 1.5px rgba(243,181,98,.55),0 30px 80px -40px rgba(243,181,98,.4)}
+.plan h3{font-family:var(--disp);font-size:22px;margin:0}
+.price{font-family:var(--disp);font-size:44px;font-weight:700;margin:10px 0 0;line-height:1}
+.price small{font-size:15px;color:var(--dim);font-weight:400;margin-left:6px}
+.plan .note{color:var(--dim);font-size:14px;margin:8px 0 18px}
+.plan .ticks{margin-bottom:24px}
+.plan .ticks li{font-size:15px}
+.plan .btn{width:100%;justify-content:center}
+
+/* faq */
+.faq{max-width:780px}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-weight:600;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:24px;color:var(--tung);font-weight:400;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--dim);margin:0 0 18px;max-width:40em}
+
+footer{margin-top:90px;padding:40px 0 60px;border-top:1px solid var(--line);color:var(--faint);font-size:13.5px}
+footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
+footer h4{color:var(--dim);font-size:14px;margin:0 0 8px}
+footer p{margin:0 0 8px}
+footer a{color:var(--dim)}
+@media (max-width:820px){.scene,.scene.flip,.plans,footer .cols{grid-template-columns:1fr}.scene.flip .shot{order:0}nav .links{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="assets/icon.png" alt=""><b>素材工坊</b></a>
+  <div class="links"><a href="#features">功能</a><a href="#pricing">免费与 Pro</a><a href="#faq">常见问题</a></div>
+  <a class="btn tung sm js-download" href="#download">免费下载</a>
+</div></nav>
+
+<header class="hero" id="download">
+  <div class="wrap">
+    <h1>素材工坊</h1>
+    <p class="tag">下载、转换、压缩、剪辑素材，一个窗口搞定。<br><span>没有广告，没有弹窗，不用一直按「关闭」。</span></p>
+    <div class="cta-row">
+      <a class="btn tung js-download" href="#"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>免费下载 Windows 版</a>
+      <a class="btn ghost" href="#pricing">了解 Pro</a>
+    </div>
+    <p class="meta">适用于 Windows 10 和 11，安装包约 105 MB。<span class="js-version"></span></p>
+    <div class="theatre" id="theatre">
+      <div class="frame">
+        <img src="assets/shot-home.webp" alt="素材工坊主画面：选择下载视频，或处理电脑里的素材">
+        <div class="leader" aria-hidden="true"><div class="ring" id="ring"><span id="count">3</span></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features"><div class="wrap">
+  <h2>为剪辑人做的素材工具</h2>
+  <p class="lede">平常要开三四个网站、关十几个弹窗才做得完的事，在这里一步一步点完就好。</p>
+
+  <div class="scene">
+    <div class="shot"><img src="assets/shot-home.webp" alt="首页" loading="lazy"></div>
+    <div>
+      <div class="slate">下载</div>
+      <h3>贴上链接就下载</h3>
+      <p>支持 YouTube、Bilibili、TikTok、Instagram、Facebook、X 等上千个网站。复制了链接，打开 App 就会问你要不要下载。</p>
+      <ul class="ticks"><li>视频 MP4，最高 4K</li><li>音乐 MP3、WAV、M4A</li><li>只下载其中一段，也能连字幕一起下载</li><li>整个播放列表一次下载</li></ul>
+    </div>
+  </div>
+
+  <div class="scene flip">
+    <div class="shot"><img src="assets/shot-files.webp" alt="处理素材画面" loading="lazy"></div>
+    <div>
+      <div class="slate">处理素材</div>
+      <h3>选文件，选要变成什么</h3>
+      <p>不用懂编码和参数。想发 WhatsApp 就选「发 WhatsApp」，它会自动帮你压到 16 MB 以内。</p>
+      <ul class="ticks"><li>转成 MP4、MP3，剪辑用的 ProRes MOV</li><li>压缩到指定大小</li><li>剪出一段，可以精确到每一帧</li><li>做 GIF 动图，HEIC 照片转 JPG</li></ul>
+    </div>
+  </div>
+
+  <div class="scene">
+    <div class="shot"><img src="assets/shot-progress.webp" alt="进度画面" loading="lazy"></div>
+    <div>
+      <div class="slate">进度</div>
+      <h3>做完就能打开</h3>
+      <p>像电影开场的倒数片头一样显示进度，完成后按「打开」就看到文件。一切都在你的电脑上处理，文件不会上传到任何地方。</p>
+      <ul class="ticks"><li>很多个任务可以排队</li><li>下载组件会自动更新，网站改版也不怕</li><li>不收集任何资料</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>免费与 Pro</h2>
+  <p class="lede">下载功能和常用的转换永远免费。常常处理大量素材的话，Pro 帮你省时间。</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>免费版</h3>
+      <div class="price">RM 0</div>
+      <p class="note">下载就能用，没有广告，没有时间限制。</p>
+      <ul class="ticks"><li>下载视频和音乐，包括 4K</li><li>转成 MP4、MP3</li><li>压缩给 WhatsApp、Email</li><li>快速剪一段</li><li>图片转 JPG、PNG、WebP</li><li>一次处理一个文件</li></ul>
+      <a class="btn ghost js-download" href="#">免费下载</a>
+    </div>
+    <div class="plan pro">
+      <h3>Pro</h3>
+      <div class="price"><span class="js-price">RM 39</span><small>一次买断</small></div>
+      <p class="note">永久使用，最多 3 台电脑，之后的更新都包括在内。</p>
+      <ul class="ticks"><li>免费版的全部功能</li><li>一次处理很多个文件</li><li>做成 GIF 动图</li><li>剪辑用 ProRes MOV</li><li>无损音频 WAV、FLAC、M4A</li><li>精确到每一帧剪切，图片批量缩小</li></ul>
+      <a class="btn tung js-buy" href="#">购买 Pro</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>常见问题</h2>
+  <div class="faq">
+    <details><summary>安全吗？会不会有病毒或广告？</summary><p>素材工坊没有任何广告，也不会装其他软件。源代码完全公开在 GitHub，任何人都可以检查。第一次打开时 Windows 可能会显示「Windows 已保护你的电脑」，这是因为软件还没有付费购买微软的数字签名，按「更多信息」再按「仍要运行」就可以了。</p></details>
+    <details><summary>可以下载哪些网站？</summary><p>YouTube、Bilibili、TikTok、Instagram、Facebook、X（Twitter）、Vimeo 等上千个网站。私人视频、需要付费的内容，以及有年龄限制的视频下载不了。</p></details>
+    <details><summary>买了 Pro 之后怎么用？</summary><p>付款后，邮件里会收到一组序号。打开素材工坊，按右上角「升级 Pro」，贴上序号再按「激活」就好。同一个序号最多可以用在 3 台电脑上。</p></details>
+    <details><summary>可以退款吗？</summary><p>购买后 14 天内，如果用起来不满意，回复购买邮件就可以申请退款。</p></details>
+    <details><summary>有 Mac 版吗？</summary><p>目前只有 Windows 版。Mac 版在计划中。</p></details>
+    <details><summary>下载别人的视频合法吗？</summary><p>请只下载你有权使用的内容，例如自己的作品、免版权素材、Creative Commons 授权的视频，或已经得到作者同意的内容，并遵守各网站的使用条款。素材工坊是工具，怎么使用由使用者自己负责。</p></details>
+    <details><summary>为什么开源？</summary><p>素材工坊用到了 FFmpeg 和 yt-dlp 这些优秀的开源项目，所以本身也以 GPL-3.0 开源。你付费买的 Pro 序号，是对开发的支持。</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap cols">
+  <div><h4>素材工坊</h4><p>给剪辑人的素材工具箱。</p><p>© 2026 素材工坊</p></div>
+  <div><h4>隐私</h4><p>素材工坊在你的电脑上运行，不收集任何资料。只有在你激活 Pro 时，序号会发送到 Gumroad 验证。</p></div>
+  <div><h4>开源与致谢</h4><p><a class="js-repo" href="#">GitHub 源代码</a>，以 GPL-3.0 授权。</p><p>内含 <a href="https://ffmpeg.org">FFmpeg</a>、<a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> 与 <a href="https://deno.com">Deno</a>。</p></div>
+</div></footer>
+
+<script>
+/* ---- fill these in once the accounts exist ---- */
+const SITE = {
+  repo: "mshrimp675/sucai-gongfang",
+  buy: "",           // Gumroad product link
+  price: "RM 39",
+};
+const dl = SITE.repo ? `https://github.com/${SITE.repo}/releases/latest/download/SucaiGongfang-Setup.exe` : "#download";
+document.querySelectorAll('.js-download').forEach(a=>a.href=dl);
+document.querySelectorAll('.js-buy').forEach(a=>{ if(SITE.buy){ a.href=SITE.buy; } else { a.textContent='即将推出'; a.removeAttribute('href'); a.style.opacity=.6; } });
+document.querySelectorAll('.js-repo').forEach(a=>a.href=SITE.repo?`https://github.com/${SITE.repo}`:'#');
+document.querySelectorAll('.js-price').forEach(s=>s.textContent=SITE.price);
+if(SITE.repo) fetch(`https://api.github.com/repos/${SITE.repo}/releases/latest`).then(r=>r.json()).then(r=>{ if(r.tag_name) document.querySelector('.js-version').textContent=`　最新版本 ${r.tag_name.replace(/^v/,'')}`; }).catch(()=>{});
+
+/* ---- film-leader countdown, once ---- */
+(function(){
+  const th=document.getElementById('theatre'), ring=document.getElementById('ring'), count=document.getElementById('count');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ th.classList.add('rolled'); return; }
+  let n=3, t0=null;
+  function frame(ts){
+    if(!t0) t0=ts;
+    const el=(ts-t0)/1000, sec=Math.floor(el), frac=el-sec;
+    if(sec>=3){ th.classList.add('rolled'); return; }
+    count.textContent=3-sec; ring.style.setProperty('--p', (frac*100).toFixed(1));
+    requestAnimationFrame(frame);
+  }
+  new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ o.disconnect(); setTimeout(()=>requestAnimationFrame(frame),400); } },{threshold:.4}).observe(th);
+})();
+</script>
+</body>
+</html>

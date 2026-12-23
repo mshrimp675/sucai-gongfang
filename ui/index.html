@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>素材工坊</title>
+<style>
+:root{
+  --night:#0B0D12; --screen:#12151C; --raise:#1A1E27; --raise-2:#232834; --line:rgba(232,220,200,.09); --line-2:rgba(232,220,200,.16);
+  --silver:#ECE6DB; --dim:#8E8A83; --faint:#5C5A57;
+  --tung:#F3B562; --tung-d:#E19A3A; --tung-glow:rgba(243,181,98,.22); --rec:#FF5A47; --teal:#5FC8C0;
+  --disp:"Bahnschrift","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  --f:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--f);color:var(--silver);font-size:15px;line-height:1.5;user-select:none;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(1100px 520px at 50% -180px,rgba(243,181,98,.13),transparent 70%),radial-gradient(900px 600px at 50% 120%,rgba(95,200,192,.06),transparent 70%),var(--night);
+  background-attachment:fixed;animation:warmup 1.1s ease-out both}
+@keyframes warmup{0%{opacity:0;filter:brightness(.4)}35%{opacity:.85;filter:brightness(1.25)}48%{opacity:.6}62%{opacity:1;filter:brightness(1.08)}100%{opacity:1;filter:none}}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45) 100%)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--tung);outline-offset:3px;border-radius:10px}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;
+  background:rgba(11,13,18,.7);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+.bar .left{display:flex;align-items:center;gap:12px;min-width:140px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:28px;height:28px}
+.logo b{font-family:var(--disp);font-weight:600;font-size:16px;letter-spacing:.14em}
+.right{display:flex;align-items:center;gap:6px}
+.tbtn{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--silver);font-size:14px;padding:7px 10px;border-radius:9px;opacity:.85}
+.tbtn:hover{background:var(--raise);opacity:1}
+.tbtn svg{font-size:17px}
+.probtn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(243,181,98,.45);color:var(--tung);background:rgba(243,181,98,.08);border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:600}
+.probtn:hover{background:rgba(243,181,98,.16)}
+.probtn.on{border-color:transparent;background:none;color:var(--tung);cursor:default}
+
+.wrap{max-width:800px;margin:0 auto;padding:30px 30px 80px}
+.step{display:none}
+.step.on{display:block;animation:cut .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes cut{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-family:var(--disp);font-size:36px;font-weight:700;letter-spacing:.01em;margin:4px 0 6px;line-height:1.15}
+.sub{color:var(--dim);font-size:15.5px;margin:0 0 26px}
+.sh{color:var(--dim);font-size:13px;margin:30px 0 10px 4px;letter-spacing:.04em}
+
+/* hero screen (letterbox) */
+.screen{position:relative;aspect-ratio:2.39/1;max-height:270px;width:100%;border-radius:6px;overflow:hidden;margin-bottom:26px;
+  background:radial-gradient(70% 120% at 50% 0%,rgba(243,181,98,.18),transparent 60%),linear-gradient(180deg,#151924,#0E1017);
+  box-shadow:0 0 0 1px var(--line),0 30px 80px -30px rgba(243,181,98,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.screen::before,.screen::after{content:"";position:absolute;left:0;right:0;height:13%;background:#06070A}
+.screen::before{top:0}.screen::after{bottom:0}
+.screen h1{font-size:40px;margin:0}
+.screen p{color:var(--dim);margin:8px 0 0}
+.screen .tc{position:absolute;bottom:3.2%;right:16px;z-index:1;font-family:var(--disp);font-size:11.5px;color:var(--faint);letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.screen .tc.l{right:auto;left:16px}
+
+/* icon tiles */
+.ico{--c:#F3B562;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--c);font-size:23px;flex-shrink:0;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,transparent),color-mix(in srgb,var(--c) 9%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}
+.ico.lg{width:60px;height:60px;border-radius:16px;font-size:30px}
+.ico.sm{width:34px;height:34px;border-radius:9px;font-size:17px}
+.ico svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* home doors */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.door{position:relative;text-align:left;border:0;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,var(--raise),var(--screen));
+  box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s,transform .2s}
+.door:hover{box-shadow:inset 0 0 0 1px var(--line-2),0 18px 40px -20px rgba(0,0,0,.8);transform:translateY(-2px)}
+.door:active{transform:scale(.99)}
+.door .ico{margin-bottom:12px}
+.door b{font-family:var(--disp);font-size:21px;font-weight:600}
+.door>span:not(.ico){color:var(--dim)}
+.door .chev{position:absolute;right:22px;top:28px;color:var(--faint);font-size:20px}
+.clip{display:flex;align-items:center;gap:14px;border-radius:14px;padding:12px 14px;margin-bottom:16px;background:rgba(243,181,98,.07);box-shadow:inset 0 0 0 1px rgba(243,181,98,.3)}
+.clip .tx{flex:1;min-width:0}
+.clip .tx div{font-weight:600}
+.clip .tx span{display:block;color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* grouped list */
+.group{border-radius:14px;overflow:hidden;background:var(--screen);box-shadow:inset 0 0 0 1px var(--line)}
+.rowi{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 16px;position:relative;width:100%;background:none;border:0;text-align:left}
+.rowi+.rowi::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
+.rowi.has-ico+.rowi::before,.rowi+.rowi.has-ico::before{left:62px}
+.rowi .lbl{flex:1;min-width:0}
+.rowi .lbl b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rowi .lbl span{display:block;color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button.rowi:hover{background:rgba(255,255,255,.025)}
+.rowi .check{color:var(--tung);font-size:18px;visibility:hidden}
+.rowi[aria-pressed=true] .check{visibility:visible}
+
+/* controls */
+.field{display:flex;gap:10px}
+.field input{flex:1;min-width:0;border:0;background:var(--screen);box-shadow:inset 0 0 0 1px var(--line-2);border-radius:12px;padding:14px 16px;font-size:16px;user-select:text}
+.field input::placeholder{color:var(--faint)}
+.field input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--tung),0 0 0 4px var(--tung-glow)}
+.pill{border:0;border-radius:999px;padding:9px 18px;background:var(--raise-2);color:var(--silver);font-weight:500;white-space:nowrap}
+.pill:hover{background:#2C3240}
+.pill.tung{background:var(--tung);color:#1B1206}
+.pill.tung:hover{background:#F7C47F}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:28px;border:0;border-radius:14px;background:var(--tung);color:#1B1206;font-size:17px;font-weight:700;padding:15px;
+  box-shadow:0 10px 30px -12px rgba(243,181,98,.6);transition:background .15s,transform .1s}
+.cta:hover{background:#F7C47F}
+.cta:active{transform:scale(.99)}
+.cta:disabled{background:var(--raise);color:var(--faint);box-shadow:none;cursor:not-allowed;transform:none}
+.cta.ghost{background:var(--raise);color:var(--silver);box-shadow:inset 0 0 0 1px var(--line)}
+.cta.ghost:hover{background:var(--raise-2)}
+.seg{display:inline-flex;background:var(--night);border-radius:10px;padding:3px;gap:2px;box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{border:0;background:none;border-radius:8px;padding:5px 14px;font-size:14px;color:var(--dim);white-space:nowrap;font-family:var(--disp)}
+.seg button[aria-pressed=true]{background:var(--raise-2);color:var(--silver);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.switch{appearance:none;width:50px;height:30px;border-radius:999px;background:var(--raise-2);position:relative;cursor:pointer;transition:background .2s;flex-shrink:0;margin:0}
+.switch::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#D8D2C7;transition:transform .22s cubic-bezier(.3,.7,.4,1),background .2s}
+.switch:checked{background:var(--tung)}
+.switch:checked::after{transform:translateX(20px);background:#fff}
+input.tcin{width:94px;border:0;background:var(--night);box-shadow:inset 0 0 0 1px var(--line-2);border-radius:9px;padding:7px 8px;text-align:center;font-family:var(--disp);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+input.tcin::placeholder{color:var(--faint)}
+input.tcin:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--tung)}
+.to{color:var(--dim)}
+.badge{font-family:var(--disp);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--tung);border:1px solid rgba(243,181,98,.5);border-radius:5px;padding:0 5px;line-height:17px}
+
+/* preview */
+.preview{display:flex;gap:16px;align-items:center;margin-top:12px;padding:10px;border-radius:14px;background:var(--screen);box-shadow:inset 0 0 0 1px var(--line)}
+.preview img{width:160px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--raise);flex-shrink:0}
+.preview .t{font-weight:600;font-size:16px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.preview .m{color:var(--dim);font-size:13.5px;margin-top:3px}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--raise-2);border-top-color:var(--tung);animation:sp .8s linear infinite;display:inline-block;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* option tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#dlKind{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{position:relative;text-align:left;border:0;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--screen);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .15s,background .15s}
+.tile:hover{background:var(--raise)}
+.tile b{font-size:15.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+.tile div>span{color:var(--dim);font-size:13px;display:block;margin-top:2px}
+.tile[aria-pressed=true]{background:linear-gradient(180deg,rgba(243,181,98,.10),rgba(243,181,98,.03));box-shadow:inset 0 0 0 1.5px var(--tung),0 0 26px -6px var(--tung-glow)}
+.tile .tick{position:absolute;right:13px;top:13px;width:21px;height:21px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--faint);display:grid;place-items:center;color:#1B1206;font-size:13px}
+.tile[aria-pressed=true] .tick{background:var(--tung);box-shadow:none}
+.tile .tick svg{visibility:hidden;stroke-width:3}
+.tile[aria-pressed=true] .tick svg{visibility:visible}
+.disclose{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--tung);font-size:14.5px;padding:18px 0 0 4px}
+.disclose svg{transition:transform .2s}
+.disclose[aria-expanded=true] svg{transform:rotate(90deg)}
+.pickcard{width:100%;border:0;border-radius:18px;padding:34px;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--screen);
+  box-shadow:inset 0 0 0 1.5px var(--line-2);background-image:repeating-linear-gradient(90deg,transparent 0 10px,rgba(232,220,200,.035) 10px 11px)}
+.pickcard:hover{box-shadow:inset 0 0 0 1.5px rgba(243,181,98,.5)}
+.pickcard b{font-family:var(--disp);font-size:18px;color:var(--tung);font-weight:600}
+.pickcard span{color:var(--dim);font-size:13.5px}
+.xbtn{border:0;background:none;color:var(--faint);font-size:21px;padding:2px;border-radius:50%;display:grid}
+.xbtn:hover{color:var(--dim)}
+
+/* film-leader countdown ring */
+.leader{--p:0;--c:var(--tung);position:relative;width:42px;height:42px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
+  background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(232,220,200,.10) 0)}
+.leader::before{content:"";position:absolute;inset:3px;border-radius:50%;background:
+  linear-gradient(var(--line-2),var(--line-2)) center/1px 100% no-repeat,linear-gradient(var(--line-2),var(--line-2)) center/100% 1px no-repeat,var(--screen)}
+.leader span{position:relative;font-family:var(--disp);font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--screen);padding:0 2px;border-radius:3px}
+.leader svg{position:relative;font-size:19px;stroke-width:2.6}
+.leader.done{--c:var(--teal);--p:100}
+.leader.done svg{color:var(--teal)}
+.leader.error{--c:var(--rec);--p:100}
+.leader.error svg{color:var(--rec)}
+.leader.cancelled{--c:var(--faint);--p:100}
+.leader.big{width:168px;height:168px;margin:0 auto 8px}
+.leader.big::before{inset:7px}
+.leader.big span{font-size:44px;font-weight:700;letter-spacing:-.02em;padding:0 8px}
+.leader.big span small{font-size:20px;margin-left:2px}
+.leader.big svg{font-size:64px}
+.hero-prog{text-align:center;padding:12px 0 22px}
+.hero-prog .now{color:var(--dim);font-size:14px;margin-top:6px;max-width:520px;margin-left:auto;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec{display:inline-flex;align-items:center;gap:6px;font-family:var(--disp);font-size:12px;letter-spacing:.12em;color:var(--rec)}
+.rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rec);box-shadow:0 0 10px var(--rec);animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.job .lbl{display:flex;flex-direction:column;gap:2px}
+.job .det{color:var(--dim);font-size:13px}
+.job.error .det{color:var(--rec)}
+.job.done .det{color:var(--teal)}
+.job .acts{display:flex;gap:6px;align-items:center}
+.job .acts .pill{padding:6px 14px;font-size:13.5px}
+.iconbtn{border:0;background:none;color:var(--dim);font-size:18px;padding:6px;border-radius:8px;display:grid}
+.iconbtn:hover{background:var(--raise-2);color:var(--silver)}
+.recent-head{display:flex;justify-content:space-between;align-items:baseline}
+.btnrow{display:flex;gap:12px;margin-top:24px}
+.btnrow .cta{margin-top:0}
+.banner{display:flex;align-items:center;gap:12px;border-radius:12px;padding:10px 14px;margin-bottom:18px;background:rgba(95,200,192,.08);box-shadow:inset 0 0 0 1px rgba(95,200,192,.3);font-size:14px}
+.banner .grow{flex:1}
+
+.veil{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(11,13,18,.82);backdrop-filter:blur(10px)}
+.veil.on{display:grid}
+.veil div{border:2px dashed var(--tung);border-radius:24px;padding:54px 80px;color:var(--tung);font-family:var(--disp);font-size:22px;font-weight:600}
+
+dialog{border:0;border-radius:20px;padding:0;width:600px;max-width:92vw;max-height:88vh;background:var(--screen);color:var(--silver);box-shadow:0 0 0 1px var(--line-2),0 40px 100px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(4,5,8,.66);backdrop-filter:blur(4px)}
+.dlg{padding:26px}
+.dlg h2{font-family:var(--disp);margin:0;font-size:22px;font-weight:700}
+.dlg .sh{margin-top:22px}
+.path{color:var(--dim);font-size:12.5px;word-break:break-all;white-space:normal!important}
+.prohead{padding:26px 26px 16px;text-align:center;background:radial-gradient(80% 120% at 50% 0%,rgba(243,181,98,.22),transparent 70%)}
+.prohead img{width:56px;height:56px}
+.prohead h2{font-family:var(--disp);font-size:26px;margin:10px 0 2px}
+.prohead p{color:var(--dim);margin:0}
+.prolist{list-style:none;margin:0;padding:4px 26px 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.prolist li{display:flex;gap:10px;padding:8px 0}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--raise-2);border-radius:10px;border:3px solid transparent;background-clip:padding-box}::-webkit-scrollbar-button{display:none}
+.prolist svg{color:var(--tung);font-size:18px;margin-top:2px;stroke-width:2.4}
+.prolist b{display:block;font-weight:600}
+.prolist span{color:var(--dim);font-size:13px}
+.profoot{padding:6px 26px 26px}
+.keyrow{display:flex;gap:8px;margin-top:14px}
+.keyrow input{flex:1;min-width:0;border:0;background:var(--night);box-shadow:inset 0 0 0 1px var(--line-2);border-radius:10px;padding:10px 12px;font-family:var(--disp);letter-spacing:.04em;user-select:text}
+.keyrow input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--tung)}
+.msg{font-size:13px;margin-top:8px;min-height:18px;color:var(--dim)}
+.msg.bad{color:var(--rec)} .msg.ok{color:var(--teal)}
+.closex{position:absolute;right:14px;top:14px;border:0;background:var(--raise);color:var(--dim);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px}
+.closex:hover{color:var(--silver)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,14px);opacity:0;background:rgba(26,30,39,.95);box-shadow:0 0 0 1px var(--line-2);color:var(--silver);border-radius:999px;padding:10px 20px;transition:.25s;pointer-events:none;z-index:60;font-size:14px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fine{color:var(--faint);font-size:12px;line-height:1.6;margin-top:16px}
+.linkish{background:none;border:0;color:var(--tung);padding:0;font-size:inherit}
+@media (max-width:760px){.doors,.tiles{grid-template-columns:1fr}.screen h1{font-size:30px}}
+@media (prefers-reduced-motion:reduce){*,body{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-reel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="7" r="1.7"/><circle cx="12" cy="17" r="1.7"/><circle cx="7" cy="12" r="1.7"/><circle cx="17" cy="12" r="1.7"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13.5" height="12" rx="3"/><path d="m16 10.5 5.5-3v9l-5.5-3"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l6.5-6.5M3.5 20.5 10 14"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2.8"/><circle cx="6" cy="17.5" r="2.8"/><path d="M8.3 8.2 20 18M8.3 15.8 20 6"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="m17 2.5 3.5 3.5-3.5 3.5"/><path d="M3.5 11.5V10a4 4 0 0 1 4-4h13"/><path d="m7 21.5-3.5-3.5L7 14.5"/><path d="M20.5 12.5V14a4 4 0 0 1-4 4h-13"/></symbol>
+  <symbol id="i-clap" viewBox="0 0 24 24"><path d="M3.5 10h17v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="m3.5 10-.6-3.2a1.5 1.5 0 0 1 1.2-1.7L17.6 2.6a1.5 1.5 0 0 1 1.7 1.2L20 7"/><path d="m8 4.7 2.2 4.3M13 3.8l2.2 4.3"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h1.5M7 8.5v7M10.5 5v14M14 8v8M17.5 10v4M21 12h-.5"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 15.5-5-5-9.5 9"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5 3 8.5l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 4.5-7.5 7.5 7.5 7.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-bang" viewBox="0 0 24 24"><path d="M12 6v8M12 18v.2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+</svg>
+
+<div class="bar">
+  <div class="left">
+    <div class="logo" id="logo"><img src="icon.png" alt=""><b>素材工坊</b></div>
+    <button class="tbtn" id="backBtn" hidden><svg class="i"><use href="#i-back"/></svg>返回</button>
+  </div>
+  <div class="right">
+    <button class="probtn" id="proBtn"><svg class="i"><use href="#i-star"/></svg>升级 Pro</button>
+    <button class="tbtn" id="openSettings"><svg class="i"><use href="#i-gear"/></svg>设置</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="banner" id="updBanner" hidden><span class="grow" id="updText"></span><button class="pill" id="updGo">去下载</button></div>
+
+  <!-- HOME -->
+  <section class="step on" id="s-home">
+    <div class="screen">
+      <span class="tc l">素材工坊</span><span class="tc">00:00:00:00</span>
+      <h1>你想做什么？</h1>
+      <p>选一个，接下来会一步一步带你做。</p>
+    </div>
+    <div class="clip" id="clipBar" hidden>
+      <span class="ico sm"><svg><use href="#i-link"/></svg></span>
+      <div class="tx"><div>你刚复制了一个链接</div><span id="clipUrl"></span></div>
+      <button class="pill tung" id="clipGo">下载</button>
+    </div>
+    <div class="doors">
+      <button class="door" id="doorDl">
+        <span class="ico lg" style="--c:#F3B562"><svg><use href="#i-down"/></svg></span>
+        <b>下载视频或音乐</b>
+        <span>YouTube、Bilibili、TikTok、Instagram 等网站，贴上链接就能下载。</span>
+        <svg class="i chev"><use href="#i-chev"/></svg>
+      </button>
+      <button class="door" id="doorFile">
+        <span class="ico lg" style="--c:#5FC8C0"><svg><use href="#i-reel"/></svg></span>
+        <b>处理电脑里的素材</b>
+        <span>转格式、变小、剪一段、做 GIF、图片转换。</span>
+        <svg class="i chev"><use href="#i-chev"/></svg>
+      </button>
+    </div>
+    <div id="recentWrap" hidden>
+      <div class="recent-head"><div class="sh">最近</div><button class="tbtn" id="clearDone">清除已完成</button></div>
+      <div class="group" id="recent"></div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="step" id="s-dl">
+    <h1>下载视频或音乐</h1>
+    <p class="sub">在网站上复制链接，贴到下面。</p>
+    <div class="field">
+      <input id="url" placeholder="贴上链接" spellcheck="false">
+      <button class="pill" id="pasteBtn">粘贴</button>
+    </div>
+    <div class="preview" id="preview" hidden>
+      <img id="pvImg" alt="">
+      <div style="min-width:0"><div class="t" id="pvTitle"></div><div class="m" id="pvMeta"></div></div>
+    </div>
+    <div class="sh">下载成</div>
+    <div class="tiles" id="dlKind">
+      <button class="tile" data-v="mp4" aria-pressed="true"><span class="ico" style="--c:#6AA6F8"><svg><use href="#i-video"/></svg></span>
+        <div><b>视频</b><span>MP4，有画面有声音</span></div><span class="tick"><svg class="i"><use href="#i-check"/></svg></span></button>
+      <button class="tile" data-v="mp3" aria-pressed="false"><span class="ico" style="--c:#E87A90"><svg><use href="#i-note"/></svg></span>
+        <div><b>音乐</b><span>MP3，只要声音</span></div><span class="tick"><svg class="i"><use href="#i-check"/></svg></span></button>
+    </div>
+    <button class="disclose" id="advBtn" aria-expanded="false"><svg class="i"><use href="#i-chev"/></svg>更多选项</button>
+    <div id="adv" hidden>
+      <div class="sh" style="margin-top:12px">可以不用改</div>
+      <div class="group">
+        <div class="rowi vid-only"><div class="lbl"><b>画质</b></div><span class="seg" id="dlHeight"></span></div>
+        <label class="rowi vid-only"><div class="lbl"><b>最高画质（4K）</b><span>有些剪辑软件可能打不开</span></div><input type="checkbox" class="switch" id="dlOrig"></label>
+        <div class="rowi aud-only" hidden><div class="lbl"><b>音频格式</b></div><span class="seg" id="dlAudio">
+          <button data-v="mp3" aria-pressed="true">MP3</button><button data-v="wav" aria-pressed="false">WAV</button><button data-v="m4a" aria-pressed="false">M4A</button></span></div>
+        <div class="rowi"><div class="lbl"><b>只要一段</b><span>例如 1:30，留空就是整条</span></div><input class="tcin" id="dlStart" placeholder="开头"><span class="to">到</span><input class="tcin" id="dlEnd" placeholder="结尾"></div>
+        <label class="rowi"><div class="lbl"><b>一起下载字幕</b></div><input type="checkbox" class="switch" id="dlSubs"></label>
+        <label class="rowi"><div class="lbl"><b>整个播放列表</b></div><input type="checkbox" class="switch" id="dlList"></label>
+      </div>
+    </div>
+    <button class="cta" id="dlGo" disabled>下载</button>
+    <p class="fine">请只下载你有权使用的内容，例如自己的作品、免版权素材，或已获得授权的视频。</p>
+  </section>
+
+  <!-- FILES -->
+  <section class="step" id="s-file">
+    <h1>处理电脑里的素材</h1>
+    <p class="sub">先选文件，再选要变成什么。</p>
+    <button class="pickcard" id="pickBtn">
+      <span class="ico lg" style="--c:#5FC8C0"><svg><use href="#i-plus"/></svg></span>
+      <b>选择文件</b><span>也可以直接把文件拖进这个窗口</span>
+    </button>
+    <div id="hasFiles" hidden><div class="group" id="fileList"></div></div>
+    <div id="actionArea" hidden>
+      <div class="sh">要变成什么？</div>
+      <div class="tiles" id="actions"></div>
+      <div id="actOpts" hidden></div>
+      <button class="cta" id="fileGo" disabled>开始</button>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="step" id="s-prog">
+    <div class="hero-prog" id="heroProg"></div>
+    <div class="group" id="progList"></div>
+    <div class="btnrow">
+      <button class="cta ghost" id="openFolderBtn"><svg class="i"><use href="#i-folder"/></svg>打开文件夹</button>
+      <button class="cta" id="againBtn">完成</button>
+    </div>
+  </section>
+</div>
+
+<div class="veil" id="veil"><div>松开鼠标，添加素材</div></div>
+
+<!-- PRO -->
+<dialog id="proDlg">
+  <button class="closex" data-close aria-label="关闭"><svg class="i"><use href="#i-x"/></svg></button>
+  <div class="prohead"><img src="icon.png" alt=""><h2>素材工坊 Pro</h2><p id="proWhy">一次买断，永久使用，最多 3 台电脑。</p></div>
+  <ul class="prolist" id="proList"></ul>
+  <div class="profoot">
+    <div id="proBuyArea">
+      <button class="cta" id="buyBtn" style="margin-top:18px">购买 Pro</button>
+      <div class="sh" style="margin:20px 0 0">已经买了？贴上邮件里收到的序号</div>
+      <div class="keyrow"><input id="keyIn" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" spellcheck="false"><button class="pill tung" id="actBtn">激活</button></div>
+      <div class="msg" id="actMsg"></div>
+    </div>
+    <div id="proOwned" hidden>
+      <div class="banner" style="margin:18px 0 0"><span class="grow">Pro 已解锁<span class="path" id="proEmail"></span></span></div>
+      <button class="cta ghost" data-close style="margin-top:16px">好</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- SETTINGS -->
+<dialog id="settings">
+  <button class="closex" data-close aria-label="关闭"><svg class="i"><use href="#i-x"/></svg></button>
+  <div class="dlg">
+    <h2>设置</h2>
+    <div class="sh">下载的文件</div>
+    <div class="group"><button class="rowi" id="chDl"><div class="lbl"><b>保存到</b><span class="path" id="sDl"></span></div><span class="tbtn">更改</span></button></div>
+    <div class="sh">处理好的文件</div>
+    <div class="group" id="cvMode">
+      <button class="rowi" data-v="beside"><div class="lbl"><b>放在原文件旁边</b></div><svg class="i check"><use href="#i-check"/></svg></button>
+      <button class="rowi" data-v="folder"><div class="lbl"><b>放在固定的文件夹</b></div><svg class="i check"><use href="#i-check"/></svg></button>
+      <button class="rowi" id="chCv"><div class="lbl"><b>固定文件夹</b><span class="path" id="sCv"></span></div><span class="tbtn">更改</span></button>
+    </div>
+    <div class="sh">Pro</div>
+    <div class="group">
+      <div class="rowi"><div class="lbl"><b id="sPro">免费版</b><span id="sProSub">升级后可以批量处理、做 GIF、导出 ProRes</span></div><button class="pill" id="sProBtn">升级</button></div>
+    </div>
+    <div class="sh">关于</div>
+    <div class="group">
+      <div class="rowi"><div class="lbl"><b>版本</b><span id="sVer"></span></div></div>
+      <div class="rowi"><div class="lbl"><b>下载组件</b><span id="sYt"></span></div></div>
+      <div class="rowi" id="sLinks" hidden><div class="lbl"><b>官网与源代码</b></div><button class="tbtn" id="sWeb">官网</button><button class="tbtn" id="sRepo">GitHub</button></div>
+    </div>
+    <p class="fine">素材工坊在你的电脑上运行，不收集任何资料。下载功能请只用于你有权使用的内容，并遵守各网站的使用条款。本软件以 GPL-3.0 开源，内含 FFmpeg（GPL）与 yt-dlp。</p>
+  </div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let api, S = {}, LIC = {pro:false, features:[]}, step = 'home', files = [], fileKind = null, action = null, watch = [];
+const ic = (id, c, cls='') => `<span class="ico ${cls}" style="--c:${c}"><svg><use href="#i-${id}"/></svg></span>`;
+const si = id => `<svg class="i"><use href="#i-${id}"/></svg>`;
+
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),2800); }
+function human(n){ if(!n) return ''; const u=['B','KB','MB','GB']; let i=0; while(n>=1024&&i<3){n/=1024;i++} return (i<2?n.toFixed(0):n.toFixed(1))+' '+u[i]; }
+function tc(s){ if(!s && s!==0) return ''; s=Math.round(s); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60;
+  return (h? h+':'+String(m).padStart(2,'0') : m)+':'+String(x).padStart(2,'0'); }
+function esc(t){ return String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function pick(group, v){ group.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v)); }
+function picked(group){ const b=group && group.querySelector('[aria-pressed=true]'); return b && b.dataset.v; }
+function radio(group, onChange){ group.addEventListener('click', e=>{ const b=e.target.closest('[data-v]'); if(!b) return; pick(group,b.dataset.v); onChange&&onChange(b.dataset.v); }); }
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+function go(s){
+  step=s; $$('.step').forEach(x=>x.classList.toggle('on', x.id==='s-'+s));
+  $('#logo').hidden = s!=='home'; $('#backBtn').hidden = s==='home' || s==='prog';
+  window.scrollTo(0,0); if(s==='home') checkClipboard();
+}
+$('#backBtn').onclick=()=>go('home');
+
+/* ---------- Pro ---------- */
+function renderPro(){
+  $('#proBtn').classList.toggle('on', LIC.pro);
+  $('#proBtn').innerHTML = si('star') + (LIC.pro ? 'Pro' : '升级 Pro');
+  $('#proList').innerHTML = LIC.features.map(([b,s])=>`<li>${si('check')}<div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join('');
+  $('#proBuyArea').hidden = LIC.pro; $('#proOwned').hidden = !LIC.pro;
+  $('#proEmail').textContent = LIC.email ? '　'+LIC.email : '';
+  $('#buyBtn').disabled = !LIC.on_sale; $('#buyBtn').textContent = LIC.on_sale ? '购买 Pro' : 'Pro 版即将推出';
+  $('#sPro').textContent = LIC.pro ? 'Pro 已解锁' : '免费版';
+  $('#sProSub').textContent = LIC.pro ? (LIC.email || ('序号 …'+LIC.key_tail)) : '升级后可以批量处理、做 GIF、导出 ProRes';
+  $('#sProBtn').textContent = LIC.pro ? '在这台电脑停用' : '升级';
+  renderFiles();
+}
+function openPro(why){ $('#proWhy').textContent = why ? `「${why}」是 Pro 功能。一次买断，永久使用。` : '一次买断，永久使用，最多 3 台电脑。'; $('#actMsg').textContent=''; $('#actMsg').className='msg'; $('#proDlg').showModal(); }
+$('#proBtn').onclick=()=>openPro();
+$('#buyBtn').onclick=()=>api.open_url('buy');
+$('#actBtn').onclick=async()=>{
+  const m=$('#actMsg'); m.className='msg'; m.innerHTML='<span class="spin"></span>正在验证';
+  const r=await api.activate_license($('#keyIn').value);
+  m.className='msg '+(r.ok?'ok':'bad'); m.textContent=r.message;
+  if(r.ok){ LIC=r.status; renderPro(); toast('Pro 已解锁'); }
+};
+$('#sProBtn').onclick=async()=>{ if(LIC.pro){ if(confirm('在这台电脑停用 Pro？之后可以用同一个序号重新激活。')){ LIC=await api.deactivate_license(); renderPro(); } } else { $('#settings').close(); openPro(); } };
+
+/* ---------- home ---------- */
+async function checkClipboard(){
+  try{ const t=(await navigator.clipboard.readText()).trim();
+    const ok=/^https?:\/\/\S+$/.test(t); $('#clipBar').hidden=!ok; if(ok){ $('#clipUrl').textContent=t; $('#clipBar').dataset.u=t; } }
+  catch(e){ $('#clipBar').hidden=true; }
+}
+$('#doorDl').onclick=()=>{ go('dl'); $('#url').focus(); };
+$('#clipGo').onclick=()=>{ go('dl'); $('#url').value=$('#clipBar').dataset.u; onUrl(); };
+$('#doorFile').onclick=async()=>{ go('file'); if(!files.length) await pickFiles(); };
+
+/* ---------- download ---------- */
+let pvTimer, pvFor='', heights=null;
+function onUrl(){
+  const u=$('#url').value.trim(), ok=/^https?:\/\//i.test(u);
+  $('#dlGo').disabled=!ok; clearTimeout(pvTimer);
+  if(!ok){ $('#preview').hidden=true; pvFor=''; return; }
+  if(u===pvFor) return;
+  pvTimer=setTimeout(async()=>{
+    pvFor=u; $('#preview').hidden=false; $('#pvImg').removeAttribute('src');
+    $('#pvTitle').innerHTML='<span class="spin"></span>正在读取'; $('#pvMeta').textContent='';
+    const r=await api.fetch_info(u); if(pvFor!==u) return;
+    if(r.error){ $('#pvTitle').textContent=r.error; $('#pvMeta').textContent='检查一下链接对不对'; return; }
+    if(r.thumbnail) $('#pvImg').src=r.thumbnail;
+    $('#pvTitle').textContent=r.title||'（没有标题）';
+    $('#pvMeta').textContent=[r.site, r.uploader, r.is_playlist?`播放列表，共 ${r.count} 个`:tc(r.duration)].filter(Boolean).join('，');
+    if(r.is_playlist){ $('#dlList').checked=true; setAdv(true); }
+    heights=r.heights; buildHeights();
+  },400);
+}
+$('#url').addEventListener('input', onUrl);
+$('#pasteBtn').onclick=async()=>{ try{ $('#url').value=(await navigator.clipboard.readText()).trim(); onUrl(); }catch(e){ $('#url').focus(); toast('按 Ctrl+V 粘贴'); } };
+radio($('#dlKind'), v=>{ $$('.vid-only').forEach(e=>e.hidden=v!=='mp4'); $$('.aud-only').forEach(e=>e.hidden=v==='mp4'); });
+radio($('#dlAudio'));
+function setAdv(open){ $('#adv').hidden=!open; $('#advBtn').setAttribute('aria-expanded', open); }
+$('#advBtn').onclick=()=>setAdv($('#adv').hidden);
+function buildHeights(){
+  const orig=$('#dlOrig').checked; let hs=[2160,1440,1080,720,480];
+  if(heights&&heights.length) hs=hs.filter(h=>heights.some(k=>k>=h*0.9)||h<=480);
+  if(!orig) hs=hs.filter(h=>h<=1080);
+  const prev=picked($('#dlHeight'));
+  $('#dlHeight').innerHTML=hs.map(h=>`<button data-v="${h}">${h>=2160?'4K':h+'p'}</button>`).join('');
+  pick($('#dlHeight'), hs.includes(+prev)?prev: String(hs.includes(1080)?1080:hs[0]));
+}
+radio($('#dlHeight')); $('#dlOrig').onchange=buildHeights;
+$('#dlGo').onclick=async()=>{
+  const kind=picked($('#dlKind'));
+  const o={format: kind==='mp4'?'mp4':picked($('#dlAudio')), h264:!$('#dlOrig').checked, height:picked($('#dlHeight'))||'1080',
+           subs:$('#dlSubs').checked, playlist:$('#dlList').checked, start:$('#dlStart').value, end:$('#dlEnd').value};
+  watch = await api.add_downloads([$('#url').value.trim()], o);
+  $('#url').value=''; onUrl(); showProgress('download');
+};
+
+/* ---------- files ---------- */
+const ACTIONS={
+  video:[
+    {v:'mp4', i:'video', c:'#6AA6F8', b:'普通 MP4', s:'哪里都能打开'},
+    {v:'mp3', i:'note', c:'#E87A90', b:'只要声音', s:'拿出视频里的声音（MP3）'},
+    {v:'compress', i:'shrink', c:'#7CC47F', b:'变小', s:'方便用 WhatsApp、Email 发送'},
+    {v:'trim', i:'scissors', c:'#F3B562', b:'剪一段', s:'只要其中某一段'},
+    {v:'gif', i:'loop', c:'#A98BF5', b:'做成 GIF', s:'几秒钟的动图', pro:true},
+    {v:'mov', i:'clap', c:'#5FC8C0', b:'剪辑用 MOV', s:'ProRes，DaVinci 更顺', pro:true},
+  ],
+  audio:[
+    {v:'mp3', i:'note', c:'#E87A90', b:'MP3', s:'最通用的音乐格式'},
+    {v:'wav', i:'wave', c:'#5FC8C0', b:'WAV 无损', s:'音质最好，适合剪辑', pro:true},
+    {v:'m4a', i:'note', c:'#A98BF5', b:'M4A', s:'体积小，苹果设备友好', pro:true},
+    {v:'trim', i:'scissors', c:'#F3B562', b:'剪一段', s:'只要其中某一段'},
+  ],
+  image:[
+    {v:'jpg', i:'photo', c:'#6AA6F8', b:'JPG', s:'最通用，HEIC 转这个'},
+    {v:'png', i:'layers', c:'#5FC8C0', b:'PNG', s:'保留透明背景'},
+    {v:'webp', i:'globe', c:'#7CC47F', b:'WebP', s:'网站用，文件最小'},
+  ],
+};
+const KIND_NAME={video:'视频',audio:'音频',image:'图片'};
+const KIND_ICON={video:['video','#6AA6F8'],audio:['note','#E87A90'],image:['photo','#7CC47F']};
+const proTag = () => LIC.pro ? '' : '<span class="badge">PRO</span>';
+
+async function pickFiles(){ const r=await api.pick_files('any'); addFiles(r); }
+$('#pickBtn').onclick=pickFiles;
+function addFiles(items){
+  let skip=0;
+  for(const it of items){
+    if(!['video','audio','image'].includes(it.kind)){ skip++; continue; }
+    if(!fileKind) fileKind=it.kind;
+    if(it.kind!==fileKind){ skip++; continue; }
+    if(!files.some(f=>f.path===it.path)) files.push(it);
+  }
+  if(skip) toast(fileKind? `一次只能处理同一类文件（${KIND_NAME[fileKind]}），跳过了 ${skip} 个` : `看不懂这种文件，跳过了 ${skip} 个`);
+  renderFiles();
+}
+function renderFiles(){
+  if(!files.length){ fileKind=null; action=null; }
+  $('#pickBtn').hidden=!!files.length; $('#hasFiles').hidden=!files.length; $('#actionArea').hidden=!files.length;
+  $('#fileList').innerHTML=files.map((f,i)=>{
+    const meta=[f.width?`${f.width}×${f.height}`:'', f.duration?tc(f.duration):'', human(f.size)].filter(Boolean).join('，');
+    const [k,c]=KIND_ICON[f.kind];
+    return `<div class="rowi has-ico">${ic(k,c,'sm')}<div class="lbl"><b title="${esc(f.path)}">${esc(f.name)}</b><span>${meta}</span></div><button class="xbtn" aria-label="移除" data-i="${i}">${si('x')}</button></div>`;
+  }).join('') + (files.length? `<button class="rowi has-ico" id="addMore">${ic('plus','#8E8A83','sm')}<div class="lbl"><b style="color:var(--tung)">再加文件</b><span>${LIC.pro?'可以一次处理很多个':'一次处理多个文件是 Pro 功能'}</span></div></button>`:'');
+  $$('#fileList .xbtn').forEach(b=>b.onclick=()=>{ files.splice(+b.dataset.i,1); renderFiles(); });
+  if($('#addMore')) $('#addMore').onclick=pickFiles;
+  if(files.length){
+    const list=ACTIONS[fileKind];
+    if(!list.some(a=>a.v===action)) action=null;
+    $('#actions').innerHTML=list.map(a=>`<button class="tile" data-v="${a.v}" aria-pressed="${a.v===action}">${ic(a.i,a.c)}<div><b>${a.b}${a.pro?proTag():''}</b><span>${a.s}</span></div><span class="tick">${si('check')}</span></button>`).join('');
+  }
+  renderOpts();
+}
+$('#actions').addEventListener('click', e=>{
+  const b=e.target.closest('[data-v]'); if(!b) return;
+  const a=ACTIONS[fileKind].find(x=>x.v===b.dataset.v);
+  if(a.pro && !LIC.pro){ openPro(a.b); return; }
+  action=a.v; pick($('#actions'),action); renderOpts(); $('#fileGo').scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+
+const timeRow = `<div class="rowi"><div class="lbl"><b>从哪里到哪里</b><span>例如 1:30 或 90 秒</span></div><input class="tcin" id="oStart" placeholder="开头"><span class="to">到</span><input class="tcin" id="oEnd" placeholder="结尾"></div>`;
+function renderOpts(){
+  const box=$('#actOpts'); let h='';
+  const dur = files.length===1 && files[0].duration ? `，这个文件长 ${tc(files[0].duration)}` : '';
+  const chk = `<svg class="i check"><use href="#i-check"/></svg>`;
+  if(action==='compress') h=`<div class="sh">要多小</div><div class="group" id="oSize">
+      <button class="rowi" data-v="wa" aria-pressed="true"><div class="lbl"><b>发 WhatsApp</b><span>压到 16 MB 以内</span></div>${chk}</button>
+      <button class="rowi" data-v="email" aria-pressed="false"><div class="lbl"><b>发 Email</b><span>压到 25 MB 以内</span></div>${chk}</button>
+      <button class="rowi" data-v="half" aria-pressed="false"><div class="lbl"><b>小一点</b><span>画质几乎不变</span></div>${chk}</button>
+      <button class="rowi" data-v="min" aria-pressed="false"><div class="lbl"><b>尽量小</b><span>画质会差一些</span></div>${chk}</button></div>`;
+  else if(action==='trim') h=`<div class="sh">要哪一段${dur}</div><div class="group">${timeRow}
+      <label class="rowi"><div class="lbl"><b style="display:flex;gap:8px;align-items:center">精确到每一帧${proTag()}</b><span>比较慢，但开头不会差一两秒</span></div><input type="checkbox" class="switch pro-sw" data-why="精确到每一帧剪切" id="oPrecise"></label></div>`;
+  else if(action==='gif') h=`<div class="sh">要哪一段${dur}</div><div class="group">${timeRow}
+      <div class="rowi"><div class="lbl"><b>大小</b><span>GIF 很占空间，建议 10 秒以内</span></div><span class="seg" id="oGif">
+      <button data-v="320" aria-pressed="false">小</button><button data-v="480" aria-pressed="true">中</button><button data-v="720" aria-pressed="false">大</button></span></div></div>`;
+  else if(fileKind==='image' && action) h=`<div class="sh">选项</div><div class="group"><label class="rowi"><div class="lbl"><b style="display:flex;gap:8px;align-items:center">顺便缩小尺寸${proTag()}</b><span>缩到 1920 像素宽，适合发给别人</span></div><input type="checkbox" class="switch pro-sw" data-why="缩小图片尺寸" id="oShrink"></label></div>`;
+  box.innerHTML=h; box.hidden=!h;
+  box.querySelectorAll('.group[id],.seg').forEach(g=>radio(g));
+  box.querySelectorAll('.pro-sw').forEach(sw=>sw.addEventListener('change',()=>{ if(sw.checked && !LIC.pro){ sw.checked=false; openPro(sw.dataset.why); } }));
+  const n=files.length;
+  $('#fileGo').disabled=!action;
+  $('#fileGo').textContent = !action ? '先选上面一个' : (n>1?`开始（${n} 个文件）`:'开始');
+}
+$('#fileGo').onclick=async()=>{
+  let tool, o;
+  if(fileKind==='image'){ tool='image'; o={target:action, max_width: $('#oShrink')?.checked? '1920':'0', quality:'90'}; }
+  else if(['mp4','mp3','mov','wav','m4a'].includes(action)){ tool='convert'; o={target:action}; }
+  else if(action==='compress'){ tool='compress'; const v=picked($('#oSize'));
+    o = v==='wa'?{mode:'size',size_mb:'15.5',height:'720'} : v==='email'?{mode:'size',size_mb:'24',height:'1080'} : v==='half'?{mode:'quality',quality:'high',height:'keep'} : {mode:'quality',quality:'small',height:'720'}; }
+  else if(action==='trim'){ tool='trim'; o={start:$('#oStart').value, end:$('#oEnd').value, precise:$('#oPrecise').checked}; }
+  else if(action==='gif'){ tool='gif';
+    if(!$('#oEnd').value && files.some(f=>(f.duration||0)>20)){ toast('视频比较长，先填一下到几秒'); $('#oEnd').focus(); return; }
+    o={start:$('#oStart').value, end:$('#oEnd').value, width:picked($('#oGif')), fps:'15'}; }
+  const r = await api.add_local(tool, files, o);
+  if(r && r.pro_required){ openPro(r.pro_required); return; }
+  watch=r; files=[]; renderFiles(); showProgress(tool);
+};
+
+let dragN=0;
+window.addEventListener('dragenter', e=>{ e.preventDefault(); dragN++; $('#veil').classList.add('on'); });
+window.addEventListener('dragleave', ()=>{ if(--dragN<=0){ dragN=0; $('#veil').classList.remove('on'); } });
+window.addEventListener('dragover', e=>e.preventDefault());
+window.addEventListener('drop', e=>{ e.preventDefault(); dragN=0; $('#veil').classList.remove('on'); });
+window.onDropFiles = async paths=>{ const items=await api.describe_files(paths); go('file'); addFiles(items); };
+
+/* ---------- progress ---------- */
+const JOB_ICON={download:['down','#F3B562'],convert:['swap','#6AA6F8'],compress:['shrink','#7CC47F'],trim:['scissors','#F3B562'],gif:['loop','#A98BF5'],image:['photo','#7CC47F']};
+let progKind='';
+function showProgress(kind){ progKind=kind; go('prog'); poll(); }
+$('#againBtn').onclick=()=>go('home');
+$('#openFolderBtn').onclick=()=>{ if(progKind==='download') api.open_folder('download_dir'); else { const j=lastJobs.find(x=>watch.includes(x.id)&&x.output); j? api.open_path(j.output) : api.open_folder('convert_dir'); } };
+
+function ring(j, big=false){
+  const live = j.status==='running'||j.status==='queued';
+  const p = live ? Math.round(j.progress) : 100;
+  const inner = live ? `<span>${p}${big?'<small>%</small>':''}</span>` : j.status==='done' ? si('check') : j.status==='error' ? si('bang') : si('x');
+  return `<div class="leader ${big?'big ':''}${live?'':j.status}" style="--p:${p}">${inner}</div>`;
+}
+function jobHTML(j){
+  const live = j.status==='running'||j.status==='queued';
+  let right='';
+  if(j.status==='done'&&j.output) right=`<button class="pill tung" data-play="${esc(j.output)}">打开</button><button class="iconbtn" title="在文件夹里显示" data-open="${esc(j.output)}">${si('folder')}</button>`;
+  else if(live) right=`<button class="tbtn" data-cancel="${j.id}">取消</button>`;
+  const detail = j.status==='queued' ? '等前面的做完' : j.detail;
+  return `<div class="rowi has-ico job ${j.status}">${ring(j)}<div class="lbl"><b title="${esc(j.title)}">${esc(j.title)}</b><span class="det">${esc(detail)}</span></div><div class="acts">${right}</div></div>`;
+}
+let lastJobs=[], lastHTML={};
+function setHTML(el, html){ if(lastHTML[el.id]!==html){ el.innerHTML=html; lastHTML[el.id]=html;
+  el.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>api.open_file(b.dataset.play));
+  el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>api.open_path(b.dataset.open));
+  el.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>api.cancel_job(b.dataset.cancel).then(poll)); } }
+async function poll(){
+  if(!api) return;
+  lastJobs = await api.list_jobs();
+  const mine = lastJobs.filter(j=>watch.includes(j.id));
+  const liveJobs = mine.filter(j=>j.status==='running'||j.status==='queued');
+  const bad = mine.filter(j=>j.status==='error').length;
+  let hero;
+  if(liveJobs.length){
+    const cur = liveJobs.find(j=>j.status==='running') || liveJobs[0];
+    hero = `${ring(cur,true)}<div class="rec">处理中</div><h1 style="margin-top:10px">${liveJobs.length>1?`还有 ${liveJobs.length} 个`:'正在处理'}</h1><div class="now">${esc(cur.title)}</div>`;
+  } else if(mine.length){
+    const st = bad===mine.length ? 'error' : 'done';
+    hero = `${ring({status:st},true)}<h1 style="margin-top:6px">${bad===mine.length?'没有成功':bad?`完成，但有 ${bad} 个失败`:'完成了'}</h1><div class="now">${bad?'失败的原因写在下面。':'按「打开」就能看到文件。'}</div>`;
+  } else hero='';
+  setHTML($('#heroProg'), hero);
+  setHTML($('#progList'), mine.map(jobHTML).join(''));
+  $('#recentWrap').hidden = !lastJobs.length;
+  setHTML($('#recent'), lastJobs.slice(0,6).map(jobHTML).join(''));
+}
+$('#clearDone').onclick=()=>api.clear_finished().then(poll);
+
+/* ---------- settings / about ---------- */
+function applySettings(s){
+  S=s; $('#sDl').textContent=s.download_dir; $('#sCv').textContent=s.convert_dir;
+  pick($('#cvMode'), s.convert_mode); $('#chCv').hidden = s.convert_mode!=='folder';
+}
+async function refreshAbout(){
+  const a = await api.about();
+  $('#sVer').textContent = a.version;
+  $('#sYt').textContent = `yt-dlp ${a.yt_dlp}` + (a.updater.message ? `，${a.updater.message}` : '');
+  $('#sLinks').hidden = !(a.website || a.repo); $('#sWeb').hidden=!a.website; $('#sRepo').hidden=!a.repo;
+  if(a.app_update && a.app_update.version){ $('#updBanner').hidden=false; $('#updText').textContent=`素材工坊 ${a.app_update.version} 已经推出`; }
+}
+$('#cvMode').addEventListener('click', e=>{ const b=e.target.closest('[data-v]'); if(b) api.set_setting('convert_mode', b.dataset.v).then(applySettings); });
+$('#openSettings').onclick=()=>{ refreshAbout(); $('#settings').showModal(); };
+$('#chDl').onclick=()=>api.pick_folder('download_dir').then(applySettings);
+$('#chCv').onclick=()=>api.pick_folder('convert_dir').then(applySettings);
+$('#sWeb').onclick=()=>api.open_url('website'); $('#sRepo').onclick=()=>api.open_url('repo');
+$('#updGo').onclick=()=>api.open_url('release');
+
+function tickTC(){ const el=document.querySelector('.screen .tc:not(.l)'); const d=new Date();
+  el.textContent=[d.getHours(),d.getMinutes(),d.getSeconds(),Math.floor(d.getMilliseconds()/1000*24)].map(n=>String(n).padStart(2,'0')).join(':'); }
+
+window.addEventListener('pywebviewready', async()=>{
+  api=window.pywebview.api;
+  applySettings(await api.get_settings());
+  LIC = await api.license_status(); renderPro();
+  buildHeights(); setInterval(poll, 600); poll(); checkClipboard();
+  tickTC(); setInterval(tickTC, 1000);
+  setTimeout(refreshAbout, 4000);
+});
+window.addEventListener('focus', ()=>{ if(step==='home') checkClipboard(); });
+</script>
+</body>
+</html>
