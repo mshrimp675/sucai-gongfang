@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube 转 MP4 下载器，免费无广告（最高 4K） | 素材工坊</title>
+<meta name="description" content="在 Windows 免费把 YouTube 视频下载成 MP4，最高 4K，没有广告。存成 H.264，DaVinci、Premiere 直接打得开。">
+<link rel="canonical" href="https://mshrimp675.github.io/sucai-gongfang/guides/youtube-to-mp4-zh.html">
+<link rel="alternate" hreflang="zh" href="https://mshrimp675.github.io/sucai-gongfang/guides/youtube-to-mp4-zh.html">
+<link rel="alternate" hreflang="en" href="https://mshrimp675.github.io/sucai-gongfang/guides/youtube-to-mp4.html">
+<meta property="og:title" content="YouTube 转 MP4 下载器，免费无广告（最高 4K）">
+<meta property="og:description" content="在 Windows 免费把 YouTube 视频下载成 MP4，最高 4K，没有广告。存成 H.264，DaVinci、Premiere 直接打得开。">
+<meta property="og:image" content="https://mshrimp675.github.io/sucai-gongfang/assets/og.png">
+<meta property="og:url" content="https://mshrimp675.github.io/sucai-gongfang/guides/youtube-to-mp4-zh.html">
+<link rel="icon" href="../assets/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "DaVinci 或 Premiere 打得开吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。默认存成 H.264 MP4，剪辑软件直接打得开。"}}, {"@type": "Question", "name": "有长度限制吗？", "acceptedAnswer": {"@type": "Answer", "text": "没有，只是长视频要多等一下。"}}]}</script>
+<style>@font-face{font-family:"Fredoka";src:url("../assets/fonts/Fredoka.ttf") format("truetype");font-weight:300 700}
+:root{--bg:#F3F7FC;--ink:#14264A;--dim:#5A6A86;--blue:#2457C5;--mint:#A9DCD7;--line:rgba(36,87,197,.12);--disp:"Fredoka","Microsoft YaHei UI","PingFang SC",sans-serif;--f:"Segoe UI","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--f);color:var(--ink);line-height:1.7;background:radial-gradient(900px 500px at 90% -160px,rgba(169,220,215,.55),transparent 70%),var(--bg)}
+a{color:var(--blue)}img{max-width:100%;display:block}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+nav{background:rgba(255,255,255,.85);border-bottom:1px solid var(--line)}nav .wrap{display:flex;align-items:center;gap:12px;height:60px}
+nav a.home{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:600;font-size:17px;margin-right:auto}
+nav a.home img{width:28px;height:28px;border-radius:8px}
+nav .lang{font-size:14px;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:999px;font-weight:700;padding:12px 24px;background:var(--blue);color:#fff;box-shadow:0 12px 30px -12px rgba(36,87,197,.6)}
+.btn.sm{padding:8px 16px;font-size:14px}
+header{padding:54px 0 10px}h1{font-family:var(--disp);font-size:clamp(32px,5vw,46px);line-height:1.15;margin:0 0 14px;color:var(--blue)}
+.intro{font-size:18px;color:var(--dim);margin:0 0 24px}
+h2{font-family:var(--disp);font-size:24px;margin:40px 0 12px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;background:#fff;border-radius:16px;padding:14px 18px 14px 62px;margin-bottom:10px;box-shadow:inset 0 0 0 1px var(--line)}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-family:var(--disp);font-weight:700;display:grid;place-items:center}
+ul.tips{padding-left:20px}ul.tips li{margin:6px 0}
+.shot{margin:26px 0;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(20,38,74,.4)}
+dl{margin:0}dt{font-weight:700;margin-top:14px}dd{margin:4px 0 0;color:var(--dim)}
+.cta{margin:44px 0;padding:24px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.cta img{height:70px}.cta div{flex:1;min-width:220px}.cta b{font-family:var(--disp);font-size:19px;display:block}.cta span{color:var(--dim);font-size:14px}
+.more{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.more a{display:inline-block;padding:6px 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-size:14px}
+footer{padding:30px 0 50px;color:var(--dim);font-size:13.5px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="home" href="../zh.html"><img src="../assets/icon.png" alt="">素材工坊</a>
+<a class="lang" href="youtube-to-mp4.html">English</a>
+<a class="btn sm" href="https://github.com/mshrimp675/sucai-gongfang/releases/latest/download/SucaiGongfang-Setup.exe">免费下载 Windows 版</a></div></nav>
+<main class="wrap">
+<header><h1>怎么把 YouTube 视频下载成 MP4</h1><p class="intro">素材工坊把 YouTube 视频存成哪里都打得开的 MP4，剪辑软件也可以，没有广告，不用等。</p><a class="btn" href="https://github.com/mshrimp675/sucai-gongfang/releases/latest/download/SucaiGongfang-Setup.exe">免费下载 Windows 版</a></header>
+<div class="shot"><img src="../assets/shot-home.webp" alt="素材工坊" loading="lazy"></div>
+<h2>步骤</h2><ol class="steps"><li>复制 YouTube 链接。</li><li>打开素材工坊，按「YouTube 转 MP4」（或直接按复制链接的提示）。</li><li>保持「视频（MP4）」。想选画质的话，在「更多选项」选 1080p、720p 或 480p。</li><li>按「下载」，完成后按「打开」。</li></ol>
+<h2>小技巧</h2><ul class="tips"><li>打开「最高画质（4K）」可以下载原始分辨率，但有些剪辑软件可能打不开。</li><li>打开「一起下载字幕」，字幕会存在视频旁边。</li><li>TikTok、Instagram、Bilibili、Facebook、X 的链接也一样能下载。</li></ul>
+<h2>常见问题</h2><dl><dt>DaVinci 或 Premiere 打得开吗？</dt><dd>可以。默认存成 H.264 MP4，剪辑软件直接打得开。</dd><dt>有长度限制吗？</dt><dd>没有，只是长视频要多等一下。</dd></dl>
+<div class="cta"><img src="../assets/ccb-emblem.png" alt="COOL COOL BIRD"><div><b>素材工坊免费，没有广告</b><span>适用于 Windows 10 和 11。YouTube 转 MP4、MP3，转格式、压缩、剪片、GIF、HEIC 转 JPG。</span></div><a class="btn" href="https://github.com/mshrimp675/sucai-gongfang/releases/latest/download/SucaiGongfang-Setup.exe">免费下载 Windows 版</a></div>
+<h2>更多教程</h2><ul class="more"><li><a href="youtube-to-mp3-zh.html">怎么把 YouTube 视频转成 MP3</a></li><li><a href="compress-video-for-whatsapp-zh.html">怎么把视频压到能发 WhatsApp 或 Email</a></li><li><a href="heic-to-jpg-zh.html">怎么把 iPhone 的 HEIC 照片转成 JPG</a></li><li><a href="video-to-gif-zh.html">怎么把视频做成 GIF</a></li></ul>
+</main>
+<footer><div class="wrap">由 COOL COOL BIRD PRODUCTION 出品 · <a href="https://www.instagram.com/coolcoolbird_production/">Instagram</a> · <a href="../zh.html">素材工坊</a></div></footer>
+</body>
+</html>
