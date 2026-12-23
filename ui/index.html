@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>素材工坊</title>
+<title>Footage Workshop</title>
 <style>
 :root{
   --night:#0B0D12; --screen:#12151C; --raise:#1A1E27; --raise-2:#232834; --line:rgba(232,220,200,.09); --line-2:rgba(232,220,200,.16);
@@ -239,7 +239,8 @@ dialog::backdrop{background:rgba(4,5,8,.66);backdrop-filter:blur(4px)}
 .reco .hide:hover{color:var(--tung)}
 .promo{margin:12px auto 0;display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,90,71,.12);color:#FF8A7A;font-size:13.5px;font-weight:600}
 .promo s{color:var(--dim);font-weight:400;margin-left:4px}
-.probtn.trial{color:var(--teal);box-shadow:inset 0 0 0 1px rgba(95,200,192,.45)}
+.probtn.on{color:var(--tung)}
+.probtn .i{transition:transform .2s}.probtn:hover .i{transform:scale(1.15)}
 </style>
 </head>
 <body>
@@ -267,106 +268,107 @@ dialog::backdrop{background:rgba(4,5,8,.66);backdrop-filter:blur(4px)}
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
 </svg>
 
 <div class="bar">
   <div class="left">
-    <div class="logo" id="logo"><img src="icon.png" alt=""><b>素材工坊</b></div>
-    <button class="tbtn" id="backBtn" hidden><svg class="i"><use href="#i-back"/></svg>返回</button>
+    <div class="logo" id="logo"><img src="icon.png" alt=""><b><span data-zh="素材工坊" data-en="Footage Workshop">Footage Workshop</span></b></div>
+    <button class="tbtn" id="backBtn" hidden><svg class="i"><use href="#i-back"/></svg><span data-zh="返回" data-en="Back">Back</span></button>
   </div>
   <div class="right">
-    <button class="probtn" id="proBtn"><svg class="i"><use href="#i-star"/></svg>升级 Pro</button>
-    <button class="tbtn" id="openSettings"><svg class="i"><use href="#i-gear"/></svg>设置</button>
+    <button class="probtn" id="proBtn"><svg class="i"><use href="#i-heart"/></svg><span id="proBtnT">Support</span></button>
+    <button class="tbtn" id="openSettings"><svg class="i"><use href="#i-gear"/></svg><span data-zh="设置" data-en="Settings">Settings</span></button>
   </div>
 </div>
 
 <div class="wrap">
-  <div class="banner" id="updBanner" hidden><span class="grow" id="updText"></span><button class="pill" id="updGo">去下载</button></div>
+  <div class="banner" id="updBanner" hidden><span class="grow" id="updText"></span><button class="pill" id="updGo"><span data-zh="去下载" data-en="Get it">Get it</span></button></div>
 
   <!-- HOME -->
   <section class="step on" id="s-home">
     <div class="screen">
-      <span class="tc l">素材工坊</span><span class="tc">00:00:00:00</span>
-      <h1>你想做什么？</h1>
-      <p>选一个，接下来会一步一步带你做。</p>
+      <span class="tc l"><span data-zh="素材工坊" data-en="Footage Workshop">Footage Workshop</span></span><span class="tc">00:00:00:00</span>
+      <h1><span data-zh="你想做什么？" data-en="What would you like to do?">What would you like to do?</span></h1>
+      <p><span data-zh="选一个，接下来会一步一步带你做。" data-en="Pick one and we&#39;ll take it step by step.">Pick one and we&#39;ll take it step by step.</span></p>
     </div>
     <div class="clip" id="clipBar" hidden>
       <span class="ico sm"><svg><use href="#i-link"/></svg></span>
-      <div class="tx"><div>你刚复制了一个链接</div><span id="clipUrl"></span></div>
-      <button class="pill tung" id="clipGo">下载</button>
+      <div class="tx"><div><span data-zh="你刚复制了一个链接" data-en="You just copied a link">You just copied a link</span></div><span id="clipUrl"></span></div>
+      <button class="pill tung" id="clipGo"><span data-zh="下载" data-en="Download">Download</span></button>
     </div>
     <div class="doors">
       <button class="door" id="doorDl">
         <span class="ico lg" style="--c:#F3B562"><svg><use href="#i-down"/></svg></span>
-        <b>下载视频或音乐</b>
-        <span>YouTube、Bilibili、TikTok、Instagram 等网站，贴上链接就能下载。</span>
+        <b><span data-zh="下载视频或音乐" data-en="Download video or music">Download video or music</span></b>
+        <span><span data-zh="YouTube、Bilibili、TikTok、Instagram 等网站，贴上链接就能下载。" data-en="From YouTube, Bilibili, TikTok, Instagram and more. Paste a link to start.">From YouTube, Bilibili, TikTok, Instagram and more. Paste a link to start.</span></span>
         <svg class="i chev"><use href="#i-chev"/></svg>
       </button>
       <button class="door" id="doorFile">
         <span class="ico lg" style="--c:#5FC8C0"><svg><use href="#i-reel"/></svg></span>
-        <b>处理电脑里的素材</b>
-        <span>转格式、变小、剪一段、做 GIF、图片转换。</span>
+        <b><span data-zh="处理电脑里的素材" data-en="Work on files on your computer">Work on files on your computer</span></b>
+        <span><span data-zh="转格式、变小、剪一段、做 GIF、图片转换。" data-en="Convert, shrink, trim, make GIFs, convert images.">Convert, shrink, trim, make GIFs, convert images.</span></span>
         <svg class="i chev"><use href="#i-chev"/></svg>
       </button>
     </div>
     <button class="reco" id="recHome" hidden></button>
     <div id="recentWrap" hidden>
-      <div class="recent-head"><div class="sh">最近</div><button class="tbtn" id="clearDone">清除已完成</button></div>
+      <div class="recent-head"><div class="sh"><span data-zh="最近" data-en="Recent">Recent</span></div><button class="tbtn" id="clearDone"><span data-zh="清除已完成" data-en="Clear finished">Clear finished</span></button></div>
       <div class="group" id="recent"></div>
     </div>
   </section>
 
   <!-- DOWNLOAD -->
   <section class="step" id="s-dl">
-    <h1>下载视频或音乐</h1>
-    <p class="sub">在网站上复制链接，贴到下面。</p>
+    <h1><span data-zh="下载视频或音乐" data-en="Download video or music">Download video or music</span></h1>
+    <p class="sub"><span data-zh="在网站上复制链接，贴到下面。" data-en="Copy the link from the site and paste it below.">Copy the link from the site and paste it below.</span></p>
     <div class="field">
-      <input id="url" placeholder="贴上链接" spellcheck="false">
-      <button class="pill" id="pasteBtn">粘贴</button>
+      <input id="url" placeholder="Paste a link" data-ph-zh="贴上链接" data-ph-en="Paste a link" spellcheck="false">
+      <button class="pill" id="pasteBtn"><span data-zh="粘贴" data-en="Paste">Paste</span></button>
     </div>
     <div class="preview" id="preview" hidden>
       <img id="pvImg" alt="">
       <div style="min-width:0"><div class="t" id="pvTitle"></div><div class="m" id="pvMeta"></div></div>
     </div>
-    <div class="sh">下载成</div>
+    <div class="sh"><span data-zh="下载成" data-en="Save as">Save as</span></div>
     <div class="tiles" id="dlKind">
       <button class="tile" data-v="mp4" aria-pressed="true"><span class="ico" style="--c:#6AA6F8"><svg><use href="#i-video"/></svg></span>
-        <div><b>视频</b><span>MP4，有画面有声音</span></div><span class="tick"><svg class="i"><use href="#i-check"/></svg></span></button>
+        <div><b><span data-zh="视频" data-en="Video">Video</span></b><span><span data-zh="MP4，有画面有声音" data-en="MP4 with picture and sound">MP4 with picture and sound</span></span></div><span class="tick"><svg class="i"><use href="#i-check"/></svg></span></button>
       <button class="tile" data-v="mp3" aria-pressed="false"><span class="ico" style="--c:#E87A90"><svg><use href="#i-note"/></svg></span>
-        <div><b>音乐</b><span>MP3，只要声音</span></div><span class="tick"><svg class="i"><use href="#i-check"/></svg></span></button>
+        <div><b><span data-zh="音乐" data-en="Music">Music</span></b><span><span data-zh="MP3，只要声音" data-en="MP3, sound only">MP3, sound only</span></span></div><span class="tick"><svg class="i"><use href="#i-check"/></svg></span></button>
     </div>
-    <button class="disclose" id="advBtn" aria-expanded="false"><svg class="i"><use href="#i-chev"/></svg>更多选项</button>
+    <button class="disclose" id="advBtn" aria-expanded="false"><svg class="i"><use href="#i-chev"/></svg><span data-zh="更多选项" data-en="More options">More options</span></button>
     <div id="adv" hidden>
-      <div class="sh" style="margin-top:12px">可以不用改</div>
+      <div class="sh" style="margin-top:12px"><span data-zh="可以不用改" data-en="Optional">Optional</span></div>
       <div class="group">
-        <div class="rowi vid-only"><div class="lbl"><b>画质</b></div><span class="seg" id="dlHeight"></span></div>
-        <label class="rowi vid-only"><div class="lbl"><b>最高画质（4K）</b><span>有些剪辑软件可能打不开</span></div><input type="checkbox" class="switch" id="dlOrig"></label>
-        <div class="rowi aud-only" hidden><div class="lbl"><b>音频格式</b></div><span class="seg" id="dlAudio">
+        <div class="rowi vid-only"><div class="lbl"><b><span data-zh="画质" data-en="Quality">Quality</span></b></div><span class="seg" id="dlHeight"></span></div>
+        <label class="rowi vid-only"><div class="lbl"><b><span data-zh="最高画质（4K）" data-en="Best quality (4K)">Best quality (4K)</span></b><span><span data-zh="有些剪辑软件可能打不开" data-en="Some editing apps may not open it">Some editing apps may not open it</span></span></div><input type="checkbox" class="switch" id="dlOrig"></label>
+        <div class="rowi aud-only" hidden><div class="lbl"><b><span data-zh="音频格式" data-en="Audio format">Audio format</span></b></div><span class="seg" id="dlAudio">
           <button data-v="mp3" aria-pressed="true">MP3</button><button data-v="wav" aria-pressed="false">WAV</button><button data-v="m4a" aria-pressed="false">M4A</button></span></div>
-        <div class="rowi"><div class="lbl"><b>只要一段</b><span>例如 1:30，留空就是整条</span></div><input class="tcin" id="dlStart" placeholder="开头"><span class="to">到</span><input class="tcin" id="dlEnd" placeholder="结尾"></div>
-        <label class="rowi"><div class="lbl"><b>一起下载字幕</b></div><input type="checkbox" class="switch" id="dlSubs"></label>
-        <label class="rowi"><div class="lbl"><b>整个播放列表</b></div><input type="checkbox" class="switch" id="dlList"></label>
+        <div class="rowi"><div class="lbl"><b><span data-zh="只要一段" data-en="Only part of it">Only part of it</span></b><span><span data-zh="例如 1:30，留空就是整条" data-en="For example 1:30. Leave empty for all of it">For example 1:30. Leave empty for all of it</span></span></div><input class="tcin" id="dlStart" placeholder="Start" data-ph-zh="开头" data-ph-en="Start"><span class="to"><span data-zh="到" data-en="to">to</span></span><input class="tcin" id="dlEnd" placeholder="End" data-ph-zh="结尾" data-ph-en="End"></div>
+        <label class="rowi"><div class="lbl"><b><span data-zh="一起下载字幕" data-en="Also download subtitles">Also download subtitles</span></b></div><input type="checkbox" class="switch" id="dlSubs"></label>
+        <label class="rowi"><div class="lbl"><b><span data-zh="整个播放列表" data-en="Whole playlist">Whole playlist</span></b></div><input type="checkbox" class="switch" id="dlList"></label>
       </div>
     </div>
-    <button class="cta" id="dlGo" disabled>下载</button>
-    <p class="fine">请只下载你有权使用的内容，例如自己的作品、免版权素材，或已获得授权的视频。</p>
+    <button class="cta" id="dlGo" disabled><span data-zh="下载" data-en="Download">Download</span></button>
+    <p class="fine"><span data-zh="请只下载你有权使用的内容，例如自己的作品、免版权素材，或已获得授权的视频。" data-en="Only download what you have the right to use, such as your own work, royalty-free footage, or videos you have permission for.">Only download what you have the right to use, such as your own work, royalty-free footage, or videos you have permission for.</span></p>
   </section>
 
   <!-- FILES -->
   <section class="step" id="s-file">
-    <h1>处理电脑里的素材</h1>
-    <p class="sub">先选文件，再选要变成什么。</p>
+    <h1><span data-zh="处理电脑里的素材" data-en="Work on files on your computer">Work on files on your computer</span></h1>
+    <p class="sub"><span data-zh="先选文件，再选要变成什么。" data-en="Choose files, then choose what to turn them into.">Choose files, then choose what to turn them into.</span></p>
     <button class="pickcard" id="pickBtn">
       <span class="ico lg" style="--c:#5FC8C0"><svg><use href="#i-plus"/></svg></span>
-      <b>选择文件</b><span>也可以直接把文件拖进这个窗口</span>
+      <b><span data-zh="选择文件" data-en="Choose files">Choose files</span></b><span><span data-zh="也可以直接把文件拖进这个窗口" data-en="You can also drag files into this window">You can also drag files into this window</span></span>
     </button>
     <div id="hasFiles" hidden><div class="group" id="fileList"></div></div>
     <div id="actionArea" hidden>
-      <div class="sh">要变成什么？</div>
+      <div class="sh"><span data-zh="要变成什么？" data-en="Turn it into">Turn it into</span></div>
       <div class="tiles" id="actions"></div>
       <div id="actOpts" hidden></div>
-      <button class="cta" id="fileGo" disabled>开始</button>
+      <button class="cta" id="fileGo" disabled>Start</button>
     </div>
   </section>
 
@@ -375,67 +377,77 @@ dialog::backdrop{background:rgba(4,5,8,.66);backdrop-filter:blur(4px)}
     <div class="hero-prog" id="heroProg"></div>
     <div class="group" id="progList"></div>
     <div class="btnrow">
-      <button class="cta ghost" id="openFolderBtn"><svg class="i"><use href="#i-folder"/></svg>打开文件夹</button>
-      <button class="cta" id="againBtn">完成</button>
+      <button class="cta ghost" id="openFolderBtn"><svg class="i"><use href="#i-folder"/></svg><span data-zh="打开文件夹" data-en="Open folder">Open folder</span></button>
+      <button class="cta" id="againBtn"><span data-zh="完成" data-en="Done">Done</span></button>
     </div>
     <button class="reco" id="recProg" hidden></button>
   </section>
 </div>
 
-<div class="veil" id="veil"><div>松开鼠标，添加素材</div></div>
+<div class="veil" id="veil"><div><span data-zh="松开鼠标，添加素材" data-en="Drop to add files">Drop to add files</span></div></div>
 
 <!-- PRO -->
 <dialog id="proDlg">
-  <button class="closex" data-close aria-label="关闭"><svg class="i"><use href="#i-x"/></svg></button>
-  <div class="prohead"><img src="icon.png" alt=""><h2>素材工坊 Pro</h2><p id="proWhy">一次买断，永久使用，最多 3 台电脑。</p><div class="promo" id="proPromo" hidden></div></div>
+  <button class="closex" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+  <div class="prohead"><img src="icon.png" alt=""><h2><span data-zh="支持素材工坊" data-en="Support Footage Workshop">Support Footage Workshop</span></h2><p id="proWhy"></p></div>
   <ul class="prolist" id="proList"></ul>
   <div class="profoot">
     <div id="proBuyArea">
-      <button class="cta" id="buyBtn" style="margin-top:18px">购买 Pro</button>
-      <div class="sh" style="margin:20px 0 0">已经买了？贴上邮件里收到的序号</div>
-      <div class="keyrow"><input id="keyIn" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" spellcheck="false"><button class="pill tung" id="actBtn">激活</button></div>
+      <button class="cta" id="buyBtn" style="margin-top:18px"><span data-zh="打赏支持（金额随你）" data-en="Leave a tip (any amount)">Leave a tip (any amount)</span></button>
+      <div class="sh" style="margin:20px 0 0"><span data-zh="已经打赏了？贴上邮件里收到的支持者序号" data-en="Already tipped? Paste the supporter key from your email">Already tipped? Paste the supporter key from your email</span></div>
+      <div class="keyrow"><input id="keyIn" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" spellcheck="false"><button class="pill tung" id="actBtn"><span data-zh="启用" data-en="Apply key">Apply key</span></button></div>
       <div class="msg" id="actMsg"></div>
     </div>
     <div id="proOwned" hidden>
-      <div class="banner" style="margin:18px 0 0"><span class="grow"><span id="proOwnedT">Pro 已解锁</span><span class="path" id="proEmail"></span></span></div>
-      <button class="cta ghost" data-close style="margin-top:16px">好</button>
+      <div class="banner" style="margin:18px 0 0"><span class="grow"><span id="proOwnedT"></span><span class="path" id="proEmail"></span></span></div>
+      <button class="cta ghost" data-close style="margin-top:16px"><span data-zh="好" data-en="OK">OK</span></button>
     </div>
   </div>
 </dialog>
 
 <!-- SETTINGS -->
 <dialog id="settings">
-  <button class="closex" data-close aria-label="关闭"><svg class="i"><use href="#i-x"/></svg></button>
+  <button class="closex" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
   <div class="dlg">
-    <h2>设置</h2>
-    <div class="sh">下载的文件</div>
-    <div class="group"><button class="rowi" id="chDl"><div class="lbl"><b>保存到</b><span class="path" id="sDl"></span></div><span class="tbtn">更改</span></button></div>
-    <div class="sh">处理好的文件</div>
+    <h2><span data-zh="设置" data-en="Settings">Settings</span></h2>
+    <div class="sh"><span data-zh="语言" data-en="Language">Language</span></div>
+    <div class="group"><div class="rowi"><div class="lbl"><b><span data-zh="界面语言" data-en="App language">App language</span></b></div><span class="seg" id="langSeg"><button data-v="en" aria-pressed="true">English</button><button data-v="zh" aria-pressed="false">中文</button></span></div></div>
+    <div class="sh"><span data-zh="下载的文件" data-en="Downloads">Downloads</span></div>
+    <div class="group"><button class="rowi" id="chDl"><div class="lbl"><b><span data-zh="保存到" data-en="Save to">Save to</span></b><span class="path" id="sDl"></span></div><span class="tbtn"><span data-zh="更改" data-en="Change">Change</span></span></button></div>
+    <div class="sh"><span data-zh="处理好的文件" data-en="Finished files">Finished files</span></div>
     <div class="group" id="cvMode">
-      <button class="rowi" data-v="beside"><div class="lbl"><b>放在原文件旁边</b></div><svg class="i check"><use href="#i-check"/></svg></button>
-      <button class="rowi" data-v="folder"><div class="lbl"><b>放在固定的文件夹</b></div><svg class="i check"><use href="#i-check"/></svg></button>
-      <button class="rowi" id="chCv"><div class="lbl"><b>固定文件夹</b><span class="path" id="sCv"></span></div><span class="tbtn">更改</span></button>
+      <button class="rowi" data-v="beside"><div class="lbl"><b><span data-zh="放在原文件旁边" data-en="Next to the original">Next to the original</span></b></div><svg class="i check"><use href="#i-check"/></svg></button>
+      <button class="rowi" data-v="folder"><div class="lbl"><b><span data-zh="放在固定的文件夹" data-en="In one folder">In one folder</span></b></div><svg class="i check"><use href="#i-check"/></svg></button>
+      <button class="rowi" id="chCv"><div class="lbl"><b><span data-zh="固定文件夹" data-en="Folder">Folder</span></b><span class="path" id="sCv"></span></div><span class="tbtn"><span data-zh="更改" data-en="Change">Change</span></span></button>
     </div>
-    <div class="sh">Pro</div>
+    <div class="sh"><span data-zh="支持" data-en="Support">Support</span></div>
     <div class="group">
-      <div class="rowi"><div class="lbl"><b id="sPro">免费版</b><span id="sProSub">升级后可以批量处理、做 GIF、导出 ProRes</span></div><button class="pill" id="sProBtn">升级</button></div>
+      <div class="rowi"><div class="lbl"><b id="sPro"></b><span id="sProSub"></span></div><button class="pill" id="sProBtn"></button></div>
     </div>
-    <div class="sh">关于</div>
+    <div class="sh"><span data-zh="关于" data-en="About">About</span></div>
     <div class="group">
-      <div class="rowi"><div class="lbl"><b>版本</b><span id="sVer"></span></div></div>
-      <div class="rowi"><div class="lbl"><b>下载组件</b><span id="sYt"></span></div></div>
-      <div class="rowi" id="sLinks" hidden><div class="lbl"><b>官网与源代码</b></div><button class="tbtn" id="sWeb">官网</button><button class="tbtn" id="sRepo">GitHub</button></div>
+      <div class="rowi"><div class="lbl"><b><span data-zh="版本" data-en="Version">Version</span></b><span id="sVer"></span></div></div>
+      <div class="rowi"><div class="lbl"><b><span data-zh="下载组件" data-en="Downloader">Downloader</span></b><span id="sYt"></span></div></div>
+      <div class="rowi" id="sLinks" hidden><div class="lbl"><b><span data-zh="官网与源代码" data-en="Website and source code">Website and source code</span></b></div><button class="tbtn" id="sWeb"><span data-zh="官网" data-en="Website">Website</span></button><button class="tbtn" id="sRepo">GitHub</button></div>
     </div>
-    <p class="fine">素材工坊在你的电脑上运行，不收集任何资料。下载功能请只用于你有权使用的内容，并遵守各网站的使用条款。本软件以 GPL-3.0 开源，内含 FFmpeg（GPL）与 yt-dlp。</p>
+    <p class="fine"><span data-zh="素材工坊在你的电脑上运行，不收集任何资料。所有功能对所有人免费。下载功能请只用于你有权使用的内容，并遵守各网站的使用条款。本软件以 GPL-3.0 开源，内含 FFmpeg（GPL）与 yt-dlp。" data-en="Footage Workshop runs on your computer and collects no data. Every feature is free for everyone. Only download what you have the right to use, and follow each site&#39;s terms. Open source under GPL-3.0; includes FFmpeg (GPL) and yt-dlp.">Footage Workshop runs on your computer and collects no data. Every feature is free for everyone. Only download what you have the right to use, and follow each site&#39;s terms. Open source under GPL-3.0; includes FFmpeg (GPL) and yt-dlp.</span></p>
   </div>
 </dialog>
 <div class="toast" id="toast"></div>
 
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-let api, S = {}, LIC = {pro:false, features:[]}, step = 'home', files = [], fileKind = null, action = null, watch = [];
+let api, S = {lang:"en"}, LIC = {supporter:false, perks:[]}, step = 'home', files = [], fileKind = null, action = null, watch = [];
 const ic = (id, c, cls='') => `<span class="ico ${cls}" style="--c:${c}"><svg><use href="#i-${id}"/></svg></span>`;
 const si = id => `<svg class="i"><use href="#i-${id}"/></svg>`;
+const T = (zh, en) => S.lang === 'zh' ? zh : en;
+function applyLang(){
+  document.documentElement.lang = S.lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = T('素材工坊', 'Footage Workshop');
+  $$('[data-en]').forEach(el => { el.innerHTML = el.dataset[S.lang === 'zh' ? 'zh' : 'en']; });
+  $$('[data-ph-en]').forEach(el => { el.placeholder = el.dataset[S.lang === 'zh' ? 'phZh' : 'phEn']; });
+  pick($('#langSeg'), S.lang === 'zh' ? 'zh' : 'en');
+}
 
 function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),2800); }
 function human(n){ if(!n) return ''; const u=['B','KB','MB','GB']; let i=0; while(n>=1024&&i<3){n/=1024;i++} return (i<2?n.toFixed(0):n.toFixed(1))+' '+u[i]; }
@@ -455,32 +467,23 @@ function go(s){
 $('#backBtn').onclick=()=>go('home');
 
 /* ---------- Pro ---------- */
-function priceLine(){
-  const p = LIC.promo;
-  return p ? `早鸟价 ${esc(p.price)}<s>${esc(LIC.price)}</s>，还剩 ${p.days_left} 天` : '';
-}
 function renderPro(){
-  const owned = LIC.licensed, trial = LIC.trial;
+  const owned = LIC.supporter;
   $('#proBtn').classList.toggle('on', owned);
-  $('#proBtn').classList.toggle('trial', trial);
-  $('#proBtn').innerHTML = si('star') + (owned ? 'Pro' : trial ? `Pro 试用剩 ${LIC.trial_days_left} 天` : '升级 Pro');
-  $('#proList').innerHTML = LIC.features.map(([b,s])=>`<li>${si('check')}<div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join('');
+  $('#proBtnT').textContent = owned ? T('支持者', 'Supporter') : T('支持', 'Support');
+  $('#proList').innerHTML = (LIC.perks||[]).map(([b,s])=>`<li>${si('check')}<div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join('');
   $('#proBuyArea').hidden = owned; $('#proOwned').hidden = !owned;
-  $('#proOwnedT').textContent = 'Pro 已解锁';
+  $('#proOwnedT').textContent = T('谢谢你，你是素材工坊的支持者', 'Thank you, you are a supporter');
   $('#proEmail').textContent = LIC.email ? '　'+LIC.email : '';
   $('#buyBtn').disabled = !LIC.on_sale;
-  $('#buyBtn').textContent = !LIC.on_sale ? 'Pro 版即将推出' : LIC.promo ? `用早鸟价 ${LIC.promo.price} 购买` : `购买 Pro（${LIC.price}）`;
-  $('#proPromo').hidden = !LIC.promo; $('#proPromo').innerHTML = priceLine();
-  $('#sPro').textContent = owned ? 'Pro 已解锁' : trial ? `Pro 免费试用中，还剩 ${LIC.trial_days_left} 天` : '免费版';
-  $('#sProSub').textContent = owned ? (LIC.email || ('序号 …'+LIC.key_tail)) : trial ? '试用结束后会变回免费版，买 Pro 可以一直用' : '升级后可以批量处理、做 GIF、导出 ProRes，也不会再有推荐卡片';
-  $('#sProBtn').textContent = owned ? '在这台电脑停用' : '升级';
-  renderFiles();
+  $('#sPro').textContent = owned ? T('你是支持者，谢谢！', 'You are a supporter. Thank you!') : T('所有功能都免费', 'Every feature is free');
+  $('#sProSub').textContent = owned ? (LIC.email || (T('序号 …', 'Key …')+LIC.key_tail)) : T('打赏任意金额，会收到支持者序号，推荐卡片就会消失', 'Leave a tip of any amount to get a supporter key that hides the cards');
+  $('#sProBtn').textContent = owned ? T('在这台电脑移除', 'Remove from this PC') : T('支持', 'Support');
 }
 function openPro(why){
-  const base = LIC.trial ? `你正在免费试用 Pro，还剩 ${LIC.trial_days_left} 天。买了就能一直用。`
-             : LIC.trial_over ? '7 天 Pro 试用已经结束。一次买断，永久使用，最多 3 台电脑。'
-             : '一次买断，永久使用，最多 3 台电脑。';
-  $('#proWhy').textContent = why ? `「${why}」是 Pro 功能。${LIC.trial_over ? '你的 7 天试用已经结束，' : ''}一次买断，永久使用。` : base;
+  $('#proWhy').textContent = why === 'cards'
+    ? T('推荐卡片让素材工坊可以继续免费。打赏任意金额，就会收到支持者序号，卡片会消失。', 'The cards keep Footage Workshop free. Leave a tip of any amount and you get a supporter key that hides them.')
+    : T('所有功能对所有人免费，没有试用期，也没有付费功能。觉得好用的话，打赏任意金额支持它继续更新。', 'Every feature is free for everyone. No trial, no locked features. If it helps you, a tip of any amount keeps it updated.');
   $('#actMsg').textContent=''; $('#actMsg').className='msg'; $('#proDlg').showModal();
 }
 
@@ -491,26 +494,26 @@ function fillCard(el){
   if(!CARDS.length){ el.hidden = true; return; }
   const c = CARDS[cardIx++ % CARDS.length];
   el.hidden = false; el.dataset.id = c.id;
-  el.innerHTML = `<span class="reel">${reelSvg}</span><div><span class="tg">${esc(c.tag || '推荐')}</span><b>${esc(c.title)}</b>${c.text?`<div class="tx">${esc(c.text)}</div>`:''}</div>
-    <span class="go">${esc(c.cta || '看看')}</span><span class="hide" role="button" title="买 Pro 就不会再看到推荐">去掉推荐</span>`;
+  el.innerHTML = `<span class="reel">${reelSvg}</span><div><span class="tg">${esc(c.tag || T('推荐','Recommended'))}</span><b>${esc(c.title)}</b>${c.text?`<div class="tx">${esc(c.text)}</div>`:''}</div>
+    <span class="go">${esc(c.cta || T('看看','Open'))}</span><span class="hide" role="button">${T('去掉卡片','Hide cards')}</span>`;
 }
 async function renderCards(){
   try { CARDS = await api.cards(); } catch(e){ CARDS = []; }
   fillCard($('#recHome')); fillCard($('#recProg'));
 }
 ['#recHome','#recProg'].forEach(s=>$(s).addEventListener('click', e=>{
-  if(e.target.closest('.hide')){ openPro('去掉推荐卡片'); return; }
+  if(e.target.closest('.hide')){ openPro('cards'); return; }
   api.open_card($(s).dataset.id);
 }));
 $('#proBtn').onclick=()=>openPro();
 $('#buyBtn').onclick=()=>api.open_url('buy');
 $('#actBtn').onclick=async()=>{
-  const m=$('#actMsg'); m.className='msg'; m.innerHTML='<span class="spin"></span>正在验证';
+  const m=$('#actMsg'); m.className='msg'; m.innerHTML='<span class="spin"></span>'+T('正在验证','Checking');
   const r=await api.activate_license($('#keyIn').value);
   m.className='msg '+(r.ok?'ok':'bad'); m.textContent=r.message;
-  if(r.ok){ LIC=r.status; renderPro(); renderCards(); toast('Pro 已解锁'); }
+  if(r.ok){ LIC=r.status; renderPro(); renderCards(); toast(T('谢谢你的支持！','Thank you for your support!')); }
 };
-$('#sProBtn').onclick=async()=>{ if(LIC.licensed){ if(confirm('在这台电脑停用 Pro？之后可以用同一个序号重新激活。')){ LIC=await api.deactivate_license(); renderPro(); renderCards(); } } else { $('#settings').close(); openPro(); } };
+$('#sProBtn').onclick=async()=>{ if(LIC.supporter){ if(confirm(T('在这台电脑移除支持者序号？之后可以用同一个序号重新启用。','Remove the supporter key from this PC? You can apply the same key again later.'))){ LIC=await api.deactivate_license(); renderPro(); renderCards(); } } else { $('#settings').close(); openPro(); } };
 
 /* ---------- home ---------- */
 async function checkClipboard(){
@@ -531,18 +534,18 @@ function onUrl(){
   if(u===pvFor) return;
   pvTimer=setTimeout(async()=>{
     pvFor=u; $('#preview').hidden=false; $('#pvImg').removeAttribute('src');
-    $('#pvTitle').innerHTML='<span class="spin"></span>正在读取'; $('#pvMeta').textContent='';
+    $('#pvTitle').innerHTML='<span class="spin"></span>'+T('正在读取','Reading'); $('#pvMeta').textContent='';
     const r=await api.fetch_info(u); if(pvFor!==u) return;
-    if(r.error){ $('#pvTitle').textContent=r.error; $('#pvMeta').textContent='检查一下链接对不对'; return; }
+    if(r.error){ $('#pvTitle').textContent=r.error; $('#pvMeta').textContent=T('检查一下链接对不对','Check that the link is right'); return; }
     if(r.thumbnail) $('#pvImg').src=r.thumbnail;
-    $('#pvTitle').textContent=r.title||'（没有标题）';
-    $('#pvMeta').textContent=[r.site, r.uploader, r.is_playlist?`播放列表，共 ${r.count} 个`:tc(r.duration)].filter(Boolean).join('，');
+    $('#pvTitle').textContent=r.title||T('（没有标题）','(no title)');
+    $('#pvMeta').textContent=[r.site, r.uploader, r.is_playlist?T(`播放列表，共 ${r.count} 个`,`Playlist, ${r.count} videos`):tc(r.duration)].filter(Boolean).join(T('，',', '));
     if(r.is_playlist){ $('#dlList').checked=true; setAdv(true); }
     heights=r.heights; buildHeights();
   },400);
 }
 $('#url').addEventListener('input', onUrl);
-$('#pasteBtn').onclick=async()=>{ try{ $('#url').value=(await navigator.clipboard.readText()).trim(); onUrl(); }catch(e){ $('#url').focus(); toast('按 Ctrl+V 粘贴'); } };
+$('#pasteBtn').onclick=async()=>{ try{ $('#url').value=(await navigator.clipboard.readText()).trim(); onUrl(); }catch(e){ $('#url').focus(); toast(T('按 Ctrl+V 粘贴','Press Ctrl+V to paste')); } };
 radio($('#dlKind'), v=>{ $$('.vid-only').forEach(e=>e.hidden=v!=='mp4'); $$('.aud-only').forEach(e=>e.hidden=v==='mp4'); });
 radio($('#dlAudio'));
 function setAdv(open){ $('#adv').hidden=!open; $('#advBtn').setAttribute('aria-expanded', open); }
@@ -565,30 +568,29 @@ $('#dlGo').onclick=async()=>{
 };
 
 /* ---------- files ---------- */
-const ACTIONS={
+const ACTIONS=()=>({
   video:[
-    {v:'mp4', i:'video', c:'#6AA6F8', b:'普通 MP4', s:'哪里都能打开'},
-    {v:'mp3', i:'note', c:'#E87A90', b:'只要声音', s:'拿出视频里的声音（MP3）'},
-    {v:'compress', i:'shrink', c:'#7CC47F', b:'变小', s:'方便用 WhatsApp、Email 发送'},
-    {v:'trim', i:'scissors', c:'#F3B562', b:'剪一段', s:'只要其中某一段'},
-    {v:'gif', i:'loop', c:'#A98BF5', b:'做成 GIF', s:'几秒钟的动图', pro:true},
-    {v:'mov', i:'clap', c:'#5FC8C0', b:'剪辑用 MOV', s:'ProRes，DaVinci 更顺', pro:true},
+    {v:'mp4', i:'video', c:'#6AA6F8', b:T('普通 MP4','Standard MP4'), s:T('哪里都能打开','Opens anywhere')},
+    {v:'mp3', i:'note', c:'#E87A90', b:T('只要声音','Sound only'), s:T('拿出视频里的声音（MP3）','Take the audio out as MP3')},
+    {v:'compress', i:'shrink', c:'#7CC47F', b:T('变小','Make smaller'), s:T('方便用 WhatsApp、Email 发送','Easy to send on WhatsApp or email')},
+    {v:'trim', i:'scissors', c:'#F3B562', b:T('剪一段','Trim'), s:T('只要其中某一段','Keep only one part')},
+    {v:'gif', i:'loop', c:'#A98BF5', b:T('做成 GIF','Make a GIF'), s:T('几秒钟的动图','A few seconds, looping')},
+    {v:'mov', i:'clap', c:'#5FC8C0', b:T('剪辑用 MOV','MOV for editing'), s:T('ProRes，DaVinci 更顺','ProRes, smoother in DaVinci')},
   ],
   audio:[
-    {v:'mp3', i:'note', c:'#E87A90', b:'MP3', s:'最通用的音乐格式'},
-    {v:'wav', i:'wave', c:'#5FC8C0', b:'WAV 无损', s:'音质最好，适合剪辑', pro:true},
-    {v:'m4a', i:'note', c:'#A98BF5', b:'M4A', s:'体积小，苹果设备友好', pro:true},
-    {v:'trim', i:'scissors', c:'#F3B562', b:'剪一段', s:'只要其中某一段'},
+    {v:'mp3', i:'note', c:'#E87A90', b:'MP3', s:T('最通用的音乐格式','The most common music format')},
+    {v:'wav', i:'wave', c:'#5FC8C0', b:T('WAV 无损','WAV lossless'), s:T('音质最好，适合剪辑','Best quality, good for editing')},
+    {v:'m4a', i:'note', c:'#A98BF5', b:'M4A', s:T('体积小，苹果设备友好','Small, works well on Apple devices')},
+    {v:'trim', i:'scissors', c:'#F3B562', b:T('剪一段','Trim'), s:T('只要其中某一段','Keep only one part')},
   ],
   image:[
-    {v:'jpg', i:'photo', c:'#6AA6F8', b:'JPG', s:'最通用，HEIC 转这个'},
-    {v:'png', i:'layers', c:'#5FC8C0', b:'PNG', s:'保留透明背景'},
-    {v:'webp', i:'globe', c:'#7CC47F', b:'WebP', s:'网站用，文件最小'},
+    {v:'jpg', i:'photo', c:'#6AA6F8', b:'JPG', s:T('最通用，HEIC 转这个','Works everywhere; use for HEIC')},
+    {v:'png', i:'layers', c:'#5FC8C0', b:'PNG', s:T('保留透明背景','Keeps transparent backgrounds')},
+    {v:'webp', i:'globe', c:'#7CC47F', b:'WebP', s:T('网站用，文件最小','For websites, smallest files')},
   ],
-};
-const KIND_NAME={video:'视频',audio:'音频',image:'图片'};
+});
+const KIND_NAME=()=>({video:T('视频','video'),audio:T('音频','audio'),image:T('图片','image')});
 const KIND_ICON={video:['video','#6AA6F8'],audio:['note','#E87A90'],image:['photo','#7CC47F']};
-const proTag = () => LIC.pro ? '' : '<span class="badge">PRO</span>';
 
 async function pickFiles(){ const r=await api.pick_files('any'); addFiles(r); }
 $('#pickBtn').onclick=pickFiles;
@@ -600,55 +602,53 @@ function addFiles(items){
     if(it.kind!==fileKind){ skip++; continue; }
     if(!files.some(f=>f.path===it.path)) files.push(it);
   }
-  if(skip) toast(fileKind? `一次只能处理同一类文件（${KIND_NAME[fileKind]}），跳过了 ${skip} 个` : `看不懂这种文件，跳过了 ${skip} 个`);
+  if(skip) toast(fileKind? T(`一次只能处理同一类文件（${KIND_NAME()[fileKind]}），跳过了 ${skip} 个`,`One kind of file at a time (${KIND_NAME()[fileKind]}); skipped ${skip}`) : T(`看不懂这种文件，跳过了 ${skip} 个`,`Unknown file type; skipped ${skip}`));
   renderFiles();
 }
 function renderFiles(){
   if(!files.length){ fileKind=null; action=null; }
   $('#pickBtn').hidden=!!files.length; $('#hasFiles').hidden=!files.length; $('#actionArea').hidden=!files.length;
   $('#fileList').innerHTML=files.map((f,i)=>{
-    const meta=[f.width?`${f.width}×${f.height}`:'', f.duration?tc(f.duration):'', human(f.size)].filter(Boolean).join('，');
+    const meta=[f.width?`${f.width}×${f.height}`:'', f.duration?tc(f.duration):'', human(f.size)].filter(Boolean).join(T('，',', '));
     const [k,c]=KIND_ICON[f.kind];
-    return `<div class="rowi has-ico">${ic(k,c,'sm')}<div class="lbl"><b title="${esc(f.path)}">${esc(f.name)}</b><span>${meta}</span></div><button class="xbtn" aria-label="移除" data-i="${i}">${si('x')}</button></div>`;
-  }).join('') + (files.length? `<button class="rowi has-ico" id="addMore">${ic('plus','#8E8A83','sm')}<div class="lbl"><b style="color:var(--tung)">再加文件</b><span>${LIC.pro?'可以一次处理很多个':'一次处理多个文件是 Pro 功能'}</span></div></button>`:'');
+    return `<div class="rowi has-ico">${ic(k,c,'sm')}<div class="lbl"><b title="${esc(f.path)}">${esc(f.name)}</b><span>${meta}</span></div><button class="xbtn" aria-label="${T('移除','Remove')}" data-i="${i}">${si('x')}</button></div>`;
+  }).join('') + (files.length? `<button class="rowi has-ico" id="addMore">${ic('plus','#8E8A83','sm')}<div class="lbl"><b style="color:var(--tung)">${T('再加文件','Add more files')}</b><span>${T('可以一次处理很多个','You can do many at once')}</span></div></button>`:'');
   $$('#fileList .xbtn').forEach(b=>b.onclick=()=>{ files.splice(+b.dataset.i,1); renderFiles(); });
   if($('#addMore')) $('#addMore').onclick=pickFiles;
   if(files.length){
-    const list=ACTIONS[fileKind];
+    const list=ACTIONS()[fileKind];
     if(!list.some(a=>a.v===action)) action=null;
-    $('#actions').innerHTML=list.map(a=>`<button class="tile" data-v="${a.v}" aria-pressed="${a.v===action}">${ic(a.i,a.c)}<div><b>${a.b}${a.pro?proTag():''}</b><span>${a.s}</span></div><span class="tick">${si('check')}</span></button>`).join('');
+    $('#actions').innerHTML=list.map(a=>`<button class="tile" data-v="${a.v}" aria-pressed="${a.v===action}">${ic(a.i,a.c)}<div><b>${a.b}</b><span>${a.s}</span></div><span class="tick">${si('check')}</span></button>`).join('');
   }
   renderOpts();
 }
 $('#actions').addEventListener('click', e=>{
   const b=e.target.closest('[data-v]'); if(!b) return;
-  const a=ACTIONS[fileKind].find(x=>x.v===b.dataset.v);
-  if(a.pro && !LIC.pro){ openPro(a.b); return; }
+  const a=ACTIONS()[fileKind].find(x=>x.v===b.dataset.v);
   action=a.v; pick($('#actions'),action); renderOpts(); $('#fileGo').scrollIntoView({block:'nearest',behavior:'smooth'});
 });
 
-const timeRow = `<div class="rowi"><div class="lbl"><b>从哪里到哪里</b><span>例如 1:30 或 90 秒</span></div><input class="tcin" id="oStart" placeholder="开头"><span class="to">到</span><input class="tcin" id="oEnd" placeholder="结尾"></div>`;
+const timeRow = () => `<div class="rowi"><div class="lbl"><b>${T('从哪里到哪里','From where to where')}</b><span>${T('例如 1:30 或 90 秒','For example 1:30 or 90 seconds')}</span></div><input class="tcin" id="oStart" placeholder="${T('开头','Start')}"><span class="to">${T('到','to')}</span><input class="tcin" id="oEnd" placeholder="${T('结尾','End')}"></div>`;
 function renderOpts(){
   const box=$('#actOpts'); let h='';
-  const dur = files.length===1 && files[0].duration ? `，这个文件长 ${tc(files[0].duration)}` : '';
+  const dur = files.length===1 && files[0].duration ? T(`，这个文件长 ${tc(files[0].duration)}`, ` (this file is ${tc(files[0].duration)} long)`) : '';
   const chk = `<svg class="i check"><use href="#i-check"/></svg>`;
-  if(action==='compress') h=`<div class="sh">要多小</div><div class="group" id="oSize">
-      <button class="rowi" data-v="wa" aria-pressed="true"><div class="lbl"><b>发 WhatsApp</b><span>压到 16 MB 以内</span></div>${chk}</button>
-      <button class="rowi" data-v="email" aria-pressed="false"><div class="lbl"><b>发 Email</b><span>压到 25 MB 以内</span></div>${chk}</button>
-      <button class="rowi" data-v="half" aria-pressed="false"><div class="lbl"><b>小一点</b><span>画质几乎不变</span></div>${chk}</button>
-      <button class="rowi" data-v="min" aria-pressed="false"><div class="lbl"><b>尽量小</b><span>画质会差一些</span></div>${chk}</button></div>`;
-  else if(action==='trim') h=`<div class="sh">要哪一段${dur}</div><div class="group">${timeRow}
-      <label class="rowi"><div class="lbl"><b style="display:flex;gap:8px;align-items:center">精确到每一帧${proTag()}</b><span>比较慢，但开头不会差一两秒</span></div><input type="checkbox" class="switch pro-sw" data-why="精确到每一帧剪切" id="oPrecise"></label></div>`;
-  else if(action==='gif') h=`<div class="sh">要哪一段${dur}</div><div class="group">${timeRow}
-      <div class="rowi"><div class="lbl"><b>大小</b><span>GIF 很占空间，建议 10 秒以内</span></div><span class="seg" id="oGif">
-      <button data-v="320" aria-pressed="false">小</button><button data-v="480" aria-pressed="true">中</button><button data-v="720" aria-pressed="false">大</button></span></div></div>`;
-  else if(fileKind==='image' && action) h=`<div class="sh">选项</div><div class="group"><label class="rowi"><div class="lbl"><b style="display:flex;gap:8px;align-items:center">顺便缩小尺寸${proTag()}</b><span>缩到 1920 像素宽，适合发给别人</span></div><input type="checkbox" class="switch pro-sw" data-why="缩小图片尺寸" id="oShrink"></label></div>`;
+  if(action==='compress') h=`<div class="sh">${T('要多小','How small')}</div><div class="group" id="oSize">
+      <button class="rowi" data-v="wa" aria-pressed="true"><div class="lbl"><b>${T('发 WhatsApp','For WhatsApp')}</b><span>${T('压到 16 MB 以内','Under 16 MB')}</span></div>${chk}</button>
+      <button class="rowi" data-v="email" aria-pressed="false"><div class="lbl"><b>${T('发 Email','For email')}</b><span>${T('压到 25 MB 以内','Under 25 MB')}</span></div>${chk}</button>
+      <button class="rowi" data-v="half" aria-pressed="false"><div class="lbl"><b>${T('小一点','A bit smaller')}</b><span>${T('画质几乎不变','Looks almost the same')}</span></div>${chk}</button>
+      <button class="rowi" data-v="min" aria-pressed="false"><div class="lbl"><b>${T('尽量小','As small as possible')}</b><span>${T('画质会差一些','Lower quality')}</span></div>${chk}</button></div>`;
+  else if(action==='trim') h=`<div class="sh">${T('要哪一段','Which part')}${dur}</div><div class="group">${timeRow()}
+      <label class="rowi"><div class="lbl"><b>${T('精确到每一帧','Frame-accurate')}</b><span>${T('比较慢，但开头不会差一两秒','Slower, but starts exactly where you say')}</span></div><input type="checkbox" class="switch" id="oPrecise"></label></div>`;
+  else if(action==='gif') h=`<div class="sh">${T('要哪一段','Which part')}${dur}</div><div class="group">${timeRow()}
+      <div class="rowi"><div class="lbl"><b>${T('大小','Size')}</b><span>${T('GIF 很占空间，建议 10 秒以内','GIFs get big; keep it under 10 seconds')}</span></div><span class="seg" id="oGif">
+      <button data-v="320" aria-pressed="false">${T('小','S')}</button><button data-v="480" aria-pressed="true">${T('中','M')}</button><button data-v="720" aria-pressed="false">${T('大','L')}</button></span></div></div>`;
+  else if(fileKind==='image' && action) h=`<div class="sh">${T('选项','Options')}</div><div class="group"><label class="rowi"><div class="lbl"><b>${T('顺便缩小尺寸','Also resize')}</b><span>${T('缩到 1920 像素宽，适合发给别人','To 1920 pixels wide, good for sharing')}</span></div><input type="checkbox" class="switch" id="oShrink"></label></div>`;
   box.innerHTML=h; box.hidden=!h;
   box.querySelectorAll('.group[id],.seg').forEach(g=>radio(g));
-  box.querySelectorAll('.pro-sw').forEach(sw=>sw.addEventListener('change',()=>{ if(sw.checked && !LIC.pro){ sw.checked=false; openPro(sw.dataset.why); } }));
   const n=files.length;
   $('#fileGo').disabled=!action;
-  $('#fileGo').textContent = !action ? '先选上面一个' : (n>1?`开始（${n} 个文件）`:'开始');
+  $('#fileGo').textContent = !action ? T('先选上面一个','Pick one above first') : (n>1?T(`开始（${n} 个文件）`,`Start (${n} files)`):T('开始','Start'));
 }
 $('#fileGo').onclick=async()=>{
   let tool, o;
@@ -658,10 +658,9 @@ $('#fileGo').onclick=async()=>{
     o = v==='wa'?{mode:'size',size_mb:'15.5',height:'720'} : v==='email'?{mode:'size',size_mb:'24',height:'1080'} : v==='half'?{mode:'quality',quality:'high',height:'keep'} : {mode:'quality',quality:'small',height:'720'}; }
   else if(action==='trim'){ tool='trim'; o={start:$('#oStart').value, end:$('#oEnd').value, precise:$('#oPrecise').checked}; }
   else if(action==='gif'){ tool='gif';
-    if(!$('#oEnd').value && files.some(f=>(f.duration||0)>20)){ toast('视频比较长，先填一下到几秒'); $('#oEnd').focus(); return; }
+    if(!$('#oEnd').value && files.some(f=>(f.duration||0)>20)){ toast(T('视频比较长，先填一下到几秒','The video is long. Enter where the GIF should end')); $('#oEnd').focus(); return; }
     o={start:$('#oStart').value, end:$('#oEnd').value, width:picked($('#oGif')), fps:'15'}; }
   const r = await api.add_local(tool, files, o);
-  if(r && r.pro_required){ openPro(r.pro_required); return; }
   watch=r; files=[]; renderFiles(); showProgress(tool);
 };
 
@@ -688,9 +687,9 @@ function ring(j, big=false){
 function jobHTML(j){
   const live = j.status==='running'||j.status==='queued';
   let right='';
-  if(j.status==='done'&&j.output) right=`<button class="pill tung" data-play="${esc(j.output)}">打开</button><button class="iconbtn" title="在文件夹里显示" data-open="${esc(j.output)}">${si('folder')}</button>`;
-  else if(live) right=`<button class="tbtn" data-cancel="${j.id}">取消</button>`;
-  const detail = j.status==='queued' ? '等前面的做完' : j.detail;
+  if(j.status==='done'&&j.output) right=`<button class="pill tung" data-play="${esc(j.output)}">${T('打开','Open')}</button><button class="iconbtn" title="${T('在文件夹里显示','Show in folder')}" data-open="${esc(j.output)}">${si('folder')}</button>`;
+  else if(live) right=`<button class="tbtn" data-cancel="${j.id}">${T('取消','Cancel')}</button>`;
+  const detail = j.status==='queued' ? T('等前面的做完','Waiting for the others') : j.detail;
   return `<div class="rowi has-ico job ${j.status}">${ring(j)}<div class="lbl"><b title="${esc(j.title)}">${esc(j.title)}</b><span class="det">${esc(detail)}</span></div><div class="acts">${right}</div></div>`;
 }
 let lastJobs=[], lastHTML={};
@@ -707,10 +706,10 @@ async function poll(){
   let hero;
   if(liveJobs.length){
     const cur = liveJobs.find(j=>j.status==='running') || liveJobs[0];
-    hero = `${ring(cur,true)}<div class="rec">处理中</div><h1 style="margin-top:10px">${liveJobs.length>1?`还有 ${liveJobs.length} 个`:'正在处理'}</h1><div class="now">${esc(cur.title)}</div>`;
+    hero = `${ring(cur,true)}<div class="rec">${T('处理中','Working')}</div><h1 style="margin-top:10px">${liveJobs.length>1?T(`还有 ${liveJobs.length} 个`,`${liveJobs.length} to go`):T('正在处理','Working on it')}</h1><div class="now">${esc(cur.title)}</div>`;
   } else if(mine.length){
     const st = bad===mine.length ? 'error' : 'done';
-    hero = `${ring({status:st},true)}<h1 style="margin-top:6px">${bad===mine.length?'没有成功':bad?`完成，但有 ${bad} 个失败`:'完成了'}</h1><div class="now">${bad?'失败的原因写在下面。':'按「打开」就能看到文件。'}</div>`;
+    hero = `${ring({status:st},true)}<h1 style="margin-top:6px">${bad===mine.length?T('没有成功','It didn&#39;t work'):bad?T(`完成，但有 ${bad} 个失败`,`Done, but ${bad} failed`):T('完成了','Done')}</h1><div class="now">${bad?T('失败的原因写在下面。','The reason is shown below.'):T('按「打开」就能看到文件。','Press Open to see the file.')}</div>`;
   } else hero='';
   setHTML($('#heroProg'), hero);
   setHTML($('#progList'), mine.map(jobHTML).join(''));
@@ -721,15 +720,15 @@ $('#clearDone').onclick=()=>api.clear_finished().then(poll);
 
 /* ---------- settings / about ---------- */
 function applySettings(s){
-  S=s; $('#sDl').textContent=s.download_dir; $('#sCv').textContent=s.convert_dir;
+  S=s; applyLang(); $('#sDl').textContent=s.download_dir; $('#sCv').textContent=s.convert_dir;
   pick($('#cvMode'), s.convert_mode); $('#chCv').hidden = s.convert_mode!=='folder';
 }
 async function refreshAbout(){
   const a = await api.about();
   $('#sVer').textContent = a.version;
-  $('#sYt').textContent = `yt-dlp ${a.yt_dlp}` + (a.updater.message ? `，${a.updater.message}` : '');
+  $('#sYt').textContent = `yt-dlp ${a.yt_dlp}` + (a.updater.message ? T('，',', ') + a.updater.message : '');
   $('#sLinks').hidden = !(a.website || a.repo); $('#sWeb').hidden=!a.website; $('#sRepo').hidden=!a.repo;
-  if(a.app_update && a.app_update.version){ $('#updBanner').hidden=false; $('#updText').textContent=`素材工坊 ${a.app_update.version} 已经推出`; }
+  if(a.app_update && a.app_update.version){ $('#updBanner').hidden=false; $('#updText').textContent=T(`素材工坊 ${a.app_update.version} 已经推出`,`Footage Workshop ${a.app_update.version} is out`); }
 }
 $('#cvMode').addEventListener('click', e=>{ const b=e.target.closest('[data-v]'); if(b) api.set_setting('convert_mode', b.dataset.v).then(applySettings); });
 $('#openSettings').onclick=()=>{ refreshAbout(); $('#settings').showModal(); };
@@ -737,6 +736,9 @@ $('#chDl').onclick=()=>api.pick_folder('download_dir').then(applySettings);
 $('#chCv').onclick=()=>api.pick_folder('convert_dir').then(applySettings);
 $('#sWeb').onclick=()=>api.open_url('website'); $('#sRepo').onclick=()=>api.open_url('repo');
 $('#updGo').onclick=()=>api.open_url('release');
+$('#langSeg').addEventListener('click', async e=>{ const b=e.target.closest('[data-v]'); if(!b || b.dataset.v===S.lang) return;
+  applySettings(await api.set_setting('lang', b.dataset.v));
+  LIC = await api.license_status(); renderPro(); renderCards(); renderFiles(); buildHeights(); lastHTML={}; poll(); refreshAbout(); });
 
 function tickTC(){ const el=document.querySelector('.screen .tc:not(.l)'); const d=new Date();
   el.textContent=[d.getHours(),d.getMinutes(),d.getSeconds(),Math.floor(d.getMilliseconds()/1000*24)].map(n=>String(n).padStart(2,'0')).join(':'); }
@@ -746,8 +748,6 @@ window.addEventListener('pywebviewready', async()=>{
   applySettings(await api.get_settings());
   LIC = await api.license_status(); renderPro(); renderCards();
   setTimeout(renderCards, 6000);   // cards refreshed from the website by then
-  if(LIC.trial && !localStorage.getItem('trialHello')){ localStorage.setItem('trialHello','1'); toast(`送你 ${LIC.trial_days_left} 天 Pro 免费试用，全部功能随便用`); }
-  if(LIC.trial_over && !localStorage.getItem('trialBye')){ localStorage.setItem('trialBye','1'); setTimeout(()=>openPro(), 1200); }
   buildHeights(); setInterval(poll, 600); poll(); checkClipboard();
   tickTC(); setInterval(tickTC, 1000);
   setTimeout(refreshAbout, 4000);

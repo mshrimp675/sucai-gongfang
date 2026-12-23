@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>素材工坊：没有广告的视频下载与素材工具</title>
-<meta name="description" content="素材工坊是给剪辑人用的 Windows 工具：下载 YouTube、Bilibili 等网站的视频和音乐，转格式、压缩、剪一段、做 GIF。没有广告，没有弹窗。">
-<meta property="og:title" content="素材工坊">
-<meta property="og:description" content="下载、转换、压缩、剪辑素材，一个窗口搞定。没有广告，没有弹窗。">
+<title>Footage Workshop: a free video downloader and converter with no ads</title>
+<meta name="description" content="Footage Workshop (素材工坊) is a free Windows app for editors: download video and music from YouTube, Bilibili and more, then convert, compress, trim and make GIFs. No pop-ups, no ads.">
+<meta property="og:title" content="Footage Workshop 素材工坊">
+<meta property="og:description" content="Download, convert, compress and trim footage in one window. Free for everyone. No pop-ups.">
 <meta property="og:image" content="assets/shot-home.webp">
 <link rel="icon" href="assets/favicon.png">
 <style>
@@ -111,27 +111,35 @@ footer p{margin:0 0 8px}
 footer a{color:var(--dim)}
 @media (max-width:820px){.scene,.scene.flip,.plans,footer .cols{grid-template-columns:1fr}.scene.flip .shot{order:0}nav .links{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+.lang{display:inline-flex;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-2);padding:3px;margin-left:18px}
+.lang button{border:0;background:none;color:var(--dim);font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--raise);color:var(--silver)}
+.tipjar{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 22px}
+.tipjar span{padding:6px 14px;border-radius:999px;background:rgba(243,181,98,.1);color:var(--tung);font-weight:600;font-size:14px}
+
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="brand" href="#"><img src="assets/icon.png" alt=""><b>素材工坊</b></a>
-  <div class="links"><a href="#features">功能</a><a href="#pricing">免费与 Pro</a><a href="#faq">常见问题</a></div>
-  <a class="btn tung sm js-download" href="#download">免费下载</a>
+  <a class="brand" href="#"><img src="assets/icon.png" alt=""><b><span data-zh="素材工坊" data-en="Footage Workshop">Footage Workshop</span></b></a>
+  <div class="links"><a href="#features"><span data-zh="功能" data-en="Features">Features</span></a><a href="#free"><span data-zh="免费与打赏" data-en="Free &amp; tips">Free &amp; tips</span></a><a href="#faq"><span data-zh="常见问题" data-en="FAQ">FAQ</span></a></div>
+  <a class="btn tung sm js-download" href="#download"><span data-zh="免费下载" data-en="Free download">Free download</span></a>
+  <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="zh" aria-pressed="false">中文</button></div>
 </div></nav>
 
 <header class="hero" id="download">
   <div class="wrap">
-    <h1>素材工坊</h1>
-    <p class="tag">下载、转换、压缩、剪辑素材，一个窗口搞定。<br><span>没有弹窗，没有乱跳的广告，不用一直按「关闭」。</span></p>
+    <h1><span data-zh="素材工坊" data-en="Footage Workshop">Footage Workshop</span></h1>
+    <p class="tag"><span data-zh="下载、转换、压缩、剪辑素材，一个窗口搞定。" data-en="Download, convert, compress and trim footage in one window.">Download, convert, compress and trim footage in one window.</span><br><span data-zh="对所有人免费。没有弹窗，没有乱跳的广告，不用一直按「关闭」。" data-en="Free for everyone. No pop-ups, no jumpy ads, no hunting for the close button.">Free for everyone. No pop-ups, no jumpy ads, no hunting for the close button.</span></p>
     <div class="cta-row">
-      <a class="btn tung js-download" href="#"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>免费下载 Windows 版</a>
-      <a class="btn ghost" href="#pricing">了解 Pro</a>
+      <a class="btn tung js-download" href="#"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span data-zh="免费下载 Windows 版" data-en="Download free for Windows">Download free for Windows</span></a>
+      <a class="btn ghost js-buy" href="#"><span data-zh="打赏支持" data-en="Leave a tip">Leave a tip</span></a>
     </div>
-    <p class="meta">适用于 Windows 10 和 11，安装包约 105 MB。装好就送 7 天 Pro 免费试用。<span class="js-version"></span></p>
+    <p class="meta"><span data-zh="适用于 Windows 10 和 11，安装包约 105 MB。全部功能免费，没有试用期。" data-en="For Windows 10 and 11, about 105 MB. Every feature is free, with no trial.">For Windows 10 and 11, about 105 MB. Every feature is free, with no trial.</span><span class="js-version"></span></p>
     <div class="theatre" id="theatre">
       <div class="frame">
-        <img src="assets/shot-home.webp" alt="素材工坊主画面：选择下载视频，或处理电脑里的素材">
+        <img src="assets/shot-home.webp" alt="Footage Workshop home screen">
         <div class="leader" aria-hidden="true"><div class="ring" id="ring"><span id="count">3</span></div></div>
       </div>
     </div>
@@ -139,112 +147,114 @@ footer a{color:var(--dim)}
 </header>
 
 <section id="features"><div class="wrap">
-  <h2>为剪辑人做的素材工具</h2>
-  <p class="lede">平常要开三四个网站、关十几个弹窗才做得完的事，在这里一步一步点完就好。</p>
+  <h2><span data-zh="为剪辑人做的素材工具" data-en="Made for people who edit video">Made for people who edit video</span></h2>
+  <p class="lede"><span data-zh="平常要开三四个网站、关十几个弹窗才做得完的事，在这里一步一步点完就好。" data-en="The jobs that usually take three websites and a dozen pop-ups, done here one click at a time.">The jobs that usually take three websites and a dozen pop-ups, done here one click at a time.</span></p>
 
   <div class="scene">
-    <div class="shot"><img src="assets/shot-home.webp" alt="首页" loading="lazy"></div>
+    <div class="shot"><img src="assets/shot-home.webp" alt="Home screen" loading="lazy"></div>
     <div>
-      <div class="slate">下载</div>
-      <h3>贴上链接就下载</h3>
-      <p>支持 YouTube、Bilibili、TikTok、Instagram、Facebook、X 等上千个网站。复制了链接，打开 App 就会问你要不要下载。</p>
-      <ul class="ticks"><li>视频 MP4，最高 4K</li><li>音乐 MP3、WAV、M4A</li><li>只下载其中一段，也能连字幕一起下载</li><li>整个播放列表一次下载</li></ul>
+      <div class="slate"><span data-zh="下载" data-en="Download">Download</span></div>
+      <h3><span data-zh="贴上链接就下载" data-en="Paste a link, get the file">Paste a link, get the file</span></h3>
+      <p><span data-zh="支持 YouTube、Bilibili、TikTok、Instagram、Facebook、X 等上千个网站。复制了链接，打开 App 就会问你要不要下载。" data-en="Works with YouTube, Bilibili, TikTok, Instagram, Facebook, X and over a thousand other sites. Copy a link and the app offers to download it.">Works with YouTube, Bilibili, TikTok, Instagram, Facebook, X and over a thousand other sites. Copy a link and the app offers to download it.</span></p>
+      <ul class="ticks"><li data-zh="视频 MP4，最高 4K" data-en="Video as MP4, up to 4K">Video as MP4, up to 4K</li><li data-zh="音乐 MP3、WAV、M4A" data-en="Music as MP3, WAV or M4A">Music as MP3, WAV or M4A</li><li data-zh="只下载其中一段，也能连字幕一起下载" data-en="Download only part of a video, with subtitles if you like">Download only part of a video, with subtitles if you like</li><li data-zh="整个播放列表一次下载" data-en="Whole playlists in one go">Whole playlists in one go</li></ul>
     </div>
   </div>
 
   <div class="scene flip">
-    <div class="shot"><img src="assets/shot-files.webp" alt="处理素材画面" loading="lazy"></div>
+    <div class="shot"><img src="assets/shot-files.webp" alt="Working on files" loading="lazy"></div>
     <div>
-      <div class="slate">处理素材</div>
-      <h3>选文件，选要变成什么</h3>
-      <p>不用懂编码和参数。想发 WhatsApp 就选「发 WhatsApp」，它会自动帮你压到 16 MB 以内。</p>
-      <ul class="ticks"><li>转成 MP4、MP3，剪辑用的 ProRes MOV</li><li>压缩到指定大小</li><li>剪出一段，可以精确到每一帧</li><li>做 GIF 动图，HEIC 照片转 JPG</li></ul>
+      <div class="slate"><span data-zh="处理素材" data-en="Your files">Your files</span></div>
+      <h3><span data-zh="选文件，选要变成什么" data-en="Choose a file, choose what it becomes">Choose a file, choose what it becomes</span></h3>
+      <p><span data-zh="不用懂编码和参数。想发 WhatsApp 就选「发 WhatsApp」，它会自动帮你压到 16 MB 以内。" data-en="No codecs or settings to learn. Pick “For WhatsApp” and it fits the video under 16 MB for you.">No codecs or settings to learn. Pick “For WhatsApp” and it fits the video under 16 MB for you.</span></p>
+      <ul class="ticks"><li data-zh="转成 MP4、MP3，剪辑用的 ProRes MOV" data-en="Convert to MP4, MP3, or ProRes MOV for editing">Convert to MP4, MP3, or ProRes MOV for editing</li><li data-zh="压缩到指定大小" data-en="Compress to a target size">Compress to a target size</li><li data-zh="剪出一段，可以精确到每一帧" data-en="Trim a section, frame-accurate if you need it">Trim a section, frame-accurate if you need it</li><li data-zh="做 GIF 动图，HEIC 照片转 JPG，一次处理很多个" data-en="Make GIFs, turn HEIC photos into JPG, do many files at once">Make GIFs, turn HEIC photos into JPG, do many files at once</li></ul>
     </div>
   </div>
 
   <div class="scene">
-    <div class="shot"><img src="assets/shot-progress.webp" alt="进度画面" loading="lazy"></div>
+    <div class="shot"><img src="assets/shot-progress.webp" alt="Progress screen" loading="lazy"></div>
     <div>
-      <div class="slate">进度</div>
-      <h3>做完就能打开</h3>
-      <p>像电影开场的倒数片头一样显示进度，完成后按「打开」就看到文件。一切都在你的电脑上处理，文件不会上传到任何地方。</p>
-      <ul class="ticks"><li>很多个任务可以排队</li><li>下载组件会自动更新，网站改版也不怕</li><li>不收集任何资料</li></ul>
+      <div class="slate"><span data-zh="进度" data-en="Progress">Progress</span></div>
+      <h3><span data-zh="做完就能打开" data-en="Open it the moment it's done">Open it the moment it's done</span></h3>
+      <p><span data-zh="像电影开场的倒数片头一样显示进度，完成后按「打开」就看到文件。一切都在你的电脑上处理，文件不会上传到任何地方。" data-en="Progress runs like a film leader countdown, and Open shows the file when it finishes. Everything happens on your computer; nothing is uploaded.">Progress runs like a film leader countdown, and Open shows the file when it finishes. Everything happens on your computer; nothing is uploaded.</span></p>
+      <ul class="ticks"><li data-zh="很多个任务可以排队" data-en="Queue as many jobs as you like">Queue as many jobs as you like</li><li data-zh="下载组件会自动更新，网站改版也不怕" data-en="The downloader updates itself when sites change">The downloader updates itself when sites change</li><li data-zh="不收集任何资料" data-en="Collects no data">Collects no data</li></ul>
     </div>
   </div>
 </div></section>
 
-<section id="pricing"><div class="wrap">
-  <h2>免费与 Pro</h2>
-  <p class="lede">下载功能和常用的转换永远免费。装好后先送你 7 天 Pro，全部功能都能试，满意再买。</p><p class="earlybird js-early" hidden></p>
+<section id="free"><div class="wrap">
+  <h2><span data-zh="对所有人免费" data-en="Free for everyone">Free for everyone</span></h2>
+  <p class="lede"><span data-zh="所有功能都免费，没有试用期，也没有锁起来的付费功能。觉得好用的话，打赏多少都可以，让它继续更新。" data-en="Every feature is free, with no trial and nothing locked. If it helps you, tip whatever you like to keep it updated.">Every feature is free, with no trial and nothing locked. If it helps you, tip whatever you like to keep it updated.</span></p>
   <div class="plans">
     <div class="plan">
-      <h3>免费版</h3>
-      <div class="price">RM 0</div>
-      <p class="note">下载就能用，没有时间限制。偶尔会显示一张小小的推荐卡片。</p>
-      <ul class="ticks"><li>下载视频和音乐，包括 4K</li><li>转成 MP4、MP3</li><li>压缩给 WhatsApp、Email</li><li>快速剪一段</li><li>图片转 JPG、PNG、WebP</li><li>一次处理一个文件</li></ul>
-      <a class="btn ghost js-download" href="#">免费下载</a>
+      <h3><span data-zh="素材工坊" data-en="Footage Workshop">Footage Workshop</span></h3>
+      <div class="price">RM 0<small><span data-zh="永久免费" data-en="free forever">free forever</span></small></div>
+      <p class="note"><span data-zh="全部功能都能用。首页和完成页会有一张小小的推荐卡片，不会挡住任何操作。" data-en="Everything included. A small card on the home and finished screens never gets in your way.">Everything included. A small card on the home and finished screens never gets in your way.</span></p>
+      <ul class="ticks"><li data-zh="下载视频和音乐，包括 4K 和播放列表" data-en="Video and music downloads, including 4K and playlists">Video and music downloads, including 4K and playlists</li><li data-zh="MP4、MP3、ProRes MOV、WAV、FLAC" data-en="MP4, MP3, ProRes MOV, WAV, FLAC">MP4, MP3, ProRes MOV, WAV, FLAC</li><li data-zh="压缩、剪一段、做 GIF" data-en="Compress, trim, make GIFs">Compress, trim, make GIFs</li><li data-zh="图片转换和批量缩小" data-en="Image conversion and batch resizing">Image conversion and batch resizing</li><li data-zh="一次处理很多个文件" data-en="Many files at once">Many files at once</li></ul>
+      <a class="btn ghost js-download" href="#"><span data-zh="免费下载" data-en="Free download">Free download</span></a>
     </div>
     <div class="plan pro">
-      <h3>Pro</h3>
-      <div class="price"><s class="js-was" hidden></s><span class="js-price">RM 39</span><small>一次买断</small></div>
-      <p class="note">永久使用，最多 3 台电脑，之后的更新都包括在内。</p>
-      <ul class="ticks"><li>免费版的全部功能</li><li>一次处理很多个文件</li><li>做成 GIF 动图</li><li>剪辑用 ProRes MOV</li><li>无损音频 WAV、FLAC、M4A</li><li>精确到每一帧剪切，图片批量缩小</li><li>没有推荐卡片</li></ul>
-      <a class="btn tung js-buy" href="#">购买 Pro</a>
+      <h3><span data-zh="打赏支持" data-en="Leave a tip">Leave a tip</span></h3>
+      <div class="price"><span data-zh="随你" data-en="Any amount">Any amount</span></div>
+      <p class="note"><span data-zh="打赏后邮件里会收到支持者序号。贴进 App，推荐卡片就会消失，还会多一个支持者徽章。" data-en="You get a supporter key by email. Paste it into the app to hide the cards and show a supporter badge.">You get a supporter key by email. Paste it into the app to hide the cards and show a supporter badge.</span></p>
+      <div class="tipjar"><span>RM 5</span><span>RM 10</span><span>RM 20</span><span><span data-zh="自己填" data-en="Your choice">Your choice</span></span></div>
+      <ul class="ticks"><li data-zh="让下载功能在网站改版时尽快修好" data-en="Keeps downloads fixed when sites change">Keeps downloads fixed when sites change</li><li data-zh="没有推荐卡片" data-en="No recommendation cards">No recommendation cards</li><li data-zh="最多 5 台电脑" data-en="Up to 5 computers">Up to 5 computers</li></ul>
+      <a class="btn tung js-buy" href="#"><span data-zh="打赏支持" data-en="Leave a tip">Leave a tip</span></a>
     </div>
   </div>
 </div></section>
 
 <section id="faq"><div class="wrap">
-  <h2>常见问题</h2>
+  <h2><span data-zh="常见问题" data-en="Questions">Questions</span></h2>
   <div class="faq">
-    <details><summary>安全吗？会不会有病毒或广告？</summary><p>素材工坊不会装其他软件，也没有弹窗广告。源代码完全公开在 GitHub，任何人都可以检查。第一次打开时 Windows 可能会显示「Windows 已保护你的电脑」，这是因为软件还没有付费购买微软的数字签名，按「更多信息」再按「仍要运行」就可以了。</p></details>
-    <details><summary>可以下载哪些网站？</summary><p>YouTube、Bilibili、TikTok、Instagram、Facebook、X（Twitter）、Vimeo 等上千个网站。私人视频、需要付费的内容，以及有年龄限制的视频下载不了。</p></details>
-    <details><summary>免费版有广告吗？</summary><p>没有弹窗，也没有会乱跳的广告。免费版只会在首页和完成页显示一张小小的推荐卡片，不会挡住任何操作。买了 Pro 就不会再出现。</p></details>
-    <details><summary>7 天试用怎么算？</summary><p>第一次打开素材工坊就自动开始，7 天内全部 Pro 功能都能用，不用填任何资料或信用卡。试用结束后会变回免费版，之前做好的文件都不会受影响。</p></details>
-    <details><summary>买了 Pro 之后怎么用？</summary><p>付款后，邮件里会收到一组序号。打开素材工坊，按右上角「升级 Pro」，贴上序号再按「激活」就好。同一个序号最多可以用在 3 台电脑上。</p></details>
-    <details><summary>可以退款吗？</summary><p>购买后 14 天内，如果用起来不满意，回复购买邮件就可以申请退款。</p></details>
-    <details><summary>有 Mac 版吗？</summary><p>目前只有 Windows 版。Mac 版在计划中。</p></details>
-    <details><summary>下载别人的视频合法吗？</summary><p>请只下载你有权使用的内容，例如自己的作品、免版权素材、Creative Commons 授权的视频，或已经得到作者同意的内容，并遵守各网站的使用条款。素材工坊是工具，怎么使用由使用者自己负责。</p></details>
-    <details><summary>为什么开源？</summary><p>素材工坊用到了 FFmpeg 和 yt-dlp 这些优秀的开源项目，所以本身也以 GPL-3.0 开源。你付费买的 Pro 序号，是对开发的支持。</p></details>
+    <details><summary><span data-zh="真的全部免费吗？" data-en="Is it really all free?">Is it really all free?</span></summary><p><span data-zh="是的。所有功能对所有人免费，没有试用期，也不会突然要你付钱。打赏完全自愿。" data-en="Yes. Every feature is free for everyone, with no trial and no surprise paywall. Tips are completely optional.">Yes. Every feature is free for everyone, with no trial and no surprise paywall. Tips are completely optional.</span></p></details>
+    <details><summary><span data-zh="安全吗？会不会有病毒或广告？" data-en="Is it safe? Any viruses or ads?">Is it safe? Any viruses or ads?</span></summary><p><span data-zh="素材工坊不会装其他软件，也没有弹窗广告。源代码完全公开在 GitHub，任何人都可以检查。第一次打开时 Windows 可能会显示「Windows 已保护你的电脑」，这是因为软件还没有付费购买微软的数字签名，按「更多信息」再按「仍要运行」就可以了。" data-en="It installs nothing else and shows no pop-up ads. The source code is public on GitHub for anyone to check. On first launch Windows may say “Windows protected your PC” because the app has no paid Microsoft signature yet; choose More info, then Run anyway.">It installs nothing else and shows no pop-up ads. The source code is public on GitHub for anyone to check. On first launch Windows may say “Windows protected your PC” because the app has no paid Microsoft signature yet; choose More info, then Run anyway.</span></p></details>
+    <details><summary><span data-zh="推荐卡片是什么？" data-en="What are the cards?">What are the cards?</span></summary><p><span data-zh="首页和完成页的一张小卡片，内容是打赏、GitHub 或对剪辑人有用的工具推荐。它不会弹出来，也不会挡住任何操作。打赏后用支持者序号就能把它关掉。" data-en="A small card on the home and finished screens that suggests a tip, the GitHub page, or tools useful to editors. It never pops up or blocks anything, and a supporter key turns it off.">A small card on the home and finished screens that suggests a tip, the GitHub page, or tools useful to editors. It never pops up or blocks anything, and a supporter key turns it off.</span></p></details>
+    <details><summary><span data-zh="打赏之后怎么用序号？" data-en="How do I use the supporter key?">How do I use the supporter key?</span></summary><p><span data-zh="打赏后，邮件里会收到一组序号。打开素材工坊，按右上角「支持」，贴上序号再按「启用」就好。同一个序号最多可以用在 5 台电脑上。" data-en="After you tip, a key arrives by email. Open the app, press Support at the top right, paste the key and press Apply key. One key works on up to 5 computers.">After you tip, a key arrives by email. Open the app, press Support at the top right, paste the key and press Apply key. One key works on up to 5 computers.</span></p></details>
+    <details><summary><span data-zh="可以下载哪些网站？" data-en="Which sites can it download from?">Which sites can it download from?</span></summary><p><span data-zh="YouTube、Bilibili、TikTok、Instagram、Facebook、X（Twitter）、Vimeo 等上千个网站。私人视频、需要付费的内容，以及有年龄限制的视频下载不了。" data-en="YouTube, Bilibili, TikTok, Instagram, Facebook, X (Twitter), Vimeo and over a thousand more. Private, paid and age-restricted videos can't be downloaded.">YouTube, Bilibili, TikTok, Instagram, Facebook, X (Twitter), Vimeo and over a thousand more. Private, paid and age-restricted videos can't be downloaded.</span></p></details>
+    <details><summary><span data-zh="有 Mac 版吗？" data-en="Is there a Mac version?">Is there a Mac version?</span></summary><p><span data-zh="目前只有 Windows 版。Mac 版在计划中。" data-en="Windows only for now. A Mac version is planned.">Windows only for now. A Mac version is planned.</span></p></details>
+    <details><summary><span data-zh="下载别人的视频合法吗？" data-en="Is downloading other people's videos legal?">Is downloading other people's videos legal?</span></summary><p><span data-zh="请只下载你有权使用的内容，例如自己的作品、免版权素材、Creative Commons 授权的视频，或已经得到作者同意的内容，并遵守各网站的使用条款。素材工坊是工具，怎么使用由使用者自己负责。" data-en="Only download what you have the right to use: your own work, royalty-free or Creative Commons footage, or videos the creator agreed to share, and follow each site's terms. Footage Workshop is a tool; how you use it is up to you.">Only download what you have the right to use: your own work, royalty-free or Creative Commons footage, or videos the creator agreed to share, and follow each site's terms. Footage Workshop is a tool; how you use it is up to you.</span></p></details>
+    <details><summary><span data-zh="为什么开源？" data-en="Why open source?">Why open source?</span></summary><p><span data-zh="素材工坊用到了 FFmpeg 和 yt-dlp 这些优秀的开源项目，所以本身也以 GPL-3.0 开源，让大家都能用、都能检查。" data-en="It's built on great open-source projects like FFmpeg and yt-dlp, so it is open source too (GPL-3.0), for everyone to use and check.">It's built on great open-source projects like FFmpeg and yt-dlp, so it is open source too (GPL-3.0), for everyone to use and check.</span></p></details>
   </div>
 </div></section>
 
 <footer><div class="wrap cols">
-  <div><h4>素材工坊</h4><p>给剪辑人的素材工具箱。</p><p>© 2026 素材工坊</p></div>
-  <div><h4>隐私</h4><p>素材工坊在你的电脑上运行，不收集任何资料。只有在你激活 Pro 时，序号会发送到 Gumroad 验证。</p></div>
-  <div><h4>开源与致谢</h4><p><a class="js-repo" href="#">GitHub 源代码</a>，以 GPL-3.0 授权。</p><p>内含 <a href="https://ffmpeg.org">FFmpeg</a>、<a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> 与 <a href="https://deno.com">Deno</a>。</p></div>
+  <div><h4><span data-zh="素材工坊" data-en="Footage Workshop">Footage Workshop</span></h4><p><span data-zh="给剪辑人的免费素材工具箱。" data-en="A free toolbox for people who edit video.">A free toolbox for people who edit video.</span></p><p>© 2026 Footage Workshop 素材工坊</p></div>
+  <div><h4><span data-zh="隐私" data-en="Privacy">Privacy</span></h4><p><span data-zh="素材工坊在你的电脑上运行，不收集任何资料。只有在你启用支持者序号时，序号会发送到 Gumroad 验证。" data-en="The app runs on your computer and collects no data. Only when you apply a supporter key is it sent to Gumroad to check.">The app runs on your computer and collects no data. Only when you apply a supporter key is it sent to Gumroad to check.</span></p></div>
+  <div><h4><span data-zh="开源与致谢" data-en="Open source">Open source</span></h4><p><a class="js-repo" href="#"><span data-zh="GitHub 源代码" data-en="Source on GitHub">Source on GitHub</span></a><span data-zh="，以 GPL-3.0 授权。" data-en=", licensed GPL-3.0.">, licensed GPL-3.0.</span></p><p><span data-zh="内含" data-en="Includes">Includes</span> <a href="https://ffmpeg.org">FFmpeg</a>, <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> &amp; <a href="https://deno.com">Deno</a>.</p></div>
 </div></footer>
 
 <script>
-/* ---- fill these in once the accounts exist ---- */
 const SITE = {
   repo: "mshrimp675/sucai-gongfang",
-  buy: "https://shrimpster18.gumroad.com/l/sucai-pro",
-  price: "RM 39",
+  tip: "https://shrimpster18.gumroad.com/l/sucai-pro",
 };
-let PROMO = null;
-function applyPromo(){
-  if(!PROMO || !PROMO.until) return;
-  const end = new Date(PROMO.until + "T23:59:59+08:00"), left = Math.ceil((end - Date.now()) / 864e5);
-  if(left <= 0) return;
-  document.querySelectorAll('.js-buy').forEach(a=>{ if(SITE.buy){ a.href = SITE.buy.replace(/\/$/,'') + '/' + PROMO.code; a.textContent = `用早鸟价 ${PROMO.price} 购买`; } });
-  document.querySelectorAll('.js-price').forEach(s=>s.textContent=PROMO.price);
-  document.querySelectorAll('.js-was').forEach(s=>{ s.textContent=SITE.price; s.hidden=false; });
-  const e = document.querySelector('.js-early'); e.hidden=false; e.textContent = `早鸟价 ${PROMO.price}（原价 ${SITE.price}），还剩 ${left} 天`;
-}
-fetch('cards.json').then(r=>r.json()).then(d=>{ PROMO = d.promo; applyPromo(); }).catch(()=>{});
-const dl = SITE.repo ? `https://github.com/${SITE.repo}/releases/latest/download/SucaiGongfang-Setup.exe` : "#download";
+const dl = `https://github.com/${SITE.repo}/releases/latest/download/SucaiGongfang-Setup.exe`;
 document.querySelectorAll('.js-download').forEach(a=>a.href=dl);
-document.querySelectorAll('.js-buy').forEach(a=>{ if(SITE.buy){ a.href=SITE.buy; } else { a.textContent='即将推出'; a.removeAttribute('href'); a.style.opacity=.6; } });
-document.querySelectorAll('.js-repo').forEach(a=>a.href=SITE.repo?`https://github.com/${SITE.repo}`:'#');
-document.querySelectorAll('.js-price').forEach(s=>s.textContent=SITE.price);
-if(SITE.repo) fetch(`https://api.github.com/repos/${SITE.repo}/releases/latest`).then(r=>r.json()).then(r=>{ if(r.tag_name) document.querySelector('.js-version').textContent=`　最新版本 ${r.tag_name.replace(/^v/,'')}`; }).catch(()=>{});
+document.querySelectorAll('.js-buy').forEach(a=>{ a.href=SITE.tip; a.target='_blank'; a.rel='noopener'; });
+document.querySelectorAll('.js-repo').forEach(a=>a.href=`https://github.com/${SITE.repo}`);
+
+/* ---- language: English first, 中文 on request (remembered) ---- */
+let VER = '';
+function setLang(l){
+  l = l === 'zh' ? 'zh' : 'en';
+  document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('[data-en]').forEach(el => el.innerHTML = el.dataset[l]);
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  document.title = l === 'zh' ? '素材工坊：免费、没有广告的视频下载与素材工具' : 'Footage Workshop: a free video downloader and converter with no ads';
+  const v = document.querySelector('.js-version'); v.textContent = VER ? (l === 'zh' ? `　最新版本 ${VER}` : `  Latest version ${VER}`) : '';
+  try { localStorage.setItem('lang', l); } catch(e) {}
+}
+const q = new URLSearchParams(location.search).get('lang');
+let saved = null; try { saved = localStorage.getItem('lang'); } catch(e) {}
+setLang(q || saved || 'en');
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+fetch(`https://api.github.com/repos/${SITE.repo}/releases/latest`).then(r=>r.json()).then(r=>{ if(r.tag_name){ VER=r.tag_name.replace(/^v/,''); setLang(document.documentElement.lang==='en'?'en':'zh'); } }).catch(()=>{});
 
 /* ---- film-leader countdown, once ---- */
 (function(){
   const th=document.getElementById('theatre'), ring=document.getElementById('ring'), count=document.getElementById('count');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){ th.classList.add('rolled'); return; }
-  let n=3, t0=null;
+  let t0=null;
   function frame(ts){
     if(!t0) t0=ts;
     const el=(ts-t0)/1000, sec=Math.floor(el), frac=el-sec;

@@ -1,53 +1,60 @@
-# 素材工坊
+# Footage Workshop 素材工坊
 
-给剪辑人的 Windows 素材工具：下载网上的视频和音乐，转格式、压缩、剪一段、做 GIF、转图片。没有广告，没有弹窗。
+A free Windows toolbox for people who edit video: download video and music from the web, then convert, compress, trim, make GIFs and convert images. Every feature is free for everyone. No pop-ups, no jumpy ads. English and 中文.
 
-![素材工坊](docs/assets/shot-home.webp)
+给剪辑人的免费 Windows 素材工具：下载网上的视频和音乐，转格式、压缩、剪一段、做 GIF、转图片。所有功能对所有人免费，没有弹窗。中英双语。
 
-## 下载
+![Footage Workshop](docs/assets/shot-home.webp)
 
+## Download 下载
+
+Get `SucaiGongfang-Setup.exe` from [Releases](../../releases/latest) and run it.
 到 [Releases](../../releases/latest) 下载 `SucaiGongfang-Setup.exe`，双击安装。
 
-第一次打开时，Windows 可能显示「Windows 已保护你的电脑」。按「更多信息」，再按「仍要运行」。
+On first launch Windows may say "Windows protected your PC": choose More info, then Run anyway.
+第一次打开时 Windows 可能显示「Windows 已保护你的电脑」，按「更多信息」再按「仍要运行」。
 
-## 功能
+## Features 功能
 
-| 免费 | Pro |
-|---|---|
-| 下载视频（MP4，最高 4K）和音乐（MP3） | 一次处理很多个文件 |
-| 转 MP4、MP3 | 做 GIF 动图 |
-| 压缩给 WhatsApp、Email | 剪辑用 ProRes MOV |
-| 快速剪一段 | 无损音频 WAV、FLAC、M4A |
-| 图片转 JPG、PNG、WebP | 精确到每一帧剪切、图片批量缩小 |
+- Download video (MP4 up to 4K) and music (MP3, WAV, M4A), parts of videos, subtitles and playlists
+- Convert to MP4, MP3, ProRes MOV, WAV, FLAC, M4A
+- Compress for WhatsApp (16 MB) or email (25 MB)
+- Trim, fast or frame-accurate; make GIFs
+- HEIC / PNG / WebP / JPG conversion and batch resizing
+- Many files at once
 
-Pro 在 Gumroad 购买，一次买断，最多 3 台电脑。
+## Support 打赏
 
-## 自己构建
+Everything is free. If it helps you, [leave a tip of any amount](https://shrimpster18.gumroad.com/l/sucai-pro). You get a supporter key that hides the small recommendation cards in the app.
+所有功能免费。觉得好用的话可以[打赏任意金额](https://shrimpster18.gumroad.com/l/sucai-pro)，会收到支持者序号，App 里的推荐卡片就会消失。
 
-需要 Python 3.11、[uv](https://github.com/astral-sh/uv)、[Deno](https://deno.com) 和 [Inno Setup 6](https://jrsoftware.org/isinfo.php)。
+## Build 自己构建
+
+Needs Python 3.11, [uv](https://github.com/astral-sh/uv), [Deno](https://deno.com) and [Inno Setup 6](https://jrsoftware.org/isinfo.php).
 
 ```powershell
 uv venv --python 3.11 .venv
 uv pip install --python .venv\Scripts\python.exe "yt-dlp[default]" pywebview pillow pillow-heif imageio-ffmpeg pyinstaller
-.venv\Scripts\python.exe app.py                     # 开发模式
-powershell -ExecutionPolicy Bypass -File packaging\build.ps1   # 打包安装程序
+.venv\Scripts\python.exe app.py                     # dev mode
+powershell -ExecutionPolicy Bypass -File packaging\build.ps1   # installer
+python packaging\make_shots.py en                   # website screenshots
 ```
 
-## 文件说明
+## Files 文件说明
 
-- `app.py`：主程序和全部下载、转换任务
-- `ui/index.html`：界面
-- `licensing.py`：Pro 序号验证（Gumroad）
-- `updater.py`：自动更新下载组件 yt-dlp
-- `paths.py`：找 ffmpeg、deno 和资料文件夹
-- `config.json`：版本号、Gumroad 商品、官网和仓库地址
-- `docs/`：官网（GitHub Pages）
-- `packaging/`：PyInstaller 和 Inno Setup 设置
+- `app.py`: main program, all download and convert jobs
+- `ui/index.html`: the interface (bilingual, `data-en` / `data-zh` and `T(zh, en)`)
+- `i18n.py`: language helper for messages from Python
+- `licensing.py`: supporter key check (Gumroad)
+- `updater.py`: keeps yt-dlp up to date
+- `docs/`: website (GitHub Pages); `docs/cards.json` holds the in-app cards and can be changed without a release
+- `packaging/`: PyInstaller, Inno Setup (English + 简体中文), screenshot script
 
-## 使用须知
+## Please note 使用须知
 
+Only download what you have the right to use, and follow each site's terms.
 请只下载你有权使用的内容，并遵守各网站的使用条款。
 
-## 授权
+## License 授权
 
-GPL-3.0。内含 [FFmpeg](https://ffmpeg.org)（GPL）、[yt-dlp](https://github.com/yt-dlp/yt-dlp)（Unlicense）、[Deno](https://deno.com)（MIT）、[pywebview](https://pywebview.flowrl.com)（BSD）。
+GPL-3.0. Includes [FFmpeg](https://ffmpeg.org) (GPL), [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense), [Deno](https://deno.com) (MIT), [pywebview](https://pywebview.flowrl.com) (BSD).

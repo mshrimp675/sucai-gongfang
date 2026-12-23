@@ -1,10 +1,34 @@
 {
-  "_说明": "素材工坊免费版里的推荐卡片。改这个文件、推送到 GitHub，所有人的 App 下次打开就会换成新内容。kind 为 pro 的卡片会打开 Pro 购买页；其他卡片必须有 https 链接。promo 是早鸟价，设成 null 就结束。",
-  "promo": {"code": "EARLYBIRD", "price": "RM 29", "until": "2027-01-31"},
+  "_说明": "App 里免费版的推荐卡片。改这个文件、push 到 GitHub，所有人的 App 下次打开就会换。cards_v2 给 1.2 以后的版本（中英双语，_en 是英文），cards 给 1.0/1.1 旧版本（只会中文）。kind=pro 会打开打赏页；其他卡片要有 https 链接。",
+  "promo": null,
+  "cards_v2": [
+    {"id": "tip-coffee", "kind": "pro",
+     "tag": "支持一下", "tag_en": "Support",
+     "title": "素材工坊对所有人免费", "title_en": "Footage Workshop is free for everyone",
+     "text": "帮你省了时间的话，打赏一杯咖啡，让它继续更新。", "text_en": "If it saved you time, a small tip keeps it updated.",
+     "cta": "打赏", "cta_en": "Leave a tip"},
+    {"id": "tip-fix", "kind": "pro",
+     "tag": "支持一下", "tag_en": "Support",
+     "title": "网站一改版，下载功能就要修", "title_en": "Sites change, downloads need fixing",
+     "text": "你的打赏让它能一直跟上 YouTube 的更新。", "text_en": "Tips keep it working whenever YouTube changes.",
+     "cta": "打赏", "cta_en": "Leave a tip"},
+    {"id": "star-repo", "kind": "link", "url": "https://github.com/mshrimp675/sucai-gongfang",
+     "tag": "支持一下", "tag_en": "Support",
+     "title": "觉得好用？到 GitHub 点一颗星", "title_en": "Like it? Give it a star on GitHub",
+     "text": "让更多剪辑人找到这个没有弹窗的工具。", "text_en": "Help other editors find a tool without pop-ups.",
+     "cta": "去点星", "cta_en": "Star it"},
+    {"id": "share-site", "kind": "link", "url": "https://mshrimp675.github.io/sucai-gongfang/",
+     "tag": "分享", "tag_en": "Share",
+     "title": "把素材工坊分享给剪辑的朋友", "title_en": "Share Footage Workshop with an editor friend",
+     "text": "免费、没有弹窗，发个链接就好。", "text_en": "Free and pop-up free. Just send the link.",
+     "cta": "打开官网", "cta_en": "Open website"}
+  ],
   "cards": [
-    {"id": "pro-early", "kind": "pro", "tag": "早鸟价", "title": "素材工坊 Pro 早鸟价 RM29", "text": "批量处理、GIF、ProRes MOV，还会去掉这些推荐卡片。1 月 31 日截止。", "cta": "看看 Pro"},
-    {"id": "pro-batch", "kind": "pro", "tag": "素材工坊 Pro", "title": "一次处理整个文件夹的素材", "text": "几十个文件一次转好，不用一个一个点。", "cta": "看看 Pro"},
-    {"id": "pro-prores", "kind": "pro", "tag": "素材工坊 Pro", "title": "剪辑用 ProRes，放进 DaVinci 更顺", "text": "一次买断，最多 3 台电脑，以后的更新都包括在内。", "cta": "看看 Pro"},
-    {"id": "star-repo", "kind": "link", "tag": "支持一下", "title": "觉得好用？到 GitHub 点一颗星", "text": "让更多剪辑人找到这个没有广告的工具。", "cta": "去点星", "url": "https://github.com/mshrimp675/sucai-gongfang"}
+    {"id": "v12-free", "kind": "link", "url": "https://github.com/mshrimp675/sucai-gongfang/releases/latest",
+     "tag": "新版本", "title": "1.2 版：全部功能免费了",
+     "text": "GIF、ProRes、批量处理都不用买了，还多了英文界面。", "cta": "下载新版"},
+    {"id": "star-repo", "kind": "link", "url": "https://github.com/mshrimp675/sucai-gongfang",
+     "tag": "支持一下", "title": "觉得好用？到 GitHub 点一颗星",
+     "text": "让更多剪辑人找到这个没有弹窗的工具。", "cta": "去点星"}
   ]
 }

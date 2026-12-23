@@ -13,6 +13,7 @@ import threading
 import urllib.request
 import zipfile
 
+from i18n import t
 from paths import DATA, FROZEN, RES
 
 LIB = os.path.join(DATA, "pylib")
@@ -87,7 +88,7 @@ def _update_one(pkg, module):
     with open(tmp, "rb") as f:
         if hashlib.sha256(f.read()).hexdigest() != wheel["digests"]["sha256"]:
             os.remove(tmp)
-            raise RuntimeError("下载的更新文件校验失败")
+            raise RuntimeError(t("下载的更新文件校验失败", "The downloaded update failed its check"))
     dest = os.path.join(LIB, f"{module}-{latest}")
     staging = dest + ".part"
     shutil.rmtree(staging, ignore_errors=True)
@@ -108,10 +109,10 @@ def check_async():
         try:
             changed = [pkg for pkg, mod in PKGS.items() if _update_one(pkg, mod)]
             if changed:
-                state.update(status="ready", message="下载组件已更新，下次打开时生效")
+                state.update(status="ready", message=t("下载组件已更新，下次打开时生效", "Downloader updated; takes effect next time you open the app"))
             else:
-                state.update(status="latest", message="下载组件已是最新")
+                state.update(status="latest", message=t("下载组件已是最新", "Downloader is up to date"))
         except Exception as e:  # noqa: BLE001
-            state.update(status="error", message=f"检查更新失败：{e}")
+            state.update(status="error", message=t(f"检查更新失败：{e}", f"Update check failed: {e}"))
 
     threading.Thread(target=run, daemon=True).start()
