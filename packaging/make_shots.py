@@ -48,8 +48,8 @@ addEventListener('load',()=>setTimeout(async()=>{
 
 
 def main():
-    work = tempfile.mkdtemp()
-    shutil.copy(os.path.join(ROOT, "ui", "icon.png"), work)
+    work = os.path.join(tempfile.mkdtemp(), "ui")
+    shutil.copytree(os.path.join(ROOT, "ui"), work)
     html = open(os.path.join(ROOT, "ui", "index.html"), encoding="utf-8").read()
     mock = MOCK % {"settings": json.dumps({"lang": LANG, "download_dir": "", "convert_dir": "", "convert_mode": "beside"}),
                    "jobs": json.dumps(JOBS, ensure_ascii=False), "files": json.dumps(FILES), "card": json.dumps(CARD, ensure_ascii=False)}

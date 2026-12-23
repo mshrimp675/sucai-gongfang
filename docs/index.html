@@ -8,35 +8,39 @@
 <meta property="og:title" content="Footage Workshop 素材工坊">
 <meta property="og:description" content="Download, convert, compress and trim footage in one window. Free for everyone. No pop-ups.">
 <meta property="og:image" content="assets/shot-home.webp">
+<meta name="author" content="COOL COOL BIRD PRODUCTION">
 <link rel="icon" href="assets/favicon.png">
 <style>
+@font-face{font-family:"Fredoka";src:url("assets/fonts/Fredoka.ttf") format("truetype");font-weight:300 700}
 :root{
-  --night:#0B0D12; --screen:#12151C; --raise:#1A1E27; --line:rgba(232,220,200,.09); --line-2:rgba(232,220,200,.16);
-  --silver:#ECE6DB; --dim:#8E8A83; --faint:#5C5A57; --tung:#F3B562; --teal:#5FC8C0; --rec:#FF5A47;
-  --disp:"Bahnschrift","DIN Alternate","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --night:#F3F7FC; --screen:#FFFFFF; --raise:#EEF3FA; --line:rgba(36,87,197,.10); --line-2:rgba(36,87,197,.20);
+  --silver:#14264A; --dim:#5A6A86; --faint:#93A1B8; --tung:#2457C5; --teal:#2E9C93; --rec:#E5484D; --mint:#A9DCD7;
+  --disp:"Fredoka","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;
   --f:"Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--f);color:var(--silver);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
-  background:radial-gradient(1200px 640px at 50% -220px,rgba(243,181,98,.14),transparent 70%),var(--night)}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;mix-blend-mode:overlay;
+  background:radial-gradient(1000px 560px at 85% -200px,rgba(169,220,215,.5),transparent 70%),radial-gradient(900px 600px at 0% 40%,rgba(36,87,197,.07),transparent 70%),var(--night)}
+body::before{content:none;position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
 img{max-width:100%;display:block}
 :focus-visible{outline:2px solid var(--tung);outline-offset:3px;border-radius:8px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 
-nav{position:sticky;top:0;z-index:20;background:rgba(11,13,18,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand img{width:30px;height:30px}
-.brand b{font-family:var(--disp);font-size:17px;letter-spacing:.14em;font-weight:600}
+.brand b{font-family:var(--disp);font-size:18px;letter-spacing:.02em;font-weight:600;color:var(--tung)}
+.brand small{display:block;font-family:var(--disp);font-size:10.5px;letter-spacing:.14em;color:var(--dim);margin-top:-3px}
+.brand img{border-radius:8px}
 nav .links a{color:var(--dim);text-decoration:none;font-size:14.5px;margin-left:24px}
 nav .links a:hover{color:var(--silver)}
 .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:999px;font-weight:700;padding:11px 22px;font-size:15px;border:0;cursor:pointer}
-.btn.tung{background:var(--tung);color:#1B1206;box-shadow:0 12px 34px -12px rgba(243,181,98,.65)}
-.btn.tung:hover{background:#F7C47F}
+.btn.tung{background:var(--tung);color:#fff;box-shadow:0 12px 34px -12px rgba(36,87,197,.65)}
+.btn.tung:hover{background:#1D4AAE}
 .btn.ghost{color:var(--silver);box-shadow:inset 0 0 0 1px var(--line-2)}
 .btn.ghost:hover{background:var(--raise)}
 .btn.sm{padding:8px 16px;font-size:14px}
@@ -44,24 +48,27 @@ nav .links a:hover{color:var(--silver)}
 
 /* hero */
 .hero{padding:70px 0 40px;text-align:center}
-.hero h1{font-family:var(--disp);font-size:clamp(44px,7vw,84px);font-weight:700;letter-spacing:.06em;margin:0;line-height:1.05}
+.hero h1{font-family:var(--disp);font-size:clamp(44px,7vw,84px);font-weight:700;letter-spacing:.01em;margin:0;line-height:1.05;color:var(--tung)}
+.hero .emb{height:clamp(120px,18vw,190px);margin:0 auto 18px;animation:hop 2.8s ease-in-out infinite}
+@keyframes hop{0%,62%,100%{transform:translateY(0)}68%{transform:scale(1.04,.94)}76%{transform:translateY(-10px) scale(.97,1.04)}84%{transform:scale(1.03,.96)}}
+.hero .by{font-family:var(--disp);letter-spacing:.18em;font-size:13px;color:var(--dim);margin:10px 0 0}
 .hero .tag{font-size:clamp(17px,2.2vw,21px);color:var(--silver);margin:18px auto 0;max-width:30em}
 .hero .tag span{color:var(--dim)}
 .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
 .meta{color:var(--faint);font-size:13.5px;margin-top:14px}
 .theatre{margin:56px auto 0;max-width:1000px;position:relative}
-.theatre .frame{position:relative;aspect-ratio:1280/853;border-radius:10px;overflow:hidden;background:#06070A;
-  box-shadow:0 0 0 1px var(--line-2),0 50px 120px -40px rgba(243,181,98,.35),0 30px 60px -30px rgba(0,0,0,.9)}
+.theatre .frame{position:relative;aspect-ratio:1280/853;border-radius:10px;overflow:hidden;background:#fff;
+  box-shadow:0 0 0 1px var(--line-2),0 50px 120px -40px rgba(36,87,197,.35),0 30px 60px -30px rgba(20,38,74,.35)}
 .theatre .frame img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
 .theatre.rolled .frame img{opacity:1}
-.leader{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at center,#2a2620 0,#0c0b09 75%);transition:opacity .6s ease}
+.leader{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at center,#fff 0,#EAF2FB 80%);transition:opacity .6s ease}
 .theatre.rolled .leader{opacity:0;pointer-events:none}
 .leader .ring{--p:0;width:min(46%,340px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;
-  background:conic-gradient(rgba(243,181,98,.55) calc(var(--p)*1%),rgba(232,220,200,.06) 0)}
-.leader .ring::before{content:"";position:absolute;inset:6%;border-radius:50%;border:2px solid rgba(232,220,200,.35);
-  background:linear-gradient(rgba(232,220,200,.25),rgba(232,220,200,.25)) center/2px 100% no-repeat,linear-gradient(rgba(232,220,200,.25),rgba(232,220,200,.25)) center/100% 2px no-repeat,#15130f}
-.leader .ring span{position:relative;font-family:var(--disp);font-size:clamp(60px,12vw,150px);font-weight:700;color:var(--silver)}
-.leader::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 2px,transparent 2px 4px);pointer-events:none}
+  background:conic-gradient(rgba(36,87,197,.55) calc(var(--p)*1%),rgba(232,220,200,.06) 0)}
+.leader .ring::before{content:"";position:absolute;inset:6%;border-radius:50%;border:2px solid rgba(36,87,197,.3);
+  background:linear-gradient(rgba(36,87,197,.18),rgba(36,87,197,.18)) center/2px 100% no-repeat,linear-gradient(rgba(36,87,197,.18),rgba(36,87,197,.18)) center/100% 2px no-repeat,#fff}
+.leader .ring span{position:relative;font-family:var(--disp);font-size:clamp(60px,12vw,150px);font-weight:700;color:var(--tung)}
+.leader::after{content:none;position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 2px,transparent 2px 4px);pointer-events:none}
 
 /* sections */
 section{padding:90px 0 20px}
@@ -70,20 +77,20 @@ section{padding:90px 0 20px}
 .scene{display:grid;grid-template-columns:1.25fr 1fr;gap:46px;align-items:center;margin-bottom:70px}
 .scene.flip{grid-template-columns:1fr 1.25fr}
 .scene.flip .shot{order:2}
-.shot{border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line-2),0 30px 70px -30px rgba(0,0,0,.9)}
+.shot{border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line-2),0 30px 70px -30px rgba(20,38,74,.4)}
 .slate{display:inline-flex;align-items:center;gap:10px;font-family:var(--disp);font-size:13px;letter-spacing:.1em;color:var(--tung);margin-bottom:12px}
 .slate::before{content:"";width:26px;height:18px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--tung) 0 5px,transparent 5px 10px);box-shadow:inset 0 0 0 1.5px var(--tung)}
 .scene h3{font-family:var(--disp);font-size:28px;margin:0 0 12px;font-weight:700}
 .scene p{color:var(--dim);margin:0 0 16px}
 .ticks{list-style:none;padding:0;margin:0}
 .ticks li{display:flex;gap:10px;padding:5px 0}
-.ticks li::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:4px;border-radius:50%;background:rgba(95,200,192,.14);
-  box-shadow:inset 0 0 0 1.5px var(--teal);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235FC8C0' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E");background-size:12px;background-position:center;background-repeat:no-repeat}
+.ticks li::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:4px;border-radius:50%;background:rgba(46,156,147,.14);
+  box-shadow:inset 0 0 0 1.5px var(--teal);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E9C93' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E");background-size:12px;background-position:center;background-repeat:no-repeat}
 
 /* pricing */
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:880px}
 .plan{border-radius:18px;padding:28px;background:var(--screen);box-shadow:inset 0 0 0 1px var(--line)}
-.plan.pro{background:linear-gradient(180deg,rgba(243,181,98,.10),rgba(243,181,98,.02) 60%),var(--screen);box-shadow:inset 0 0 0 1.5px rgba(243,181,98,.55),0 30px 80px -40px rgba(243,181,98,.4)}
+.plan.pro{background:linear-gradient(180deg,rgba(36,87,197,.10),rgba(36,87,197,.02) 60%),var(--screen);box-shadow:inset 0 0 0 1.5px rgba(36,87,197,.55),0 30px 80px -40px rgba(36,87,197,.4)}
 .plan h3{font-family:var(--disp);font-size:22px;margin:0}
 .price{font-family:var(--disp);font-size:44px;font-weight:700;margin:10px 0 0;line-height:1}
 .price small{font-size:15px;color:var(--dim);font-weight:400;margin-left:6px}
@@ -94,6 +101,15 @@ section{padding:90px 0 20px}
 .price s{font-size:22px;color:var(--faint);margin-right:10px;font-weight:400}
 .earlybird{display:inline-block;margin:-22px 0 30px;padding:8px 16px;border-radius:999px;background:rgba(255,90,71,.12);color:#FF8A7A;font-weight:600;font-size:15px}
 
+/* COOL COOL BIRD */
+.ccb{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;background:#fff;border-radius:28px;padding:28px;box-shadow:0 0 0 1px var(--line),0 40px 90px -50px rgba(36,87,197,.5)}
+.ccb video{width:100%;aspect-ratio:2.4/1;object-fit:cover;border-radius:18px;background:#fff;display:block}
+.ccb .wm{height:54px;margin-bottom:14px}
+.ccb p{color:var(--dim);margin:0 0 20px}
+.btn.ig{color:#fff;background:linear-gradient(90deg,#2457C5,#3D7BE0 60%,#57BDB4)}
+.btn.ig:hover{filter:brightness(1.06)}
+.ccb .row{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:820px){.ccb{grid-template-columns:1fr}}
 /* faq */
 .faq{max-width:780px}
 details{border-top:1px solid var(--line);padding:4px 0}
@@ -116,21 +132,23 @@ footer a{color:var(--dim)}
 .lang button{border:0;background:none;color:var(--dim);font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--raise);color:var(--silver)}
 .tipjar{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 22px}
-.tipjar span{padding:6px 14px;border-radius:999px;background:rgba(243,181,98,.1);color:var(--tung);font-weight:600;font-size:14px}
+.tipjar span{padding:6px 14px;border-radius:999px;background:rgba(36,87,197,.1);color:var(--tung);font-weight:600;font-size:14px}
 
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="brand" href="#"><img src="assets/icon.png" alt=""><b><span data-zh="素材工坊" data-en="Footage Workshop">Footage Workshop</span></b></a>
-  <div class="links"><a href="#features"><span data-zh="功能" data-en="Features">Features</span></a><a href="#free"><span data-zh="免费与打赏" data-en="Free &amp; tips">Free &amp; tips</span></a><a href="#faq"><span data-zh="常见问题" data-en="FAQ">FAQ</span></a></div>
+  <a class="brand" href="#"><img src="assets/icon.png" alt=""><span><b><span data-zh="素材工坊" data-en="Footage Workshop">Footage Workshop</span></b><small>BY COOL COOL BIRD</small></span></a>
+  <div class="links"><a href="#features"><span data-zh="功能" data-en="Features">Features</span></a><a href="#free"><span data-zh="免费与打赏" data-en="Free &amp; tips">Free &amp; tips</span></a><a href="#faq"><span data-zh="常见问题" data-en="FAQ">FAQ</span></a><a href="#ccb"><span data-zh="关于我们" data-en="About us">About us</span></a></div>
   <a class="btn tung sm js-download" href="#download"><span data-zh="免费下载" data-en="Free download">Free download</span></a>
   <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="zh" aria-pressed="false">中文</button></div>
 </div></nav>
 
 <header class="hero" id="download">
   <div class="wrap">
+    <img class="emb" src="assets/ccb-emblem.png" alt="COOL COOL BIRD">
     <h1><span data-zh="素材工坊" data-en="Footage Workshop">Footage Workshop</span></h1>
+    <p class="by">BY COOL COOL BIRD PRODUCTION</p>
     <p class="tag"><span data-zh="下载、转换、压缩、剪辑素材，一个窗口搞定。" data-en="Download, convert, compress and trim footage in one window.">Download, convert, compress and trim footage in one window.</span><br><span data-zh="对所有人免费。没有弹窗，没有乱跳的广告，不用一直按「关闭」。" data-en="Free for everyone. No pop-ups, no jumpy ads, no hunting for the close button.">Free for everyone. No pop-ups, no jumpy ads, no hunting for the close button.</span></p>
     <div class="cta-row">
       <a class="btn tung js-download" href="#"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span data-zh="免费下载 Windows 版" data-en="Download free for Windows">Download free for Windows</span></a>
@@ -203,6 +221,20 @@ footer a{color:var(--dim)}
   </div>
 </div></section>
 
+<section id="ccb"><div class="wrap">
+  <div class="ccb">
+    <video src="assets/ccb-intro.mp4" poster="assets/ccb-intro-poster.jpg" controls playsinline preload="none"></video>
+    <div>
+      <img class="wm" src="assets/ccb-wordmark.png" alt="COOL COOL BIRD PRODUCTION">
+      <p><span data-zh="我们是 COOL COOL BIRD PRODUCTION，一群来自马来西亚的学生影视团队，拍微电影、广告和各种短片。素材工坊是我们的剪辑师为自己做的工具，现在送给大家免费用。" data-en="We're COOL COOL BIRD PRODUCTION, a student film crew from Malaysia making short films, ads and everything in between. Our editor built Footage Workshop for our own work, and now it's free for everyone.">We're COOL COOL BIRD PRODUCTION, a student film crew from Malaysia making short films, ads and everything in between. Our editor built Footage Workshop for our own work, and now it's free for everyone.</span></p>
+      <div class="row">
+        <a class="btn ig" href="https://www.instagram.com/coolcoolbird_production/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></svg><span data-zh="关注 IG" data-en="Follow on IG">Follow on IG</span></a>
+        <a class="btn ghost" href="https://ig.me/m/coolcoolbird_production" target="_blank" rel="noopener"><span data-zh="找我们拍片 / 剪片" data-en="Work with us">Work with us</span></a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
 <section id="faq"><div class="wrap">
   <h2><span data-zh="常见问题" data-en="Questions">Questions</span></h2>
   <div class="faq">
@@ -218,7 +250,7 @@ footer a{color:var(--dim)}
 </div></section>
 
 <footer><div class="wrap cols">
-  <div><h4><span data-zh="素材工坊" data-en="Footage Workshop">Footage Workshop</span></h4><p><span data-zh="给剪辑人的免费素材工具箱。" data-en="A free toolbox for people who edit video.">A free toolbox for people who edit video.</span></p><p>© 2026 Footage Workshop 素材工坊</p></div>
+  <div><h4><span data-zh="素材工坊" data-en="Footage Workshop">Footage Workshop</span></h4><p><span data-zh="给剪辑人的免费素材工具箱。" data-en="A free toolbox for people who edit video.">A free toolbox for people who edit video.</span></p><p>© 2026 COOL COOL BIRD PRODUCTION</p><p><a href="https://www.instagram.com/coolcoolbird_production/">Instagram @coolcoolbird_production</a></p></div>
   <div><h4><span data-zh="隐私" data-en="Privacy">Privacy</span></h4><p><span data-zh="素材工坊在你的电脑上运行，不收集任何资料。只有在你启用支持者序号时，序号会发送到 Gumroad 验证。" data-en="The app runs on your computer and collects no data. Only when you apply a supporter key is it sent to Gumroad to check.">The app runs on your computer and collects no data. Only when you apply a supporter key is it sent to Gumroad to check.</span></p></div>
   <div><h4><span data-zh="开源与致谢" data-en="Open source">Open source</span></h4><p><a class="js-repo" href="#"><span data-zh="GitHub 源代码" data-en="Source on GitHub">Source on GitHub</span></a><span data-zh="，以 GPL-3.0 授权。" data-en=", licensed GPL-3.0.">, licensed GPL-3.0.</span></p><p><span data-zh="内含" data-en="Includes">Includes</span> <a href="https://ffmpeg.org">FFmpeg</a>, <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> &amp; <a href="https://deno.com">Deno</a>.</p></div>
 </div></footer>

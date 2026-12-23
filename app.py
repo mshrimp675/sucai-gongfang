@@ -127,6 +127,11 @@ def probe(path):
 CARDS_FILE = os.path.join(DATA, "cards.json")
 CARD_FIELDS = ("tag", "title", "text", "cta")
 BUILTIN_CARDS = [
+    {"id": "ccb-ig", "kind": "link", "url": "https://www.instagram.com/coolcoolbird_production/",
+     "tag": "COOL COOL BIRD PRODUCTION", "tag_en": "COOL COOL BIRD PRODUCTION",
+     "title": "关注我们的 IG：@coolcoolbird_production", "title_en": "Follow us on IG: @coolcoolbird_production",
+     "text": "做这个 App 的影视团队，看看我们的幕后和新作品。", "text_en": "The film crew behind this app. Behind the scenes and new work.",
+     "cta": "去看看", "cta_en": "Follow"},
     {"id": "tip-1", "kind": "pro",
      "tag": "支持一下", "tag_en": "Support",
      "title": "素材工坊对所有人免费", "title_en": "Footage Workshop is free for everyone",
@@ -268,7 +273,9 @@ class Api:
     def open_url(self, which):
         url = {"buy": self._license.status().get("buy_url"), "website": CONFIG.get("website"),
                "repo": f"https://github.com/{CONFIG['repo']}" if CONFIG.get("repo") else "",
-               "release": self._app_update.get("url", "")}.get(which)
+               "release": self._app_update.get("url", ""),
+               "instagram": CONFIG.get("instagram", ""),
+               "instagram_dm": "https://ig.me/m/" + CONFIG.get("instagram", "").rstrip("/").rsplit("/", 1)[-1] if CONFIG.get("instagram") else ""}.get(which)
         if url and url.startswith("https://"):
             webbrowser.open(url)
             return True
@@ -812,7 +819,7 @@ if __name__ == "__main__":
         pass
     api = Api()
     WINDOW = webview.create_window(t("素材工坊", "Footage Workshop"), os.path.join(RES, "ui", "index.html"), js_api=api,
-                                   width=1040, height=820, min_size=(780, 620), background_color="#0B0D12")
+                                   width=1040, height=820, min_size=(780, 620), background_color="#F3F7FC")
     WINDOW.events.loaded += on_loaded
     webview.start(debug=os.environ.get("MB_DEBUG") == "1",
                   storage_path=os.path.join(DATA, "webview"), private_mode=False)
