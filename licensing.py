@@ -25,7 +25,57 @@ PRO_FEATURES = [
     ("无损音频", "WAV、FLAC、M4A"),
     ("精确到每一帧剪切", "开头不会差一两秒"),
     ("图片批量缩小尺寸", "一次缩好整批照片"),
+    ("没有推荐卡片", "画面干干净净，只有你的素材"),
 ]
+
+TRIAL_DAYS = 7
+TRIAL_FILE = os.path.join(DATA, "trial.json")
+_REG = r"Software\SucaiGongfang"
+
+
+def _trial_start():
+    """When this computer first opened the app (earliest of file and registry), creating it on first call."""
+    seen = []
+    try:
+        with open(TRIAL_FILE, encoding="utf-8") as f:
+            seen.append(float(json.load(f)["start"]))
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, _REG) as k:
+            seen.append(float(winreg.QueryValueEx(k, "t0")[0]))
+    except (OSError, ValueError, ImportError):
+        pass
+    start = min(seen) if seen else time.time()
+    try:
+        with open(TRIAL_FILE, "w", encoding="utf-8") as f:
+            json.dump({"start": start}, f)
+    except OSError:
+        pass
+    try:
+        import winreg
+        with winreg.CreateKey(winreg.HKEY_CURRENT_USER, _REG) as k:
+            winreg.SetValueEx(k, "t0", 0, winreg.REG_SZ, repr(start))
+    except (OSError, ImportError):
+        pass
+    return start
+
+
+def _promo():
+    """Early-bird offer from config: {code, price, until (YYYY-MM-DD)} while it is still running."""
+    p = CONFIG.get("promo") or {}
+    until = p.get("until")
+    if not (p.get("code") and until):
+        return None
+    try:
+        end = time.mktime(time.strptime(until, "%Y-%m-%d")) + 86400
+    except ValueError:
+        return None
+    left = end - time.time()
+    if left <= 0:
+        return None
+    return {"code": p["code"], "price": p.get("price", ""), "until": until, "days_left": int(left // 86400) + 1}
 
 
 def _load():
@@ -73,14 +123,31 @@ class License:
     def __init__(self):
         self.d = _load()
         self.lock = threading.Lock()
+        self.trial_start = _trial_start()
+
+    def trial_left(self):
+        """Seconds of free trial left (0 when over)."""
+        return max(0.0, self.trial_start + TRIAL_DAYS * 86400 - time.time())
 
     def status(self):
+        licensed = bool(self.d.get("valid"))
+        left = self.trial_left()
+        promo = _promo()
+        buy = CONFIG.get("gumroad_url", "")
+        if promo and buy:
+            buy = buy.rstrip("/") + "/" + promo["code"]
         return {
-            "pro": bool(self.d.get("valid")),
+            "pro": licensed or left > 0,
+            "licensed": licensed,
+            "trial": (not licensed) and left > 0,
+            "trial_days_left": int(left // 86400) + (1 if left % 86400 else 0) if left > 0 else 0,
+            "trial_over": (not licensed) and left <= 0,
+            "price": CONFIG.get("price", "RM 39"),
+            "promo": promo,
             "email": self.d.get("email", ""),
             "key_tail": (self.d.get("key") or "")[-6:],
             "on_sale": bool(CONFIG.get("gumroad_product_id")),
-            "buy_url": CONFIG.get("gumroad_url", ""),
+            "buy_url": buy,
             "features": PRO_FEATURES,
         }
 
@@ -131,4 +198,8 @@ class License:
 
     @property
     def pro(self):
+        return bool(self.d.get("valid")) or self.trial_left() > 0
+
+    @property
+    def licensed(self):
         return bool(self.d.get("valid"))

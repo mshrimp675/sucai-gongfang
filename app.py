@@ -105,6 +105,42 @@ def probe(path):
     return info
 
 
+CARDS_FILE = os.path.join(DATA, "cards.json")
+BUILTIN_CARDS = [
+    {"id": "pro-1", "kind": "pro", "tag": "素材工坊 Pro", "title": "一次处理整个文件夹",
+     "text": "批量转格式、做 GIF、ProRes MOV，还会去掉这些推荐卡片。", "cta": "看看 Pro"},
+    {"id": "pro-2", "kind": "pro", "tag": "素材工坊 Pro", "title": "剪辑用 ProRes，放进 DaVinci 更顺",
+     "text": "一次买断，最多 3 台电脑，以后的更新都包括在内。", "cta": "看看 Pro"},
+]
+
+
+def clean_cards(raw):
+    """Keep only well-formed cards; non-Pro cards must link to https."""
+    out = []
+    for c in raw if isinstance(raw, list) else []:
+        if not isinstance(c, dict) or not c.get("id") or not c.get("title"):
+            continue
+        kind = c.get("kind", "link")
+        if kind != "pro" and not str(c.get("url", "")).startswith("https://"):
+            continue
+        out.append({k: str(c.get(k, ""))[:200] for k in ("id", "kind", "tag", "title", "text", "cta", "url")} | {"kind": kind})
+    return out[:12]
+
+
+def load_cards():
+    try:
+        with open(CARDS_FILE, encoding="utf-8") as f:
+            saved = json.load(f)
+            if isinstance(saved.get("promo"), dict):
+                CONFIG["promo"] = saved["promo"]
+            cards = clean_cards(saved.get("cards", []))
+            if cards:
+                return cards
+    except (OSError, ValueError, AttributeError):
+        pass
+    return BUILTIN_CARDS
+
+
 def pro_needed(tool, files, o):
     """Return the reason a request needs Pro, or None."""
     if len(files) > 1:
@@ -152,8 +188,10 @@ class Api:
         self._license = License()
         self._license.recheck_async()
         self._app_update = {}
+        self._cards = load_cards()
         updater.check_async()
         threading.Thread(target=self._check_app_update, daemon=True).start()
+        threading.Thread(target=self._refresh_cards, daemon=True).start()
 
     # ---------- settings / dialogs ----------
     def get_settings(self):
@@ -177,8 +215,43 @@ class Api:
     def deactivate_license(self):
         return self._license.deactivate()
 
+    def cards(self):
+        """Recommendation cards for the free version (none while Pro or trial is active)."""
+        if self._license.pro:
+            return []
+        return [{k: c.get(k, "") for k in ("id", "kind", "title", "text", "cta", "tag")} for c in self._cards]
+
+    def open_card(self, card_id):
+        for c in self._cards:
+            if c.get("id") == card_id:
+                if c.get("kind") == "pro":
+                    return self.open_url("buy")
+                url = c.get("url", "")
+                if url.startswith("https://"):
+                    webbrowser.open(url)
+                    return True
+        return False
+
+    def _refresh_cards(self):
+        site = CONFIG.get("website")
+        if not site:
+            return
+        try:
+            req = urllib.request.Request(site.rstrip("/") + "/cards.json", headers={"User-Agent": "SucaiGongfang"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                data = json.load(r)
+            if "promo" in data:  # website can start, extend or end the early-bird offer
+                CONFIG["promo"] = data["promo"] if isinstance(data["promo"], dict) else {}
+            cards = clean_cards(data.get("cards", []))
+            if cards:
+                self._cards = cards
+            with open(CARDS_FILE, "w", encoding="utf-8") as f:
+                json.dump({"cards": self._cards, "promo": CONFIG.get("promo")}, f, ensure_ascii=False, indent=2)
+        except Exception:  # noqa: BLE001  offline: keep cached/built-in cards
+            pass
+
     def open_url(self, which):
-        url = {"buy": CONFIG.get("gumroad_url"), "website": CONFIG.get("website"),
+        url = {"buy": self._license.status().get("buy_url"), "website": CONFIG.get("website"),
                "repo": f"https://github.com/{CONFIG['repo']}" if CONFIG.get("repo") else "",
                "release": self._app_update.get("url", "")}.get(which)
         if url and url.startswith("https://"):

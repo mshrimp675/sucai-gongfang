@@ -91,6 +91,8 @@ section{padding:90px 0 20px}
 .plan .ticks{margin-bottom:24px}
 .plan .ticks li{font-size:15px}
 .plan .btn{width:100%;justify-content:center}
+.price s{font-size:22px;color:var(--faint);margin-right:10px;font-weight:400}
+.earlybird{display:inline-block;margin:-22px 0 30px;padding:8px 16px;border-radius:999px;background:rgba(255,90,71,.12);color:#FF8A7A;font-weight:600;font-size:15px}
 
 /* faq */
 .faq{max-width:780px}
@@ -121,12 +123,12 @@ footer a{color:var(--dim)}
 <header class="hero" id="download">
   <div class="wrap">
     <h1>素材工坊</h1>
-    <p class="tag">下载、转换、压缩、剪辑素材，一个窗口搞定。<br><span>没有广告，没有弹窗，不用一直按「关闭」。</span></p>
+    <p class="tag">下载、转换、压缩、剪辑素材，一个窗口搞定。<br><span>没有弹窗，没有乱跳的广告，不用一直按「关闭」。</span></p>
     <div class="cta-row">
       <a class="btn tung js-download" href="#"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>免费下载 Windows 版</a>
       <a class="btn ghost" href="#pricing">了解 Pro</a>
     </div>
-    <p class="meta">适用于 Windows 10 和 11，安装包约 105 MB。<span class="js-version"></span></p>
+    <p class="meta">适用于 Windows 10 和 11，安装包约 105 MB。装好就送 7 天 Pro 免费试用。<span class="js-version"></span></p>
     <div class="theatre" id="theatre">
       <div class="frame">
         <img src="assets/shot-home.webp" alt="素材工坊主画面：选择下载视频，或处理电脑里的素材">
@@ -173,20 +175,20 @@ footer a{color:var(--dim)}
 
 <section id="pricing"><div class="wrap">
   <h2>免费与 Pro</h2>
-  <p class="lede">下载功能和常用的转换永远免费。常常处理大量素材的话，Pro 帮你省时间。</p>
+  <p class="lede">下载功能和常用的转换永远免费。装好后先送你 7 天 Pro，全部功能都能试，满意再买。</p><p class="earlybird js-early" hidden></p>
   <div class="plans">
     <div class="plan">
       <h3>免费版</h3>
       <div class="price">RM 0</div>
-      <p class="note">下载就能用，没有广告，没有时间限制。</p>
+      <p class="note">下载就能用，没有时间限制。偶尔会显示一张小小的推荐卡片。</p>
       <ul class="ticks"><li>下载视频和音乐，包括 4K</li><li>转成 MP4、MP3</li><li>压缩给 WhatsApp、Email</li><li>快速剪一段</li><li>图片转 JPG、PNG、WebP</li><li>一次处理一个文件</li></ul>
       <a class="btn ghost js-download" href="#">免费下载</a>
     </div>
     <div class="plan pro">
       <h3>Pro</h3>
-      <div class="price"><span class="js-price">RM 39</span><small>一次买断</small></div>
+      <div class="price"><s class="js-was" hidden></s><span class="js-price">RM 39</span><small>一次买断</small></div>
       <p class="note">永久使用，最多 3 台电脑，之后的更新都包括在内。</p>
-      <ul class="ticks"><li>免费版的全部功能</li><li>一次处理很多个文件</li><li>做成 GIF 动图</li><li>剪辑用 ProRes MOV</li><li>无损音频 WAV、FLAC、M4A</li><li>精确到每一帧剪切，图片批量缩小</li></ul>
+      <ul class="ticks"><li>免费版的全部功能</li><li>一次处理很多个文件</li><li>做成 GIF 动图</li><li>剪辑用 ProRes MOV</li><li>无损音频 WAV、FLAC、M4A</li><li>精确到每一帧剪切，图片批量缩小</li><li>没有推荐卡片</li></ul>
       <a class="btn tung js-buy" href="#">购买 Pro</a>
     </div>
   </div>
@@ -195,8 +197,10 @@ footer a{color:var(--dim)}
 <section id="faq"><div class="wrap">
   <h2>常见问题</h2>
   <div class="faq">
-    <details><summary>安全吗？会不会有病毒或广告？</summary><p>素材工坊没有任何广告，也不会装其他软件。源代码完全公开在 GitHub，任何人都可以检查。第一次打开时 Windows 可能会显示「Windows 已保护你的电脑」，这是因为软件还没有付费购买微软的数字签名，按「更多信息」再按「仍要运行」就可以了。</p></details>
+    <details><summary>安全吗？会不会有病毒或广告？</summary><p>素材工坊不会装其他软件，也没有弹窗广告。源代码完全公开在 GitHub，任何人都可以检查。第一次打开时 Windows 可能会显示「Windows 已保护你的电脑」，这是因为软件还没有付费购买微软的数字签名，按「更多信息」再按「仍要运行」就可以了。</p></details>
     <details><summary>可以下载哪些网站？</summary><p>YouTube、Bilibili、TikTok、Instagram、Facebook、X（Twitter）、Vimeo 等上千个网站。私人视频、需要付费的内容，以及有年龄限制的视频下载不了。</p></details>
+    <details><summary>免费版有广告吗？</summary><p>没有弹窗，也没有会乱跳的广告。免费版只会在首页和完成页显示一张小小的推荐卡片，不会挡住任何操作。买了 Pro 就不会再出现。</p></details>
+    <details><summary>7 天试用怎么算？</summary><p>第一次打开素材工坊就自动开始，7 天内全部 Pro 功能都能用，不用填任何资料或信用卡。试用结束后会变回免费版，之前做好的文件都不会受影响。</p></details>
     <details><summary>买了 Pro 之后怎么用？</summary><p>付款后，邮件里会收到一组序号。打开素材工坊，按右上角「升级 Pro」，贴上序号再按「激活」就好。同一个序号最多可以用在 3 台电脑上。</p></details>
     <details><summary>可以退款吗？</summary><p>购买后 14 天内，如果用起来不满意，回复购买邮件就可以申请退款。</p></details>
     <details><summary>有 Mac 版吗？</summary><p>目前只有 Windows 版。Mac 版在计划中。</p></details>
@@ -218,6 +222,17 @@ const SITE = {
   buy: "https://shrimpster18.gumroad.com/l/sucai-pro",
   price: "RM 39",
 };
+let PROMO = null;
+function applyPromo(){
+  if(!PROMO || !PROMO.until) return;
+  const end = new Date(PROMO.until + "T23:59:59+08:00"), left = Math.ceil((end - Date.now()) / 864e5);
+  if(left <= 0) return;
+  document.querySelectorAll('.js-buy').forEach(a=>{ if(SITE.buy){ a.href = SITE.buy.replace(/\/$/,'') + '/' + PROMO.code; a.textContent = `用早鸟价 ${PROMO.price} 购买`; } });
+  document.querySelectorAll('.js-price').forEach(s=>s.textContent=PROMO.price);
+  document.querySelectorAll('.js-was').forEach(s=>{ s.textContent=SITE.price; s.hidden=false; });
+  const e = document.querySelector('.js-early'); e.hidden=false; e.textContent = `早鸟价 ${PROMO.price}（原价 ${SITE.price}），还剩 ${left} 天`;
+}
+fetch('cards.json').then(r=>r.json()).then(d=>{ PROMO = d.promo; applyPromo(); }).catch(()=>{});
 const dl = SITE.repo ? `https://github.com/${SITE.repo}/releases/latest/download/SucaiGongfang-Setup.exe` : "#download";
 document.querySelectorAll('.js-download').forEach(a=>a.href=dl);
 document.querySelectorAll('.js-buy').forEach(a=>{ if(SITE.buy){ a.href=SITE.buy; } else { a.textContent='即将推出'; a.removeAttribute('href'); a.style.opacity=.6; } });

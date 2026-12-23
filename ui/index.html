@@ -225,6 +225,21 @@ dialog::backdrop{background:rgba(4,5,8,.66);backdrop-filter:blur(4px)}
 .linkish{background:none;border:0;color:var(--tung);padding:0;font-size:inherit}
 @media (max-width:760px){.doors,.tiles{grid-template-columns:1fr}.screen h1{font-size:30px}}
 @media (prefers-reduced-motion:reduce){*,body{animation:none!important;transition:none!important}}
+/* recommendation card (free version) */
+.reco{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin-top:22px;padding:16px 18px;border-radius:16px;
+  background:linear-gradient(100deg,rgba(243,181,98,.08),rgba(95,200,192,.05) 70%),var(--screen);box-shadow:inset 0 0 0 1px var(--line);text-align:left;width:100%;color:inherit;font:inherit;cursor:pointer;border:0}
+.reco:hover{box-shadow:inset 0 0 0 1px rgba(243,181,98,.45)}
+.reco .reel{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(243,181,98,.12);color:var(--tung)}
+.reco .reel svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.reco .tg{font-size:12px;color:var(--dim)}
+.reco b{display:block;font-size:15px;margin-top:2px}
+.reco .tx{font-size:13px;color:var(--dim);margin-top:2px}
+.reco .go{font-size:13.5px;font-weight:700;color:var(--tung);white-space:nowrap}
+.reco .hide{position:absolute;top:8px;right:10px;font-size:11.5px;color:var(--faint);background:none;border:0;cursor:pointer;padding:2px 4px}
+.reco .hide:hover{color:var(--tung)}
+.promo{margin:12px auto 0;display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,90,71,.12);color:#FF8A7A;font-size:13.5px;font-weight:600}
+.promo s{color:var(--dim);font-weight:400;margin-left:4px}
+.probtn.trial{color:var(--teal);box-shadow:inset 0 0 0 1px rgba(95,200,192,.45)}
 </style>
 </head>
 <body>
@@ -295,6 +310,7 @@ dialog::backdrop{background:rgba(4,5,8,.66);backdrop-filter:blur(4px)}
         <svg class="i chev"><use href="#i-chev"/></svg>
       </button>
     </div>
+    <button class="reco" id="recHome" hidden></button>
     <div id="recentWrap" hidden>
       <div class="recent-head"><div class="sh">最近</div><button class="tbtn" id="clearDone">清除已完成</button></div>
       <div class="group" id="recent"></div>
@@ -362,6 +378,7 @@ dialog::backdrop{background:rgba(4,5,8,.66);backdrop-filter:blur(4px)}
       <button class="cta ghost" id="openFolderBtn"><svg class="i"><use href="#i-folder"/></svg>打开文件夹</button>
       <button class="cta" id="againBtn">完成</button>
     </div>
+    <button class="reco" id="recProg" hidden></button>
   </section>
 </div>
 
@@ -370,7 +387,7 @@ dialog::backdrop{background:rgba(4,5,8,.66);backdrop-filter:blur(4px)}
 <!-- PRO -->
 <dialog id="proDlg">
   <button class="closex" data-close aria-label="关闭"><svg class="i"><use href="#i-x"/></svg></button>
-  <div class="prohead"><img src="icon.png" alt=""><h2>素材工坊 Pro</h2><p id="proWhy">一次买断，永久使用，最多 3 台电脑。</p></div>
+  <div class="prohead"><img src="icon.png" alt=""><h2>素材工坊 Pro</h2><p id="proWhy">一次买断，永久使用，最多 3 台电脑。</p><div class="promo" id="proPromo" hidden></div></div>
   <ul class="prolist" id="proList"></ul>
   <div class="profoot">
     <div id="proBuyArea">
@@ -380,7 +397,7 @@ dialog::backdrop{background:rgba(4,5,8,.66);backdrop-filter:blur(4px)}
       <div class="msg" id="actMsg"></div>
     </div>
     <div id="proOwned" hidden>
-      <div class="banner" style="margin:18px 0 0"><span class="grow">Pro 已解锁<span class="path" id="proEmail"></span></span></div>
+      <div class="banner" style="margin:18px 0 0"><span class="grow"><span id="proOwnedT">Pro 已解锁</span><span class="path" id="proEmail"></span></span></div>
       <button class="cta ghost" data-close style="margin-top:16px">好</button>
     </div>
   </div>
@@ -438,28 +455,62 @@ function go(s){
 $('#backBtn').onclick=()=>go('home');
 
 /* ---------- Pro ---------- */
+function priceLine(){
+  const p = LIC.promo;
+  return p ? `早鸟价 ${esc(p.price)}<s>${esc(LIC.price)}</s>，还剩 ${p.days_left} 天` : '';
+}
 function renderPro(){
-  $('#proBtn').classList.toggle('on', LIC.pro);
-  $('#proBtn').innerHTML = si('star') + (LIC.pro ? 'Pro' : '升级 Pro');
+  const owned = LIC.licensed, trial = LIC.trial;
+  $('#proBtn').classList.toggle('on', owned);
+  $('#proBtn').classList.toggle('trial', trial);
+  $('#proBtn').innerHTML = si('star') + (owned ? 'Pro' : trial ? `Pro 试用剩 ${LIC.trial_days_left} 天` : '升级 Pro');
   $('#proList').innerHTML = LIC.features.map(([b,s])=>`<li>${si('check')}<div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join('');
-  $('#proBuyArea').hidden = LIC.pro; $('#proOwned').hidden = !LIC.pro;
+  $('#proBuyArea').hidden = owned; $('#proOwned').hidden = !owned;
+  $('#proOwnedT').textContent = 'Pro 已解锁';
   $('#proEmail').textContent = LIC.email ? '　'+LIC.email : '';
-  $('#buyBtn').disabled = !LIC.on_sale; $('#buyBtn').textContent = LIC.on_sale ? '购买 Pro' : 'Pro 版即将推出';
-  $('#sPro').textContent = LIC.pro ? 'Pro 已解锁' : '免费版';
-  $('#sProSub').textContent = LIC.pro ? (LIC.email || ('序号 …'+LIC.key_tail)) : '升级后可以批量处理、做 GIF、导出 ProRes';
-  $('#sProBtn').textContent = LIC.pro ? '在这台电脑停用' : '升级';
+  $('#buyBtn').disabled = !LIC.on_sale;
+  $('#buyBtn').textContent = !LIC.on_sale ? 'Pro 版即将推出' : LIC.promo ? `用早鸟价 ${LIC.promo.price} 购买` : `购买 Pro（${LIC.price}）`;
+  $('#proPromo').hidden = !LIC.promo; $('#proPromo').innerHTML = priceLine();
+  $('#sPro').textContent = owned ? 'Pro 已解锁' : trial ? `Pro 免费试用中，还剩 ${LIC.trial_days_left} 天` : '免费版';
+  $('#sProSub').textContent = owned ? (LIC.email || ('序号 …'+LIC.key_tail)) : trial ? '试用结束后会变回免费版，买 Pro 可以一直用' : '升级后可以批量处理、做 GIF、导出 ProRes，也不会再有推荐卡片';
+  $('#sProBtn').textContent = owned ? '在这台电脑停用' : '升级';
   renderFiles();
 }
-function openPro(why){ $('#proWhy').textContent = why ? `「${why}」是 Pro 功能。一次买断，永久使用。` : '一次买断，永久使用，最多 3 台电脑。'; $('#actMsg').textContent=''; $('#actMsg').className='msg'; $('#proDlg').showModal(); }
+function openPro(why){
+  const base = LIC.trial ? `你正在免费试用 Pro，还剩 ${LIC.trial_days_left} 天。买了就能一直用。`
+             : LIC.trial_over ? '7 天 Pro 试用已经结束。一次买断，永久使用，最多 3 台电脑。'
+             : '一次买断，永久使用，最多 3 台电脑。';
+  $('#proWhy').textContent = why ? `「${why}」是 Pro 功能。${LIC.trial_over ? '你的 7 天试用已经结束，' : ''}一次买断，永久使用。` : base;
+  $('#actMsg').textContent=''; $('#actMsg').className='msg'; $('#proDlg').showModal();
+}
+
+/* ---------- recommendation cards (free version only) ---------- */
+let CARDS = [], cardIx = Math.floor(Math.random()*97);
+const reelSvg = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="6.5" r="1.6"/><circle cx="12" cy="17.5" r="1.6"/><circle cx="6.5" cy="12" r="1.6"/><circle cx="17.5" cy="12" r="1.6"/></svg>';
+function fillCard(el){
+  if(!CARDS.length){ el.hidden = true; return; }
+  const c = CARDS[cardIx++ % CARDS.length];
+  el.hidden = false; el.dataset.id = c.id;
+  el.innerHTML = `<span class="reel">${reelSvg}</span><div><span class="tg">${esc(c.tag || '推荐')}</span><b>${esc(c.title)}</b>${c.text?`<div class="tx">${esc(c.text)}</div>`:''}</div>
+    <span class="go">${esc(c.cta || '看看')}</span><span class="hide" role="button" title="买 Pro 就不会再看到推荐">去掉推荐</span>`;
+}
+async function renderCards(){
+  try { CARDS = await api.cards(); } catch(e){ CARDS = []; }
+  fillCard($('#recHome')); fillCard($('#recProg'));
+}
+['#recHome','#recProg'].forEach(s=>$(s).addEventListener('click', e=>{
+  if(e.target.closest('.hide')){ openPro('去掉推荐卡片'); return; }
+  api.open_card($(s).dataset.id);
+}));
 $('#proBtn').onclick=()=>openPro();
 $('#buyBtn').onclick=()=>api.open_url('buy');
 $('#actBtn').onclick=async()=>{
   const m=$('#actMsg'); m.className='msg'; m.innerHTML='<span class="spin"></span>正在验证';
   const r=await api.activate_license($('#keyIn').value);
   m.className='msg '+(r.ok?'ok':'bad'); m.textContent=r.message;
-  if(r.ok){ LIC=r.status; renderPro(); toast('Pro 已解锁'); }
+  if(r.ok){ LIC=r.status; renderPro(); renderCards(); toast('Pro 已解锁'); }
 };
-$('#sProBtn').onclick=async()=>{ if(LIC.pro){ if(confirm('在这台电脑停用 Pro？之后可以用同一个序号重新激活。')){ LIC=await api.deactivate_license(); renderPro(); } } else { $('#settings').close(); openPro(); } };
+$('#sProBtn').onclick=async()=>{ if(LIC.licensed){ if(confirm('在这台电脑停用 Pro？之后可以用同一个序号重新激活。')){ LIC=await api.deactivate_license(); renderPro(); renderCards(); } } else { $('#settings').close(); openPro(); } };
 
 /* ---------- home ---------- */
 async function checkClipboard(){
@@ -624,7 +675,7 @@ window.onDropFiles = async paths=>{ const items=await api.describe_files(paths);
 /* ---------- progress ---------- */
 const JOB_ICON={download:['down','#F3B562'],convert:['swap','#6AA6F8'],compress:['shrink','#7CC47F'],trim:['scissors','#F3B562'],gif:['loop','#A98BF5'],image:['photo','#7CC47F']};
 let progKind='';
-function showProgress(kind){ progKind=kind; go('prog'); poll(); }
+function showProgress(kind){ progKind=kind; go('prog'); fillCard($('#recProg')); poll(); }
 $('#againBtn').onclick=()=>go('home');
 $('#openFolderBtn').onclick=()=>{ if(progKind==='download') api.open_folder('download_dir'); else { const j=lastJobs.find(x=>watch.includes(x.id)&&x.output); j? api.open_path(j.output) : api.open_folder('convert_dir'); } };
 
@@ -693,7 +744,10 @@ function tickTC(){ const el=document.querySelector('.screen .tc:not(.l)'); const
 window.addEventListener('pywebviewready', async()=>{
   api=window.pywebview.api;
   applySettings(await api.get_settings());
-  LIC = await api.license_status(); renderPro();
+  LIC = await api.license_status(); renderPro(); renderCards();
+  setTimeout(renderCards, 6000);   // cards refreshed from the website by then
+  if(LIC.trial && !localStorage.getItem('trialHello')){ localStorage.setItem('trialHello','1'); toast(`送你 ${LIC.trial_days_left} 天 Pro 免费试用，全部功能随便用`); }
+  if(LIC.trial_over && !localStorage.getItem('trialBye')){ localStorage.setItem('trialBye','1'); setTimeout(()=>openPro(), 1200); }
   buildHeights(); setInterval(poll, 600); poll(); checkClipboard();
   tickTC(); setInterval(tickTC, 1000);
   setTimeout(refreshAbout, 4000);
